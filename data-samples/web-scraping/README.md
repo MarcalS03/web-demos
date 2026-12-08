@@ -35,6 +35,7 @@ The scraper behaves the same way it would on a client's target:
 - **robots.txt first.** It reads robots.txt before any page and checks every URL against it; if robots.txt cannot be reached at all, it stops without fetching anything. A `Crawl-delay` there is honoured.
 - **One request at a time**, at least one second apart, with a clear, generic User-Agent: `PortfolioDemoBot/1.0 (portfolio web scraping demo)`.
 - **Retries with backoff** for timeouts, connection errors, HTTP 429 and 5xx, honouring `Retry-After`, and giving up on a page rather than waiting more than two minutes.
+- **No half-finished runs.** If a page still fails after its retries, a full run stops without saving a snapshot or touching the outputs, and names the failed pages; re-running with the same `--cache` asks only for those. Pages robots.txt forbids are listed in `issues.csv` instead and do not stop the run.
 - **No personal data.** Only product facts are collected: title, category, price, stock, rating, number of reviews, product code and link.
 - **A page cache** (`--cache`) saves each page once, so an interrupted crawl resumes without asking the site for the same page twice.
 
@@ -46,7 +47,8 @@ The scraper behaves the same way it would on a client's target:
 2. **Crawl and parse** ([`crawl.py`](shelfwatch/crawl.py), [`parse.py`](shelfwatch/parse.py)): walk the 50 catalogue pages by their "next" links (a repeated page ends the walk, so it can never loop), collect the product links, visit each product page once, and turn it into typed values.
    The price becomes a number, "In stock (22 available)" becomes `in_stock = yes` and `stock_count = 22`, the star rating class "Three" becomes 3, and the category comes from the breadcrumb.
    A missing or unreadable field is left blank and listed in `issues.csv`, never guessed; duplicates are dropped by product code (UPC).
-3. **Compare** ([`compare.py`](shelfwatch/compare.py)): each run is saved as a dated snapshot in [`snapshots/`](snapshots/) and compared with the newest older one, matched on UPC.
+3. **Compare** ([`compare.py`](shelfwatch/compare.py)): each complete run is saved as a dated snapshot in [`snapshots/`](snapshots/) and compared with the newest older one, matched on UPC.
+   A run with failed pages is never saved, so a page that could not be fetched never shows up as a removed listing.
    A change is one of: price up, price down, sold out, back in stock, fewer in stock, more in stock, new listing or removed listing.
 4. **Report** ([`summary.py`](shelfwatch/summary.py), [`report_excel.py`](shelfwatch/report_excel.py), [`report_html.py`](shelfwatch/report_html.py)): the CSVs, the Excel workbook and the summary page, all from the same numbers.
 
@@ -108,7 +110,7 @@ The tests never touch the network: the parsers run against pages saved from the 
 - **Politeness** ([`test_fetch.py`](tests/test_fetch.py)): robots.txt rules, the delay between requests, retries and backoff, `Retry-After`, no retry on a 404, the cache, and the page decoding that keeps "£" from turning into "Â£".
 - **Crawl** ([`test_crawl.py`](tests/test_crawl.py)): pagination, a loop in the "next" links, duplicate links and products, failed and forbidden pages, and missing fields over a small fake shop.
 - **Tracker** ([`test_compare.py`](tests/test_compare.py)): every kind of change, the penny tolerance, and the simulated baseline producing exactly its planted changes.
-- **Outputs** ([`test_outputs.py`](tests/test_outputs.py), [`test_edge_cases.py`](tests/test_edge_cases.py)): the committed files are complete, add up, and are exactly what the code produces; a first run, an unchanged run, an empty run and an unreachable robots.txt all behave sensibly.
+- **Outputs** ([`test_outputs.py`](tests/test_outputs.py), [`test_edge_cases.py`](tests/test_edge_cases.py)): the committed files are complete, add up, and are exactly what the code produces; a first run, an unchanged run, an empty run, a run with a failed page, a trial run and an unreachable robots.txt all behave sensibly.
 
 ## Tools
 
@@ -123,15 +125,17 @@ From this folder:
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt   # or requirements.txt to run without tests
 
-.venv/bin/python scrape.py --limit 40 --out /tmp/trial   # a quick trial: 40 products, history untouched
-.venv/bin/python scrape.py --cache cache                 # the full crawl: about 1,050 pages, an hour or more
-.venv/bin/python make_baseline.py                        # optional: rebuild the simulated previous week
-.venv/bin/python scrape.py --rebuild                     # rebuild every output from the snapshots, no network
-.venv/bin/python -m pytest                               # run the tests
-.venv/bin/ruff check .                                   # lint the code
+.venv/bin/python scrape.py --limit 40         # a quick trial: 40 products into output-trial/
+.venv/bin/python scrape.py --cache cache       # the full crawl: about 1,050 pages, an hour or more
+.venv/bin/python make_baseline.py              # optional: rebuild the simulated previous week
+.venv/bin/python scrape.py --rebuild           # rebuild every output from the snapshots, no network
+.venv/bin/python -m pytest                     # run the tests
+.venv/bin/ruff check .                         # lint the code
 ```
 
 A full crawl saves today's snapshot and compares it with the newest older one; `--compare-with FILE` picks another.
+If any page fails, the full crawl writes nothing and lists the failed pages; run the same command again and the cache means only those are fetched.
+A trial run (`--limit` or `--max-pages`) saves no snapshot, never rewrites `index.html`, and writes to `output-trial/` (ignored by git) unless `--out` is given.
 To view the summary page as it appears on GitHub Pages, serve the repository root (`python3 -m http.server 8000`) and open <http://localhost:8000/data-samples/web-scraping/>.
 
 ## Assumptions and limits

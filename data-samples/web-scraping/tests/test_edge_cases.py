@@ -9,10 +9,12 @@ from datetime import date
 import pandas as pd
 import pytest
 from openpyxl import load_workbook
+from test_crawl import CAT, listing, product
 
 import scrape
 from helpers import PROJECT, FakeResponse, make_fetcher
 from scrape import build_outputs
+from shelfwatch import config
 from shelfwatch.compare import CHANGE_COLUMNS
 from shelfwatch.crawl import ISSUE_COLUMNS, crawl, products_frame
 from shelfwatch.store import write_products
@@ -85,6 +87,72 @@ def test_a_run_that_scrapes_nothing_writes_nothing(tmp_path, monkeypatch):
         scrape.main()
     assert not (tmp_path / "out").exists()
     assert not (tmp_path / "snap").exists()
+
+
+def failing_shop() -> dict:
+    """One catalogue page with three products: one fetches, one fails, one robots.txt forbids."""
+    return {
+        CAT + "page-1.html": listing(["a/index.html", "b/index.html", "private/c/index.html"], None, 1, 1),
+        CAT + "a/index.html": product("Alpha", "UPC-A"),
+        CAT + "b/index.html": FakeResponse(503),
+    }
+
+
+def run_main(monkeypatch, fetcher, *args) -> None:
+    monkeypatch.setattr(scrape, "Fetcher", lambda **kwargs: fetcher)
+    monkeypatch.setattr(sys, "argv", ["scrape.py", *args])
+    scrape.main()
+
+
+def test_a_full_run_with_a_failed_page_writes_nothing(tmp_path, monkeypatch):
+    out, snap = tmp_path / "out", tmp_path / "snap"
+    out.mkdir()
+    (out / "products.csv").write_text("kept\n")
+    fetcher, _, _ = make_fetcher(failing_shop(), robots="User-agent: *\nDisallow: /catalogue/private/\n", max_retries=0)
+    with pytest.raises(SystemExit) as stopped:
+        run_main(monkeypatch, fetcher, "--out", str(out), "--snapshots", str(snap))
+    message = str(stopped.value.code)
+    assert "1 pages failed" in message
+    assert CAT + "b/index.html" in message
+    assert "private" not in message
+    assert [path.name for path in out.iterdir()] == ["products.csv"]
+    assert (out / "products.csv").read_text() == "kept\n"
+    assert not snap.exists()
+
+
+def test_a_run_with_only_robots_blocked_pages_still_writes(tmp_path, monkeypatch):
+    shop = failing_shop()
+    shop[CAT + "b/index.html"] = product("Bravo", "UPC-B")
+    fetcher, _, _ = make_fetcher(shop, robots="User-agent: *\nDisallow: /catalogue/private/\n", max_retries=0)
+    run_main(monkeypatch, fetcher, "--out", str(tmp_path / "out"), "--snapshots", str(tmp_path / "snap"))
+    assert len(pd.read_csv(tmp_path / "out" / "products.csv")) == 2
+    issues = pd.read_csv(tmp_path / "out" / "issues.csv")
+    assert list(issues["kind"]) == ["blocked by robots.txt"]
+    assert len(list((tmp_path / "snap").glob("*.csv"))) == 1
+
+
+def test_a_trial_run_writes_to_the_trial_folder_only(tmp_path, monkeypatch):
+    project = tmp_path / "project"
+    monkeypatch.setattr(config, "PROJECT_DIR", project)
+    monkeypatch.setattr(config, "OUTPUT_DIR", project / "output")
+    monkeypatch.setattr(config, "TRIAL_OUTPUT_DIR", project / "output-trial")
+    fetcher, _, _ = make_fetcher(failing_shop(), max_retries=0)
+    run_main(monkeypatch, fetcher, "--limit", "2", "--snapshots", str(tmp_path / "snap"))
+    assert len(pd.read_csv(project / "output-trial" / "products.csv")) == 1
+    assert sorted(path.name for path in project.iterdir()) == ["output-trial"]
+    assert not (tmp_path / "snap").exists()
+
+
+def test_a_trial_run_never_rewrites_the_summary_page(tmp_path, monkeypatch):
+    project = tmp_path / "project"
+    monkeypatch.setattr(config, "PROJECT_DIR", project)
+    monkeypatch.setattr(config, "OUTPUT_DIR", project / "output")
+    fetcher, _, _ = make_fetcher(failing_shop(), max_retries=0)
+    run_main(
+        monkeypatch, fetcher, "--limit", "1", "--out", str(project / "output"), "--snapshots", str(tmp_path / "snap")
+    )
+    assert (project / "output" / "products.csv").exists()
+    assert not (project / "index.html").exists()
 
 
 def test_unreadable_robots_txt_stops_before_any_page(tmp_path, monkeypatch):

@@ -7,6 +7,8 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = PROJECT_DIR / "output"
 SNAPSHOT_DIR = PROJECT_DIR / "snapshots"
+# Where a trial run (--limit or --max-pages) writes unless --out is given, so it never touches output/.
+TRIAL_OUTPUT_DIR = PROJECT_DIR / "output-trial"
 
 # Books to Scrape is a sandbox built for scraping practice ("We love being scraped!").
 # Its prices and ratings are random and have no real meaning.

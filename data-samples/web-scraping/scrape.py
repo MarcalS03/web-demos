@@ -3,11 +3,20 @@
 Usage:
     python scrape.py                      # full polite crawl (about 1,050 pages), then the reports
     python scrape.py --rebuild            # rebuild the reports from the latest snapshot, no network
-    python scrape.py --limit 40 --out /tmp/trial   # quick trial run: 40 products, tracker history untouched
+    python scrape.py --limit 40           # quick trial run: 40 products into output-trial/
 
 A full run saves today's snapshot in snapshots/, compares it with the newest older one
 (or --compare-with FILE) and writes output/ (products.csv, changes.csv, issues.csv,
 run_log.json and the Excel workbook) and the summary page index.html.
+
+If any catalogue or product page fails (after retries), a full run stops before writing
+anything, so a partial crawl never becomes a snapshot or reports missing products as
+removed. It names the failed pages; re-running with the same --cache fetches only those.
+Pages robots.txt forbids are listed in issues.csv but do not stop the run.
+
+A trial run (--limit or --max-pages) saves no snapshot, compares with nothing (unless
+--compare-with is given), never rewrites index.html, and writes to output-trial/ unless
+--out is given.
 """
 
 from __future__ import annotations
@@ -91,13 +100,15 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="trial run: stop after this many products")
     parser.add_argument("--max-pages", type=int, help="trial run: stop after this many catalogue pages")
     parser.add_argument("--compare-with", type=Path, help="snapshot to compare with (default: the newest older one)")
-    parser.add_argument("--out", type=Path, default=config.OUTPUT_DIR, help="output folder")
+    parser.add_argument("--out", type=Path, help="output folder (default: output/, or output-trial/ for a trial)")
     parser.add_argument("--snapshots", type=Path, default=config.SNAPSHOT_DIR, help="snapshot folder")
     args = parser.parse_args()
 
     trial = args.limit is not None or args.max_pages is not None
-    # The summary page is only rewritten for the real output folder, never for a trial --out.
-    page = config.PROJECT_DIR / "index.html" if args.out.resolve() == config.OUTPUT_DIR else None
+    if args.out is None:
+        args.out = config.TRIAL_OUTPUT_DIR if trial else config.OUTPUT_DIR
+    # The summary page is only rewritten for the real output folder, never for a trial.
+    page = config.PROJECT_DIR / "index.html" if not trial and args.out.resolve() == config.OUTPUT_DIR else None
 
     if args.rebuild:
         current = latest_real_snapshot(args.snapshots)
@@ -118,6 +129,13 @@ def main() -> None:
             # Never replace good outputs or the tracker history with an empty run.
             raise SystemExit(
                 f"Stopped: no products were scraped ({log['pages_failed']} pages failed). Nothing written."
+            )
+        failed = [issue["url"] for issue in issues.to_dict("records") if issue["kind"] == "page failed"]
+        if failed and not trial:
+            # A partial crawl would report every missing product as removed, now and again next run.
+            raise SystemExit(
+                f"Stopped: {len(failed)} pages failed, so nothing was written. "
+                "Re-run with the same --cache to fetch only these:\n  " + "\n  ".join(failed)
             )
         run_date = datetime.now(UTC).date()
         if not trial:
