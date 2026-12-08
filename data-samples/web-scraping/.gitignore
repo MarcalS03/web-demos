@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Pages kept by `scrape.py --cache cache` while developing.
+cache/
