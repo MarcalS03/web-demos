@@ -214,7 +214,7 @@
     var o = s.online_summary;
     if (o) {
       setValue($('kpi-online'), o.latest.toFixed(1) + '%', '');
-      $('kpi-online-note').textContent = 'of turnover in ' + monthName(last) +
+      $('kpi-online-note').textContent = 'of turnover in ' + monthName(o.latest_month) +
         (o.avg_2019 !== null ? ' (' + o.avg_2019.toFixed(1) + '% in 2019)' : '');
     } else {
       setValue($('kpi-online'), 'Not published', 'is-none');

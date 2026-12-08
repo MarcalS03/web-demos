@@ -12,7 +12,7 @@ It is one of three data analysis samples in this portfolio, and the only one on 
 A shop, café or pub owner sees bigger numbers in the till than a few years ago and wonders whether they are really selling more, or whether it is just prices.
 They also want to know how their kind of business compares with the rest of retail, when their busy and quiet months are, and how much trade has moved online.
 
-The dashboard answers those questions for 22 kinds of retail business, from supermarkets and pubs to pharmacies and furniture shops.
+The dashboard answers those questions for 13 kinds of retail business, from supermarkets and pubs to pharmacies and furniture shops, plus CSO totals and groups.
 A sector picker drives every chart and number, so an owner can find their own corner of retail in a couple of clicks.
 
 ## The data

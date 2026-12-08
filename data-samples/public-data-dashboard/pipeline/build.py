@@ -54,6 +54,7 @@ def dashboard_payload(monthly: pd.DataFrame, online: pd.DataFrame, summary: pd.D
             },
             "online_summary": None if pd.isna(info["online_latest"]) else {
                 "latest": float(info["online_latest"]),
+                "latest_month": info["online_latest_month"],
                 "avg_2019": None if pd.isna(info["online_2019"]) else
                 round(float(info["online_2019"]), 2),
                 "peak": float(info["online_peak"]),

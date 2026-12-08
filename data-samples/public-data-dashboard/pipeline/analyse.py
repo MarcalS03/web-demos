@@ -119,6 +119,7 @@ def summarise(monthly: pd.DataFrame, online: pd.DataFrame) -> pd.DataFrame:
             "quietest_month": season.index(min(season)) + 1,
             **{f"season_{m:02d}": value for m, value in enumerate(season, start=1)},
             "online_latest": online_info["latest"] if online_info else None,
+            "online_latest_month": online_info["latest_month"] if online_info else None,
             "online_2019": online_info["avg_2019"] if online_info else None,
             "online_peak": online_info["peak"] if online_info else None,
             "online_peak_month": online_info["peak_month"] if online_info else None,
@@ -195,7 +196,7 @@ def findings(summary: pd.DataFrame, monthly: pd.DataFrame) -> list[dict]:
     online = {
         "title": f"About {total['online_latest']:.0f}% of sales happen online",
         "text": (f"Online sales were {total['online_latest']:.1f}% of retail turnover "
-                 f"(excluding motor trades) in {last_label}, up from "
+                 f"(excluding motor trades) in {_month_label(total['online_latest_month'])}, up from "
                  f"{total['online_2019']:.1f}% in 2019 and well below the "
                  f"{total['online_peak']:.1f}% lockdown peak of "
                  f"{_month_label(total['online_peak_month'])}. "
