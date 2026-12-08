@@ -1,0 +1,22 @@
+{
+  "source": "Books to Scrape (scraping sandbox)",
+  "start_url": "https://books.toscrape.com/catalogue/page-1.html",
+  "started_at": "2026-12-08 19:19 UTC",
+  "duration_seconds": 15,
+  "robots_txt": "no robots.txt (HTTP 404): nothing disallowed",
+  "user_agent": "PortfolioDemoBot/1.0 (portfolio web scraping demo)",
+  "delay_seconds": 1.0,
+  "catalogue_pages": 50,
+  "catalogue_pages_reported": 50,
+  "product_links": 1000,
+  "duplicate_links_skipped": 0,
+  "products": 1000,
+  "duplicates_dropped": 0,
+  "missing_fields": 0,
+  "pages_failed": 0,
+  "blocked_by_robots": 0,
+  "requests": 6,
+  "cache_hits": 1045,
+  "retries": 0,
+  "megabytes": 0.1
+}

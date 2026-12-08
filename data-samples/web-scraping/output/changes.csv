@@ -1,0 +1,38 @@
+change,upc,title,category,old_value,new_value,change_pct,stock_now,low_stock
+price_up,630e766f0a1987dd,Fool Me Once,Default,14.79,16.96,14.70,5,False
+price_up,6d5300b2d8f37e07,"Avatar: The Last Airbender: Smoke and Shadow, Part 3 (Smoke and Shadow #3)",Fantasy,24.79,28.09,13.30,16,False
+price_up,8e2dfd6bcf48e1e6,Packing for Mars: The Curious Science of Life in the Void,Default,51.36,56.68,10.40,3,True
+price_up,19ed25f4641d5efd,"In a Dark, Dark Wood",Mystery,17.93,19.63,9.50,18,False
+price_up,fec06f52054ea900,The Dream Thieves (The Raven Cycle #2),Default,32.03,34.50,7.70,5,False
+price_up,2597b5a345f45e1b,The Dirty Little Secrets of Getting Your Dream Job,Business,31.21,33.34,6.80,19,False
+price_up,6a57286a8890d8c5,The Jazz of Physics: The Secret Link Between Music and the Structure of the Universe,Nonfiction,36.86,38.71,5.00,4,False
+price_up,3fd83dcf37bf1bc0,"Fruits Basket, Vol. 5 (Fruits Basket #5)",Sequential Art,15.58,16.33,4.80,5,False
+price_up,2858ac90c4758e1f,The Art of Fielding,Fiction,21.34,22.10,3.60,3,True
+price_up,61002f3b7ba5d780,"Surely You're Joking, Mr. Feynman!: Adventures of a Curious Character",Science,25.00,25.83,3.30,3,True
+price_up,1ad06aed9349af46,A People's History of the United States,Add a comment,39.52,40.79,3.20,14,False
+price_down,eac1a180047ad54e,The Kite Runner,Default,51.84,41.82,-19.30,15,False
+price_down,0e4e2d31c2fb3aad,Walk the Edge (Thunder Road #2),Young Adult,39.32,32.36,-17.70,3,True
+price_down,e88fb1c9397cfb27,The Song of Achilles,Add a comment,44.55,37.40,-16.00,14,False
+price_down,9cc207168a03470d,The Perfect Play (Play by Play #1),Romance,71.18,59.99,-15.70,4,False
+price_down,c8614adb1a90b027,The Name of the Wind (The Kingkiller Chronicle #1),Default,57.71,50.59,-12.30,1,True
+price_down,f701fae56b645ef7,The Power Greens Cookbook: 140 Delicious Superfood Recipes,Food and Drink,12.19,11.05,-9.40,5,False
+price_down,7284d85428305f5a,If I Stay (If I Stay #1),Default,40.76,38.13,-6.50,5,False
+back_in_stock,ffd54178acc9a6a5,Amatus,Default,0.00,15.00,,15,False
+back_in_stock,7bf87402413c27ff,Annie on My Mind,Young Adult,0.00,3.00,,3,True
+back_in_stock,72f9d5be3472d34e,"Mama Tried: Traditional Italian Cooking for the Screwed, Crude, Vegan, and Tattooed",Food and Drink,0.00,16.00,,16,False
+stock_down,18b4545a5ed15581,The Communist Manifesto,Add a comment,8.00,1.00,-87.50,1,True
+stock_down,9ed7090d8fa690b0,Shatter Me (Shatter Me #1),Default,7.00,1.00,-85.70,1,True
+stock_down,0ec9d2b018fb10d8,The Republic,Add a comment,4.00,1.00,-75.00,1,True
+stock_down,dd003e904727281a,The Exiled,Mystery,10.00,3.00,-70.00,3,True
+stock_down,b53078de0147f6bf,Twilight (Twilight #1),Default,8.00,3.00,-62.50,3,True
+stock_down,b461cf238506c5b8,Career of Evil (Cormoran Strike #3),Mystery,7.00,3.00,-57.10,3,True
+stock_down,0812f54c93d726ce,Can You Keep a Secret?,Womens Fiction,9.00,4.00,-55.60,4,False
+stock_down,6263c1d2997b8ce0,The Nanny Diaries (Nanny #1),Womens Fiction,6.00,3.00,-50.00,3,True
+stock_down,dab0196cd5fc8e5e,When You Are Engulfed in Flames,Humor,6.00,3.00,-50.00,3,True
+stock_up,e792c0969cefe1b8,How to Stop Worrying and Start Living,Self Help,4.00,6.00,50.00,6,False
+stock_up,847935fc68707426,The Guilty (Will Robie #4),Thriller,12.00,14.00,16.70,14,False
+stock_up,a18a4f574854aced,Libertarianism for Beginners,Politics,18.00,19.00,5.60,19,False
+new_listing,7e9068872228c474,Dress Your Family in Corduroy and Denim,Humor,,43.68,,9,False
+new_listing,e00eb4fd7b871a48,Sharp Objects,Mystery,,47.82,,20,False
+new_listing,3bebf34ee9330cbd,The Third Wave: An Entrepreneur’s Vision of the Future,Business,,12.61,,15,False
+new_listing,bc2a85fd35fdc7bd,Thirteen Reasons Why,Default,,52.72,,15,False

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Fiverr gallery composition: web scraping</title>
+<!--
+  Composes the 1280x769 Fiverr gallery image for the web scraping sample: a product page's HTML
+  with the fields the scraper reads highlighted, and the Changes sheet of the generated workbook,
+  drawn as a spreadsheet from the real output/changes.csv and output/run_log.json.
+  Prices are left out on purpose (Fiverr gallery images carry no prices); changes show as %.
+  render.sh serves the repository, opens this page at 1280x769 and screenshots it.
+-->
+<style>
+  @font-face {
+    font-family: "Manrope";
+    src: url("../../../hub/fonts/manrope-latin-var.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("../../../hub/fonts/inter-latin-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: block;
+  }
+
+  :root {
+    --bg: #f4f7fb; --tint: #e4ebf7; --ink: #0f1b2d; --soft: #4a5568; --accent: #2952cc;
+    --code: #0f1b2d; --code-text: #c9d3e3; --code-tag: #8fb0ff; --mark: #ffe08a;
+    --xl: #1d6f42; --grid: #e2e6ea; --head: #f3f4f6;
+    --red: #b42318; --red-soft: #fdecea; --green: #1e7b34; --green-soft: #e4f4e8;
+    --amber: #a15c07; --amber-soft: #fdf1de; --blue-soft: #e8eefc;
+    --shadow: rgba(15, 27, 45, 0.42);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 769px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wash { position: absolute; left: -110px; top: 340px; width: 1500px; height: 1500px; border-radius: 50%; background: var(--tint); }
+
+  /* ---------- Caption (same metrics as the other data gig images) ---------- */
+  .caption { position: absolute; left: 64px; right: 64px; top: 36px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+  .title { font-size: 66px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .title em { font-style: normal; color: var(--accent); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: currentColor; }
+  .label { position: absolute; top: 134px; font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #5a6578; }
+
+  /* ---------- Left: the page's HTML ---------- */
+  .code {
+    position: absolute; left: 64px; top: 164px; width: 420px; height: 566px;
+    border-radius: 14px; overflow: hidden; background: var(--code);
+    box-shadow: 0 30px 60px -24px var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    display: flex; flex-direction: column;
+  }
+  .code header { flex: none; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; background: #18263b; color: #9fb0c9; font: 700 14px/1 "Inter", sans-serif; }
+  .code header i { width: 11px; height: 11px; border-radius: 50%; background: #34445c; }
+  .code header span { margin-left: 8px; }
+  .code pre {
+    flex: 1; padding: 20px 22px 0; color: var(--code-text);
+    font: 16px/1.92 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Consolas, monospace;
+    white-space: pre; overflow: hidden;
+  }
+  .code b { font-weight: 400; color: var(--code-tag); }
+  .code mark { background: var(--mark); color: #3d2a00; border-radius: 4px; padding: 1px 4px; font-weight: 700; }
+  .code footer { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #24344c; }
+  .code footer div { padding: 14px 16px 16px; color: #9fb0c9; font: 600 13px/1.3 "Inter", sans-serif; }
+  .code footer div + div { border-left: 1px solid #24344c; }
+  .code footer b { display: block; color: #fff; font: 800 24px/1.15 "Manrope", sans-serif; }
+
+  .arrow {
+    position: absolute; left: 485px; top: 420px; z-index: 2;
+    width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px -10px rgba(15, 27, 45, 0.6);
+  }
+  .arrow svg { width: 24px; height: 24px; }
+
+  /* ---------- Right: the workbook ---------- */
+  .sheet {
+    position: absolute; left: 540px; top: 164px; width: 676px; height: 566px;
+    border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 60px -24px var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    display: flex; flex-direction: column;
+    font-family: "Inter", sans-serif;
+  }
+  .sheet__bar { flex: none; height: 40px; display: flex; align-items: center; padding: 0 16px; background: var(--xl); color: #fff; font-size: 14px; font-weight: 700; }
+  .sheet__bar small { font-weight: 500; opacity: 0.85; margin-left: 8px; }
+  .kpis { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 14px 10px; }
+  .kpi { border: 1px solid #e3e6ea; border-top: 4px solid var(--accent); border-radius: 6px; padding: 7px 12px 8px; }
+  .kpi small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5a6578; }
+  .kpi b { display: block; font: 800 28px/1.15 "Manrope", sans-serif; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+  th, td { height: 32px; padding: 0 8px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  thead th { height: 24px; background: var(--head); color: #6b7280; font-size: 12px; font-weight: 600; text-align: center; }
+  th.rn, td.rn { width: 34px; background: var(--head); color: #6b7280; font-size: 12px; text-align: center; padding: 0; }
+  tr.h td { background: #0f1b2d; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #eef1f5; }
+  .chip.price_up { background: var(--red-soft); color: var(--red); }
+  .chip.price_down, .chip.back_in_stock { background: var(--green-soft); color: var(--green); }
+  .chip.new_listing { background: var(--blue-soft); color: #1f3fa3; }
+  .chip.stock_down, .chip.stock_up { background: #eef1f5; color: #374151; }
+  .up { color: var(--red); font-weight: 700; }
+  .down { color: var(--green); font-weight: 700; }
+  .flag { font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 5px; background: var(--amber-soft); color: var(--amber); }
+  .tabs { margin-top: auto; flex: none; display: flex; gap: 2px; padding: 0 12px; background: #f3f3f3; border-top: 1px solid #d9d9d9; font-size: 13px; }
+  .tabs span { padding: 9px 14px; color: #444; }
+  .tabs span.on { background: #fff; color: var(--xl); font-weight: 700; border-bottom: 3px solid var(--xl); }
+</style>
+</head>
+<body>
+  <div class="wash"></div>
+
+  <div class="caption">
+    <div class="title">Websites → <em>clean Excel</em></div>
+    <div class="eyebrow">Python web scraping</div>
+  </div>
+  <div class="label" style="left: 64px">Before: 1,050 web pages</div>
+  <div class="label" style="left: 540px">After: one tidy workbook</div>
+
+  <div class="code">
+    <header><i></i><i></i><i></i><span>product page · HTML</span></header>
+<pre><b>&lt;h1&gt;</b><mark>A Light in the Attic</mark><b>&lt;/h1&gt;</b>
+<b>&lt;p class="star-rating</b> <mark>Three</mark><b>"&gt;</b>
+<b>&lt;p class="availability"&gt;</b>
+  In stock (<mark>22</mark> available)
+<b>&lt;ul class="breadcrumb"&gt;</b>
+  Home › Books › <mark>Poetry</mark>
+<b>&lt;table&gt;</b>
+  <b>&lt;th&gt;</b>UPC<b>&lt;/th&gt;</b>
+  <b>&lt;td&gt;</b><mark>a897fe39b1053632</mark><b>&lt;/td&gt;</b>
+  <b>&lt;th&gt;</b>Reviews<b>&lt;/th&gt;</b>
+  <b>&lt;td&gt;</b><mark>0</mark><b>&lt;/td&gt;</b>
+<b>&lt;/table&gt;</b>
+<b>&lt;li class="next"&gt;</b><mark>next ›</mark><b>&lt;/li&gt;</b></pre>
+    <footer>
+      <div><b id="pages">50</b>pages walked</div>
+      <div><b id="products">1,000</b>products</div>
+      <div><b id="failed">0</b>failed pages</div>
+    </footer>
+  </div>
+
+  <div class="arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet__bar"><span id="file">competitor-prices.xlsx</span> <small>· this week vs last</small></div>
+    <div class="kpis">
+      <div class="kpi"><small>Products tracked</small><b id="k-products">–</b></div>
+      <div class="kpi"><small>Price changes</small><b id="k-prices">–</b></div>
+      <div class="kpi"><small>Stock changes</small><b id="k-stock">–</b></div>
+    </div>
+    <table>
+      <colgroup><col style="width:34px"><col style="width:122px"><col><col style="width:122px"><col style="width:74px"><col style="width:96px"></colgroup>
+      <thead><tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody id="rows">
+        <tr class="h"><td class="rn">1</td><td>Change</td><td>Product</td><td>Category</td><td class="n">Stock</td><td class="n">Change</td></tr>
+      </tbody>
+    </table>
+    <div class="tabs"><span>Summary</span><span>Products</span><span class="on">Changes</span><span>Categories</span><span>Run log</span></div>
+  </div>
+
+<script>
+  // Labels and kind order match shelfwatch/compare.py.
+  const LABELS = {
+    price_up: "Price up", price_down: "Price down", sold_out: "Sold out", back_in_stock: "Back in stock",
+    stock_down: "Fewer in stock", stock_up: "More in stock", new_listing: "New listing", removed_listing: "Removed listing",
+  };
+  const ROWS = 10;
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    const [head, ...body] = rows;
+    return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+  }
+
+  // Same pick as shelfwatch.compare.highlights: the biggest of each kind in turn, round-robin.
+  function highlights(changes, count) {
+    const groups = [];
+    for (const change of changes) {
+      let group = groups.find((g) => g.kind === change.change);
+      if (!group) groups.push(group = { kind: change.change, items: [] });
+      group.items.push(change);
+    }
+    const picked = [];
+    for (let rank = 0; picked.length < count && rank < changes.length; rank++) {
+      for (const group of groups) {
+        if (rank < group.items.length && picked.length < count) picked.push(group.items[rank]);
+      }
+    }
+    return changes.filter((c) => picked.includes(c));
+  }
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  Promise.all([
+    fetch("../output/changes.csv").then((r) => r.text()).then(parseCsv),
+    fetch("../output/run_log.json").then((r) => r.json()),
+    document.fonts.ready,
+  ]).then(([changes, log]) => {
+    const fmt = (n) => Number(n).toLocaleString("en-IE");
+    document.getElementById("pages").textContent = fmt(log.catalogue_pages);
+    document.getElementById("products").textContent = fmt(log.products);
+    document.getElementById("failed").textContent = fmt(log.pages_failed);
+    document.getElementById("k-products").textContent = fmt(log.products);
+    document.getElementById("file").textContent = "competitor-prices-" + log.started_at.slice(0, 10) + ".xlsx";
+    const count = (kinds) => changes.filter((c) => kinds.includes(c.change)).length;
+    document.getElementById("k-prices").textContent = count(["price_up", "price_down"]);
+    document.getElementById("k-stock").textContent = count(["sold_out", "back_in_stock", "stock_down", "stock_up"]);
+
+    const body = document.getElementById("rows");
+    highlights(changes, ROWS).forEach((c, i) => {
+      const tr = el("tr");
+      tr.append(el("td", "rn", String(i + 2)));
+      const kind = el("td"); kind.append(el("span", "chip " + c.change, LABELS[c.change])); tr.append(kind);
+      tr.append(el("td", null, c.title));
+      tr.append(el("td", null, c.category));
+      const stock = el("td", "n");
+      if (c.low_stock === "True") stock.append(el("span", "flag", c.stock_now + " left"));
+      else stock.textContent = c.stock_now;
+      tr.append(stock);
+      const pct = c.change_pct === "" ? null : Number(c.change_pct);
+      const isPrice = c.change.startsWith("price_");
+      const cls = pct == null || !isPrice ? "n" : "n " + (pct > 0 ? "up" : "down");
+      tr.append(el("td", cls, pct == null ? "–" : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%"));
+      body.append(tr);
+    });
+    // One empty grid row under the data, as in a real sheet.
+    const blank = el("tr");
+    blank.append(el("td", "rn", String(body.rows.length + 1)));
+    for (let i = 0; i < 5; i++) blank.append(el("td"));
+    body.append(blank);
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>
