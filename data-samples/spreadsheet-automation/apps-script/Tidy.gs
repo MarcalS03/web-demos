@@ -121,7 +121,9 @@ function tidyRow(row, lists) {
       continue;
     }
     const hit = matcher(values[field], list);
+    const options = field === f.jobType ? jobTypeCandidates(values[field], list) : [];
     if (hit) set(field, hit);
+    else if (options.length > 1) problem(field, '"' + values[field] + '" could be ' + options.join(' or ') + '. Pick one.');
     else problem(field, '"' + values[field] + '" is not in the ' + label + ' list.');
   }
 
@@ -225,15 +227,31 @@ function matchEngineer(v, engineers) {
   return hits.length === 1 ? hits[0] : null;
 }
 
-/** The list entry itself, or the first keyword that starts a word in what was typed. */
+/** The list entry itself, or the one job type the shorthand points to (null if none or several). */
 function matchJobType(v, jobTypes) {
+  const candidates = jobTypeCandidates(v, jobTypes);
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+/**
+ * Every job type the typed text could mean. What the job is about (shower, radiator, leak...)
+ * decides first; only then do service or install words pick the boiler job type.
+ */
+function jobTypeCandidates(v, jobTypes) {
   const exact = matchExact_(v, jobTypes);
-  if (exact) return exact;
+  if (exact) return [exact];
   const key = ' ' + matchKey(v);
-  for (const [word, jobType] of TIDEWELL.jobTypeKeywords) {
-    if (key.indexOf(' ' + word) !== -1 && jobTypes.indexOf(jobType) !== -1) return jobType;
+  const has = function (word) { return key.indexOf(' ' + word) !== -1; };
+  const k = TIDEWELL.jobTypeKeywords;
+  const found = [];
+  for (const [word, jobType] of k.objects) {
+    if (has(word) && found.indexOf(jobType) === -1) found.push(jobType);
   }
-  return null;
+  if (!found.length) {
+    if (k.service.words.some(has)) found.push(k.service.jobType);
+    else if (k.install.words.some(has)) found.push(k.install.jobType);
+  }
+  return found.filter(function (jobType) { return jobTypes.indexOf(jobType) !== -1; });
 }
 
 function matchStatus(v, statuses) {

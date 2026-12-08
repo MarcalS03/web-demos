@@ -70,6 +70,17 @@ test('problems explain themselves', () => {
   ]);
 });
 
+test('a job type that could be two things is flagged, not guessed', () => {
+  const F = gs.TIDEWELL.field;
+  const row = MESSY[0].slice();
+  row[F.jobType] = 'leak in shower';
+  const result = gs.tidyRow(row, LISTS);
+  assert.equal(result.values[F.jobType], 'leak in shower');
+  assert.deepEqual(result.problems.map((p) => [p.field, p.message]), [
+    [F.jobType, '"leak in shower" could be Leak & burst pipe repair or Bathroom & shower fitting. Pick one.'],
+  ]);
+});
+
 test('tidying is a no-op on clean rows (all 307 sample jobs)', () => {
   for (const j of fixture.jobs) {
     const row = [j.jobNo, j.date, j.customer, j.town, j.engineer, j.jobType, j.hours ?? '', j.materials ?? '', j.status,
@@ -150,7 +161,15 @@ test('job types and statuses from shorthand', () => {
   assert.equal(j('radiator service'), 'Radiators & heating controls');
   assert.equal(j('trv install'), 'Radiators & heating controls');
   assert.equal(j('heating controls service'), 'Radiators & heating controls');
+  assert.equal(j('new boiler service'), 'Boiler service');
+  assert.equal(j('service on new boiler'), 'Boiler service');
+  assert.equal(j('bs'), 'Boiler service');
+  assert.equal(j('boiler service'), 'Boiler service');
+  assert.equal(j('new boiler'), 'New boiler installation');
+  assert.equal(j('boiler install'), 'New boiler installation');
   assert.equal(j('new boiler install'), 'New boiler installation');
+  assert.equal(j('boiler fitted'), 'New boiler installation');
+  assert.equal(j('leak in shower'), null);
   assert.equal(gs.matchStatus('canceled', LISTS.statuses), 'Cancelled');
   assert.equal(gs.matchStatus('maybe', LISTS.statuses), null);
 });

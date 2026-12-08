@@ -50,26 +50,28 @@ const TIDEWELL = {
   },
 
   // Shorthand the office types, mapped to the real list entries. Matching ignores case,
-  // accents and punctuation, so "Leak", "LEAK!" and "leák" all hit the same entry.
-  // The first keyword found wins, so specific words come before the generic "service" and
-  // "install": "shower install" is a bathroom job and "rad service" a radiator job.
-  jobTypeKeywords: [
-    ['emergency', 'Emergency call-out'],
-    ['call out', 'Emergency call-out'],
-    ['callout', 'Emergency call-out'],
-    ['new boiler', 'New boiler installation'],
-    ['leak', 'Leak & burst pipe repair'],
-    ['burst', 'Leak & burst pipe repair'],
-    ['bathroom', 'Bathroom & shower fitting'],
-    ['shower', 'Bathroom & shower fitting'],
-    ['rad', 'Radiators & heating controls'],
-    ['trv', 'Radiators & heating controls'],
-    ['thermostat', 'Radiators & heating controls'],
-    ['controls', 'Radiators & heating controls'],
-    ['bs', 'Boiler service'],
-    ['service', 'Boiler service'],
-    ['install', 'New boiler installation'],
-  ],
+  // accents and punctuation, so "Leak", "LEAK!" and "leák" all hit the same entry. A keyword
+  // matches the start of a word ("rad" also matches "radiator").
+  jobTypeKeywords: {
+    // What the job is about. These decide first: "shower install" is a bathroom job and
+    // "rad service" a radiator job. Words from two of these at once are flagged, not guessed.
+    objects: [
+      ['emergency', 'Emergency call-out'],
+      ['call out', 'Emergency call-out'],
+      ['callout', 'Emergency call-out'],
+      ['leak', 'Leak & burst pipe repair'],
+      ['burst', 'Leak & burst pipe repair'],
+      ['bathroom', 'Bathroom & shower fitting'],
+      ['shower', 'Bathroom & shower fitting'],
+      ['rad', 'Radiators & heating controls'],
+      ['trv', 'Radiators & heating controls'],
+      ['thermostat', 'Radiators & heating controls'],
+      ['controls', 'Radiators & heating controls'],
+    ],
+    // Otherwise it is boiler work: a service word means a service, even on a new boiler.
+    service: { words: ['service', 'bs', 'annual'], jobType: 'Boiler service' },
+    install: { words: ['install', 'fit', 'new boiler'], jobType: 'New boiler installation' },
+  },
   statusWords: {
     booked: 'Booked',
     scheduled: 'Booked',
