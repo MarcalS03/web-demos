@@ -255,8 +255,7 @@ def attach_customers_to_unlinked(invoices: pd.DataFrame, customers: pd.DataFrame
             SOURCE,
             inv["row"],
             inv["invoice_no"],
-            f"{inv['contact'] or 'No contact'}, {inv['description']}, {amount}: "
-            "no matching job found",
+            f"{inv['contact'] or 'No contact'}, {inv['description']}, {amount}: no matching job found",
         )
     return invoices
 

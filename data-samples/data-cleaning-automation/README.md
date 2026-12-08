@@ -100,6 +100,7 @@ Next month, the office drops the new exports into `data/raw/` and runs the same 
 - **Unit tests** ([`tests/test_rules.py`](tests/test_rules.py), [`tests/test_customers.py`](tests/test_customers.py)) cover each cleaning rule on the kinds of values the exports really contain, including the cases that must not match.
 - **End-to-end tests** ([`tests/test_pipeline.py`](tests/test_pipeline.py)) generate fresh exports, run the whole pipeline, and compare the result with the generator's ground truth: every job appears exactly once with the right date, type and status; customers are matched with no false merges and no splits; every invoice is linked to the right job; monthly revenue matches to the cent; the unpaid list, the held invoice and the never-invoiced jobs are exactly the planted ones.
 - **Report tests** ([`tests/test_report.py`](tests/test_report.py), [`tests/test_outputs.py`](tests/test_outputs.py)) check that weeks, job types and ageing add up to the headline numbers, and that the committed report and tables are what `clean.py` produces today.
+- **Edge-case tests** ([`tests/test_edge_cases.py`](tests/test_edge_cases.py)) feed in what the committed data does not contain, such as unreadable dates and a month with no jobs, and check that the pipeline flags them and both reports still build.
 
 ## Tools
 
@@ -128,6 +129,7 @@ To view the web report as it appears on GitHub Pages, serve the repository root 
 - VAT is the Irish 13.5% rate for repair and maintenance work, on every invoice.
 - The euro-sterling rates in `config.py` are illustrative round figures, not official ECB rates.
 - A blank town is filled from the same customer's other records, or else from the main town of the Eircode routing area (A91 is Dundalk), which can be a nearby village in reality.
+- A sterling invoice with no readable date cannot be converted to euro, so it is left out of the euro totals, shown in pounds beside the unpaid total, and listed for the office to check.
 - Payments are matched to invoices one to one; part payments and one payment covering several invoices would need another rule.
 
 ## Files
