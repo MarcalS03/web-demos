@@ -31,7 +31,7 @@ The browser address bar is left blank, and no image shows a phone number, email,
 | `compose.html` | The composition page. `compose.html?site=restaurant` (or `trades`, `personal-brand`) draws one image at 1280x769. Captions and colours are in the `SITES` object at the bottom. |
 | `render.sh` | Serves the repository locally, opens each composition in headless Chrome and saves the three PNGs. |
 | `shots/` | The source screenshots the compositions use, one desktop (1280x769) and one phone (390x844 at 2x) per site. |
-| `data/` | Gallery images for the data analysis gig. Each one is rendered by its sample's own tools, for example `data-samples/public-data-dashboard/tools/render.sh`. |
+| `data/` | Gallery images for the data analysis and spreadsheet automation gigs. Each one is rendered by its sample's own tools, for example `data-samples/public-data-dashboard/tools/render.sh`. |
 
 ### Where the source screenshots come from
 
@@ -79,3 +79,18 @@ The card leaves out the price columns, so the only euro figures are the dashboar
 | `data/excel-sales-dashboard.html` | The composition, drawn at 1280x769. The raw lines and counts come from `data-samples/excel-sales-dashboard/preview/data.js`, so they always match the build. |
 | `data/render-excel-sales-dashboard.sh` | Serves the repository locally and screenshots the composition with headless Chrome (set `CHROME` if it is not on `PATH`). |
 | `data/shots/excel-sales-dashboard-preview.png` | The dashboard section of the sample's web preview at 1280px wide, taken in headless Chrome. It is the same image as `data-samples/excel-sales-dashboard/screenshots/dashboard-web-preview.png`. Re-take it if the build changes. |
+
+## Spreadsheet automation gig
+
+The gig "I will automate your spreadsheets with formulas, macros or Apps Script" has one gallery image so far, also in `data/` and in the same caption style.
+
+![Spreadsheet automation gallery image](data/spreadsheet-automation.png)
+
+`data/spreadsheet-automation.png` draws the Weekly report sheet of the Tidewell job tracker workbook beside the Tidewell tools menu that the sample's Apps Script adds in Google Sheets.
+It is a drawing at thumbnail-friendly sizes, not a screenshot of Excel or Google Sheets.
+Its figures are worked out by the sample's own `Summary.gs` from the build's data, and the formula in the formula bar is read from the workbook, so they always match the build.
+
+| Path | What it is |
+| --- | --- |
+| `data-samples/spreadsheet-automation/gallery/compose.html` | The composition, drawn at 1280x769. |
+| `data-samples/spreadsheet-automation/gallery/render.sh` | Serves the repository locally, screenshots the composition with chrome-devtools-axi and checks the size. It also re-takes the sample's README screenshots. |

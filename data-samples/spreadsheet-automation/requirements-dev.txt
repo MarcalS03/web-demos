@@ -1,0 +1,4 @@
+# Everything in requirements.txt, plus the tools to test and lint. Tested with pytest 9.2.0 and Ruff 0.17.6.
+-r requirements.txt
+pytest>=8
+ruff>=0.6
