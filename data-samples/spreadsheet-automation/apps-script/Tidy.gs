@@ -234,8 +234,9 @@ function matchJobType(v, jobTypes) {
 }
 
 /**
- * Every job type the typed text could mean. What the job is about (shower, radiator, leak...)
- * decides first; only then do service or install words pick the boiler job type.
+ * Every job type the typed text could mean: one per thing named (shower, radiator, leak,
+ * boiler...). Service or install words pick the boiler job type, and count as boiler work
+ * only when a boiler is named or nothing else is.
  */
 function jobTypeCandidates(v, jobTypes) {
   const exact = matchExact_(v, jobTypes);
@@ -247,7 +248,7 @@ function jobTypeCandidates(v, jobTypes) {
   for (const [word, jobType] of k.objects) {
     if (has(word) && found.indexOf(jobType) === -1) found.push(jobType);
   }
-  if (!found.length) {
+  if (k.boiler.some(has) || !found.length) {
     if (k.service.words.some(has)) found.push(k.service.jobType);
     else if (k.install.words.some(has)) found.push(k.install.jobType);
   }

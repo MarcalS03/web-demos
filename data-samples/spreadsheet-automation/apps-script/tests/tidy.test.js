@@ -72,13 +72,18 @@ test('problems explain themselves', () => {
 
 test('a job type that could be two things is flagged, not guessed', () => {
   const F = gs.TIDEWELL.field;
-  const row = MESSY[0].slice();
-  row[F.jobType] = 'leak in shower';
-  const result = gs.tidyRow(row, LISTS);
-  assert.equal(result.values[F.jobType], 'leak in shower');
-  assert.deepEqual(result.problems.map((p) => [p.field, p.message]), [
-    [F.jobType, '"leak in shower" could be Leak & burst pipe repair or Bathroom & shower fitting. Pick one.'],
-  ]);
+  for (const [typed, note] of [
+    ['leak in shower', 'Leak & burst pipe repair or Bathroom & shower fitting'],
+    ['new boiler + rads', 'Radiators & heating controls or New boiler installation'],
+  ]) {
+    const row = MESSY[0].slice();
+    row[F.jobType] = typed;
+    const result = gs.tidyRow(row, LISTS);
+    assert.equal(result.values[F.jobType], typed);
+    assert.deepEqual(result.problems.map((p) => [p.field, p.message]), [
+      [F.jobType, '"' + typed + '" could be ' + note + '. Pick one.'],
+    ]);
+  }
 });
 
 test('tidying is a no-op on clean rows (all 307 sample jobs)', () => {
@@ -170,6 +175,15 @@ test('job types and statuses from shorthand', () => {
   assert.equal(j('new boiler install'), 'New boiler installation');
   assert.equal(j('boiler fitted'), 'New boiler installation');
   assert.equal(j('leak in shower'), null);
+  assert.equal(j('boiler leak'), 'Leak & burst pipe repair');
+  const options = (v) => gs.jobTypeCandidates(v, LISTS.jobTypes);
+  assert.deepEqual(options('new boiler + rads'), ['Radiators & heating controls', 'New boiler installation']);
+  assert.deepEqual(options('new boiler and TRVs'), ['Radiators & heating controls', 'New boiler installation']);
+  assert.deepEqual(options('boiler service + bled rads'), ['Radiators & heating controls', 'Boiler service']);
+  assert.deepEqual(options('bathroom + new boiler'), ['Bathroom & shower fitting', 'New boiler installation']);
+  for (const v of ['new boiler + rads', 'new boiler and TRVs', 'boiler service + bled rads', 'bathroom + new boiler']) {
+    assert.equal(j(v), null, v);
+  }
   assert.equal(gs.matchStatus('canceled', LISTS.statuses), 'Cancelled');
   assert.equal(gs.matchStatus('maybe', LISTS.statuses), null);
 });

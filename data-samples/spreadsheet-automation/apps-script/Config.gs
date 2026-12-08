@@ -53,8 +53,8 @@ const TIDEWELL = {
   // accents and punctuation, so "Leak", "LEAK!" and "leák" all hit the same entry. A keyword
   // matches the start of a word ("rad" also matches "radiator").
   jobTypeKeywords: {
-    // What the job is about. These decide first: "shower install" is a bathroom job and
-    // "rad service" a radiator job. Words from two of these at once are flagged, not guessed.
+    // What the job is about. Each thing named gives one job type; two at once are flagged,
+    // not guessed. A boiler counts too: "new boiler + rads" names two jobs.
     objects: [
       ['emergency', 'Emergency call-out'],
       ['call out', 'Emergency call-out'],
@@ -68,7 +68,10 @@ const TIDEWELL = {
       ['thermostat', 'Radiators & heating controls'],
       ['controls', 'Radiators & heating controls'],
     ],
-    // Otherwise it is boiler work: a service word means a service, even on a new boiler.
+    boiler: ['boiler', 'bs', 'combi'],
+    // Which boiler job: a service word means a service, even on a new boiler. On their own
+    // these words go with whatever else is named: "shower install" is a bathroom job and
+    // "rad service" a radiator job. With nothing else named they mean boiler work.
     service: { words: ['service', 'bs', 'annual'], jobType: 'Boiler service' },
     install: { words: ['install', 'fit', 'new boiler'], jobType: 'New boiler installation' },
   },
