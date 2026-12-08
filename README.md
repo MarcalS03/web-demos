@@ -42,7 +42,7 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the page.
-  These values are intentionally empty until real ones exist, so every contact button points to the contact section and the email button reads "Email me".
+  A value stays empty until a real one exists, and its buttons then point to the contact section (an empty email also makes the email button read "Email me").
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
 - `samples` holds one entry per data analysis sample: name, summary, data source note, tools, live link, case study link and thumbnail.

@@ -13,8 +13,8 @@
  */
 window.HUB_CONTENT = {
   contact: {
-    fiverr: '', // PLACEHOLDER: fill in later with your Fiverr profile URL
-    upwork: '', // PLACEHOLDER: fill in later with your Upwork profile URL
+    fiverr: 'https://www.fiverr.com/mzinoo',
+    upwork: 'https://www.upwork.com/freelancers/~018e4a704d86bf5fe7',
     email: '' // PLACEHOLDER: fill in later with a public work email (not your personal one)
   },
 
