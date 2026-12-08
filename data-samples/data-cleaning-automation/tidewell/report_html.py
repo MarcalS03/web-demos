@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 
 from . import config
-from .metrics import Report
+from .metrics import DATE_UNKNOWN, Report
 
 NAVY = "#13315c"
 ACCENT = "#cc4a0a"
@@ -27,8 +27,14 @@ INK = "#0b2545"
 # ----------------------------------------------------------------------------
 
 
-def eur(value: float, decimals: int = 0) -> str:
+def eur(value: float | None, decimals: int = 0) -> str:
+    if value is None or math.isnan(value):
+        return "-"
     return f"€{value:,.{decimals}f}"
+
+
+def plural(count: int, singular: str, plural_form: str) -> str:
+    return f"{count} {singular if count == 1 else plural_form}"
 
 
 def eur_short(value: float) -> str:
@@ -253,12 +259,19 @@ def render(report: Report, excel_name: str) -> str:
         f'<p class="age__value">{eur(r.amount)}</p><p class="age__count">{r.invoices} invoice{"s" if r.invoices != 1 else ""}</p></div>'
         for i, r in enumerate(report.ageing.itertuples())
     )
+    undated = int((report.unpaid["bucket"] == DATE_UNKNOWN).sum())
+    undated_note = (
+        f'<p class="muted">{plural(undated, "unpaid invoice has", "unpaid invoices have")} no readable date, '
+        "so the ages above leave them out.</p>"
+        if undated
+        else ""
+    )
     unpaid_rows = [
         [
             r.invoice_no,
             r.customer,
             f"{r.date:%d %b}" if r.date else "Unreadable",
-            f"{int(r.days_overdue)} days" if r.days_overdue > 0 else "Not yet due",
+            f"{int(r.days_overdue)} days" if r.days_overdue > 0 else r.bucket,
             eur(r.owed_eur, 2),
         ]
         for r in report.unpaid.head(8).itertuples()
@@ -287,11 +300,20 @@ def render(report: Report, excel_name: str) -> str:
         hinted = int(report.unmatched_payments["detail"].str.contains("Possibly").sum())
         if hinted == count:
             hint = "Each has a likely invoice listed, so nobody gets chased for a bill they have paid."
+            if count == 1:
+                hint = "It has a likely invoice listed, so nobody gets chased for a bill they have paid."
         elif hinted:
-            hint = f"{hinted} have a likely invoice listed; the other {count - hinted} need checking with the bank."
+            hint = (
+                f"{plural(hinted, 'has', 'have')} a likely invoice listed; "
+                f"the other {plural(count - hinted, 'needs', 'need')} checking with the bank."
+            )
         else:
             hint = "None has an open invoice for the same amount, so each needs checking with the bank."
-        leak_items.append(f"<li><b>{count} bank payments match no invoice.</b> {hint}</li>")
+            if count == 1:
+                hint = "It has no open invoice for the same amount, so it needs checking with the bank."
+        leak_items.append(
+            f"<li><b>{plural(count, 'bank payment matches', 'bank payments match')} no invoice.</b> {hint}</li>"
+        )
     if len(report.held):
         h = report.held.iloc[0]
         leak_items.append(
@@ -387,7 +409,7 @@ def render(report: Report, excel_name: str) -> str:
   <section class="card" aria-labelledby="owed-title">
     <h2 id="owed-title">Who still owes you</h2>
     <p class="muted">Unpaid invoices on {long_date(report.export_date)}, incl. VAT. Payment terms are {config.PAYMENT_TERMS_DAYS} days.</p>
-    <div class="ageing">{ageing}</div>
+    <div class="ageing">{ageing}</div>{undated_note}
     {unpaid_table}{more_note}
   </section>
 

@@ -60,6 +60,9 @@ class Report:
     quality: dict = field(default_factory=dict)
 
 
+DATE_UNKNOWN = "Date unknown"
+
+
 def _month_key(d: date) -> str:
     return f"{d.year}-{d.month:02d}"
 
@@ -204,7 +207,9 @@ def build_report(result: Result, month: str | None = None) -> Report:
 
 
 def _bucket(days) -> str:
-    if days is None or pd.isna(days) or days <= 0:
+    if days is None or pd.isna(days):
+        return DATE_UNKNOWN
+    if days <= 0:
         return "Not yet due"
     if days <= 30:
         return "1-30 days overdue"

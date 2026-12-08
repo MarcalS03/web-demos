@@ -75,10 +75,25 @@ def test_sterling_invoice_with_no_date_is_not_counted_as_euro(undated):
 
 def test_reports_build_with_unreadable_dates(undated, tmp_path):
     report = build_report(undated, "2026-11")
-    assert "INV-10060" in set(report.unpaid["invoice_no"])
-    undated_unpaid = report.unpaid[report.unpaid["invoice_no"] == "INV-10060"]
-    assert ">Unreadable<" in render(dataclasses.replace(report, unpaid=undated_unpaid), "report.xlsx")
-    write_excel(undated, report, tmp_path / "report.xlsx")
+    unpaid = report.unpaid.set_index("invoice_no")
+    assert unpaid.loc[["INV-10060", "INV-10109"], "bucket"].tolist() == ["Date unknown", "Date unknown"]
+    assert report.ageing["invoices"].sum() == len(report.unpaid) - 2
+    assert report.unpaid_total == pytest.approx(
+        report.ageing["amount"].sum() + unpaid.loc["INV-10060", "owed_eur"], abs=0.01
+    )
+
+    html = render(report, "report.xlsx")
+    assert "2 unpaid invoices have no readable date, so the ages above leave them out." in html
+    undated_rows = report.unpaid[report.unpaid["bucket"] == "Date unknown"]
+    rows = render(dataclasses.replace(report, unpaid=undated_rows), "report.xlsx")
+    assert rows.count(">Date unknown<") == 2 and ">Unreadable<" in rows and ">-<" in rows
+    assert "Not yet due</td>" not in rows
+
+    path = write_excel(undated, report, tmp_path / "report.xlsx")
+    sheet = pd.read_excel(path, sheet_name="Unpaid invoices", header=3).set_index("Invoice")
+    for number in ("INV-10060", "INV-10109"):
+        assert sheet.loc[number, "Status"] == "Date unknown"
+        assert pd.isna(sheet.loc[number, "Days overdue"])
     write_outputs(undated, tmp_path / "output")
 
 
@@ -104,8 +119,8 @@ def test_month_with_no_jobs_reports_zeros(result):
 def _leak_sentence(report, details: list[str]) -> str:
     unmatched = pd.DataFrame({"what": "Bank payments that match no invoice", "detail": details})
     html = render(dataclasses.replace(report, unmatched_payments=unmatched), "report.xlsx")
-    start = html.index("bank payments match no invoice.</b>")
-    return html[start : html.index("</li>", start)]
+    start = html.index("match no invoice.</b>") if len(details) > 1 else html.index("matches no invoice.</b>")
+    return html[html.rindex("<li>", 0, start) : html.index("</li>", start)]
 
 
 HINTED = "EUR 5.00 matches no invoice. Possibly INV-1 (same amount, still unpaid)."
@@ -115,12 +130,13 @@ UNHINTED = "EUR 7.00 matches no invoice."
 @pytest.mark.parametrize(
     ("details", "expected"),
     [
-        ([HINTED] * 2, "Each has a likely invoice"),
-        (
-            [HINTED, UNHINTED],
-            "1 have a likely invoice listed; the other 1 need checking",
-        ),
-        ([UNHINTED] * 2, "None has an open invoice for the same amount"),
+        ([HINTED] * 2, "2 bank payments match no invoice.</b> Each has a likely invoice"),
+        ([HINTED], "1 bank payment matches no invoice.</b> It has a likely invoice"),
+        ([HINTED, UNHINTED], "1 has a likely invoice listed; the other 1 needs checking"),
+        ([HINTED, HINTED, UNHINTED], "2 have a likely invoice listed; the other 1 needs checking"),
+        ([HINTED, UNHINTED, UNHINTED], "1 has a likely invoice listed; the other 2 need checking"),
+        ([UNHINTED] * 2, "None has an open invoice for the same amount, so each needs"),
+        ([UNHINTED], "It has no open invoice for the same amount, so it needs"),
     ],
 )
 def test_leak_text_only_claims_likely_invoices_that_exist(result, details, expected):

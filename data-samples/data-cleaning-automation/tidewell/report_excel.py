@@ -288,7 +288,7 @@ def unpaid_sheet(wb: Workbook, report: Report) -> None:
             "owed_eur": "Owed (EUR)",
         }
     )
-    df["Days overdue"] = df["Days overdue"].fillna(0).astype(int)
+    df["Days overdue"] = df["Days overdue"].astype("Int64")
     _write_table(
         ws, df, 4, {"Invoice total": "#,##0.00", "Owed (EUR)": EUR_FORMAT}, {"Customer": 26, "Work": 30, "Status": 22}
     )
