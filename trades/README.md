@@ -109,6 +109,7 @@ Each was resized and converted to WebP, and its embedded metadata was removed.
 ### Fonts
 
 [Inter](https://github.com/rsms/inter) and [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) are used under the [SIL Open Font License 1.1](https://openfontlicense.org/).
+Their copyright notices and the full license text ship next to the font files in [`fonts/OFL-Inter.txt`](fonts/OFL-Inter.txt) and [`fonts/OFL-PlusJakartaSans.txt`](fonts/OFL-PlusJakartaSans.txt).
 
 ### Map
 

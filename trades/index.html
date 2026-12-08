@@ -47,7 +47,7 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 54.0, "longitude": -6.405 },
     "areaServed": [
-      "Dundalk", "Blackrock", "Knockbridge", "Jenkinstown", "Castlebellingham", "Louth", "Inniskeen",
+      "Dundalk", "Blackrock", "Knockbridge", "Jenkinstown", "Castlebellingham", "Louth", "Tallanstown",
       "Carlingford", "Omeath", "Ardee", "Dunleer", "Annagassan", "Collon", "Clogherhead", "Termonfeckin", "Drogheda"
     ],
     "openingHoursSpecification": [
@@ -153,7 +153,7 @@
                width="1100" height="825" fetchpriority="high" decoding="async"
                alt="A Tidewell heating engineer in work gloves servicing a wall-mounted boiler with its cover off">
           <div class="hero__chip">
-            <span>Avg. emergency arrival</span>
+            <span>Avg. emergency arrival in Dundalk</span>
             <strong>under 60 min</strong>
           </div>
           <div class="hero__rating">
@@ -333,13 +333,13 @@
         <figure class="map">
           <svg viewBox="0 0 383 430" role="img" aria-labelledby="map-title map-desc">
             <title id="map-title">Tidewell service area map</title>
-            <desc id="map-desc">Illustrative map of County Louth. A shaded circle around Dundalk marks the same-day zone, which covers Blackrock, Knockbridge, Jenkinstown, Castlebellingham, Louth village and Inniskeen. Carlingford, Omeath, Ardee, Dunleer, Annagassan, Collon, Clogherhead, Termonfeckin and Drogheda are covered next day.</desc>
+            <desc id="map-desc">Illustrative map of County Louth. A shaded circle around Dundalk marks the same-day zone, which covers Blackrock, Knockbridge, Jenkinstown, Castlebellingham, Louth village and Tallanstown. Carlingford, Omeath, Ardee, Dunleer, Annagassan, Collon, Clogherhead, Termonfeckin and Drogheda are covered next day.</desc>
             <defs>
               <clipPath id="map-clip"><rect width="383" height="430" rx="18"/></clipPath>
             </defs>
             <g clip-path="url(#map-clip)">
               <rect width="383" height="430" fill="#eef2f6"/>
-              <circle class="map__zone" cx="173.8" cy="120" r="108"/>
+              <circle class="map__zone" cx="173.8" cy="120" r="118"/>
               <path class="map__sea" d="M218 0 260.4 33 303.4 80 335.8 87 344.7 135 312.3 145 265.1 135 200.3 115 201 157 203.3 200 212.1 235 229.8 270 271 310 285.8 325 268.1 350 262.2 385 276.9 430H383V90L353.5 80 312.3 45 294.6 20 265.1 15 235.7 0Z"/>
               <text class="map__county" x="26" y="312">CO. LOUTH</text>
               <text class="map__water" x="296" y="232">Irish Sea</text>
@@ -351,8 +351,8 @@
                 <g class="town"><circle cx="246.3" cy="104" r="4"/><text x="240" y="94" text-anchor="end">Jenkinstown</text></g>
                 <g class="town"><circle cx="190" cy="157" r="4"/><text x="182" y="161" text-anchor="end">Blackrock</text></g>
                 <g class="town"><circle cx="127.3" cy="150" r="4"/><text x="121" y="146" text-anchor="end">Knockbridge</text></g>
-                <g class="town"><circle cx="67.8" cy="117" r="4"/><text x="60" y="121" text-anchor="end" class="town__label--left">Inniskeen</text></g>
-                <g class="town"><circle cx="94.3" cy="165" r="4"/><text x="88" y="183" text-anchor="middle">Louth</text></g>
+                                <g class="town"><circle cx="94.3" cy="165" r="4"/><text x="88" y="183" text-anchor="middle">Louth</text></g>
+                <g class="town"><circle cx="90.7" cy="200" r="4"/><text x="84" y="204" text-anchor="end">Tallanstown</text></g>
                 <g class="town"><circle cx="183.2" cy="223" r="4"/><text x="175" y="227" text-anchor="end">Castlebellingham</text></g>
                 <g class="town town--next"><circle cx="212.1" cy="235" r="4"/><text x="218" y="250">Annagassan</text></g>
                 <g class="town town--next"><circle cx="94.9" cy="262" r="4"/><text x="102" y="266">Ardee</text></g>
@@ -378,14 +378,14 @@
           <div class="zones">
             <div class="zone">
               <h3><span class="zone__key" aria-hidden="true"></span>Same-day zone</h3>
-              <ul><li>Dundalk</li><li>Blackrock</li><li>Knockbridge</li><li>Jenkinstown</li><li>Castlebellingham</li><li>Louth village</li><li>Inniskeen</li></ul>
+              <ul><li>Dundalk</li><li>Blackrock</li><li>Knockbridge</li><li>Jenkinstown</li><li>Castlebellingham</li><li>Louth village</li><li>Tallanstown</li></ul>
             </div>
             <div class="zone">
               <h3><span class="zone__key zone__key--next" aria-hidden="true"></span>Next-day zone</h3>
               <ul><li>Carlingford</li><li>Omeath</li><li>Ardee</li><li>Dunleer</li><li>Annagassan</li><li>Collon</li><li>Clogherhead</li><li>Termonfeckin</li><li>Drogheda</li></ul>
             </div>
           </div>
-          <p class="area__note"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg>Emergencies: anywhere in Co. Louth, 24/7, usually within the hour.</p>
+          <p class="area__note"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg>Emergencies: anywhere in Co. Louth, 24/7. Under 60 minutes around Dundalk, around 90 elsewhere.</p>
         </div>
       </div>
     </section>
@@ -457,7 +457,7 @@
                 <select id="town" name="town" required aria-describedby="town-error">
                   <option value="">Choose your area</option>
                   <option>Dundalk</option><option>Blackrock</option><option>Knockbridge</option><option>Jenkinstown</option>
-                  <option>Castlebellingham</option><option>Louth village</option><option>Inniskeen</option><option>Carlingford</option>
+                  <option>Castlebellingham</option><option>Louth village</option><option>Tallanstown</option><option>Carlingford</option>
                   <option>Omeath</option><option>Ardee</option><option>Dunleer</option><option>Annagassan</option><option>Collon</option>
                   <option>Clogherhead</option><option>Termonfeckin</option><option>Drogheda</option><option>Somewhere else in Co. Louth</option>
                 </select>

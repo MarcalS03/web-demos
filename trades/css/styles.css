@@ -1594,7 +1594,10 @@ ol {
     display: block;
   }
 
-  .topbar__hours,
+  .topbar__hours {
+    display: inline;
+  }
+
   .hero__call {
     display: inline-flex;
   }
