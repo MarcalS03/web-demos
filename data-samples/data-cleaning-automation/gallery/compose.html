@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Fiverr gallery composition: data cleaning</title>
+<!--
+  Composes the 1280x769 Fiverr gallery image for this sample: real rows from the messy
+  office spreadsheet (data/raw/, seed 2026) on the left, and a screenshot of the generated
+  report on the right. render.sh serves the repository, opens this page at 1280x769 and
+  screenshots it to fiverr-gallery/data/data-cleaning-automation.png.
+  The rows are rows 1-21 of the real file, unedited apart from collapsed double spaces.
+  Red cells ("x") needed a fix; amber cells ("w") are junk rows or cancellations the pipeline read from text.
+-->
+<style>
+  @font-face { font-family: "Manrope"; src: url("../../../hub/fonts/manrope-latin-var.woff2") format("woff2");
+    font-weight: 200 800; font-display: block; }
+  @font-face { font-family: "Inter"; src: url("../report/assets/fonts/inter-latin-var.woff2") format("woff2");
+    font-weight: 400 700; font-display: block; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 769px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #f7f8fa;
+    color: #0b2545;
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wash { position: absolute; left: -110px; top: 330px; width: 1500px; height: 1500px; border-radius: 50%; background: #e7eef8; }
+
+  /* ---------- Caption ---------- */
+  .caption { position: absolute; left: 56px; right: 56px; top: 38px; display: flex; align-items: center; justify-content: space-between; }
+  .title { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .title em { font-style: normal; color: #b53f09; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #b53f09; }
+  .eyebrow::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: currentColor; }
+
+  /* ---------- Before: the spreadsheet ---------- */
+  .sheet {
+    position: absolute; left: 56px; top: 150px; width: 500px; height: 571px;
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 60px -24px rgba(11, 37, 69, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  .sheet__bar { height: 34px; background: #1d6f42; color: #fff; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    font-size: 13px; font-weight: 600; }
+  .sheet__bar span { opacity: .8; font-weight: 400; }
+  .sheet table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 12px; }
+  .sheet th, .sheet td { border: 1px solid #e3e6ea; height: 23px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: clip; text-align: left; }
+  .sheet thead th { background: #f3f4f6; color: #6b7280; font-weight: 500; text-align: center; height: 22px; }
+  .sheet tbody th { background: #f3f4f6; color: #6b7280; font-weight: 500; text-align: center; width: 30px; }
+  .sheet td { color: #1f2937; }
+  .sheet tr.head td { font-weight: 700; }
+  .sheet td.x { background: #fde2e1; color: #9b1c13; box-shadow: inset 0 0 0 1.5px #e8746b; }
+  .sheet td.w { background: #fff1db; color: #8a4b00; }
+  .sheet__tab { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #f3f4f6; border-top: 1px solid #e3e6ea;
+    display: flex; align-items: end; padding-left: 36px; font-size: 12px; }
+  .sheet__tab span { background: #fff; padding: 5px 14px 6px; border: 1px solid #e3e6ea; border-top: 0; color: #1d6f42; font-weight: 700; }
+
+  /* ---------- Arrow ---------- */
+  .arrow { position: absolute; left: 557px; top: 405px; width: 50px; height: 50px; border-radius: 50%; background: #cc4a0a;
+    display: grid; place-items: center; box-shadow: 0 12px 24px -10px rgba(204, 74, 10, 0.7); z-index: 2; }
+  .arrow svg { width: 26px; height: 26px; }
+
+  /* ---------- After: the report ---------- */
+  .browser { position: absolute; left: 618px; top: 150px; width: 606px; border-radius: 12px; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 60px -24px rgba(11, 37, 69, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .browser__bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #f1f2f4; border-bottom: 1px solid #e2e4e8; }
+  .browser__bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .browser__bar i:nth-child(1) { background: #ec6a5e; } .browser__bar i:nth-child(2) { background: #f4bf4f; } .browser__bar i:nth-child(3) { background: #61c554; }
+  /* Blank address pill: Fiverr does not allow URLs in gallery images. */
+  .browser__bar b { flex: 0 0 38%; height: 18px; margin: 0 auto; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px #e2e4e8; }
+  .browser__shot { height: 537px; overflow: hidden; }
+  .browser__shot img { display: block; width: 100%; }
+
+  .tag { position: absolute; top: 116px; font: 700 14px "Manrope", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5a6b85; }
+  .tag--before { left: 58px; } .tag--after { left: 620px; }
+</style>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <div class="caption">
+    <h1 class="title">Messy data → <em>clean report</em></h1>
+    <p class="eyebrow">Python + Excel</p>
+  </div>
+
+  <p class="tag tag--before">Before: 4 messy exports</p>
+  <p class="tag tag--after">After: one automatic report</p>
+
+  <div class="sheet">
+    <div class="sheet__bar">jobs_jun-aug_office-spreadsheet.xlsx <span>· 1 of 4 exports</span></div>
+    <table>
+      <colgroup><col style="width:26px"><col style="width:79px"><col style="width:108px"><col style="width:118px"><col style="width:84px"><col></colgroup>
+      <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        <tr><th>1</th><td class="w" colspan="5">Tidewell jobs 2026 - DO NOT DELETE ROWS</td></tr>
+        <tr class="head"><th>2</th><td>Date</td><td>Customer</td><td>Address</td><td>Town</td><td>Job</td></tr>
+        <tr><th>3</th><td class="w" colspan="5">JUNE</td></tr>
+        <tr><th>4</th><td>01/06/2026</td><td>Anne McArdle</td><td>117 Fairgreen Terrace</td><td>Carlingford</td><td>Burst pipe</td></tr>
+        <tr><th>5</th><td class="x">1/6/26</td><td>Aoife Duffy</td><td>118 Willow Crescent</td><td>Carlingford</td><td class="x">BS</td></tr>
+        <tr><th>6</th><td>01/06/2026</td><td>Harbour Lettings Ltd</td><td>65 Cois Abhann</td><td>Dundalk</td><td>boiler replacement</td></tr>
+        <tr><th>7</th><td>01/06/2026</td><td>Bridget Smyth</td><td>123 Church Street</td><td>Drogheda</td><td>heating controls</td></tr>
+        <tr><th>8</th><td class="x">1st June</td><td>Dermot Walsh</td><td>51 Seaview Close</td><td>Carlingford</td><td class="w">CANCELLED - EMERGENCY</td></tr>
+        <tr><th>9</th><td>01/06/2026</td><td class="x">JOHN MCCANN</td><td class="x">122 Chpel Lane</td><td>Blackrock</td><td>leak repair</td></tr>
+        <tr><th>10</th><td>01/06/2026</td><td>Thomas Mulligan</td><td>28 Radharc na Mara</td><td>Dundalk</td><td class="w">CANCELLED - annual service</td></tr>
+        <tr><th>11</th><td>02/06/2026</td><td class="x">CATHERINE DUFFY</td><td>53 Harbour Drive</td><td>Blackrock</td><td>leak under sink</td></tr>
+        <tr><th>12</th><td>02/06/2026</td><td>Niamh Connolly</td><td>49 Riverside Terrace</td><td>Drogheda</td><td>service - oil boiler</td></tr>
+        <tr><th>13</th><td>02/06/2026</td><td class="x">liam mackin</td><td>21 Radharc na Mara</td><td>Dundalk</td><td>shower install</td></tr>
+        <tr><th>14</th><td>02/06/2026</td><td>Thomas Toner</td><td>25 Bayview Avenue</td><td>Dunleer</td><td>burst pipe attic</td></tr>
+        <tr><th>15</th><td>03/06/2026</td><td>Fergal Hanratty</td><td class="x">69 Fairgreen Tce</td><td>Blackrock</td><td>leak under sink</td></tr>
+        <tr><th>16</th><td>03/06/2026</td><td>Patrick Callan</td><td>17 Station Road</td><td class="x">BLACKROCK</td><td>Burst pipe</td></tr>
+        <tr><th>17</th><td>03/06/2026</td><td class="x">Á. Dunne</td><td>90 Ard na Mara</td><td>Blackrock</td><td>annual service</td></tr>
+        <tr><th>18</th><td>04/06/2026</td><td>Fiona Carroll</td><td class="x">92 Marsh Ln</td><td>Dundalk</td><td class="x">rads bled + TRVs</td></tr>
+        <tr><th>19</th><td>04/06/2026</td><td>Seán Mulligan</td><td>29 Oaklands Park</td><td>Blackrock</td><td>new radiator</td></tr>
+        <tr><th>20</th><td class="x">4 Jun 2026</td><td>Deirdre Moore</td><td>33 Oaklands Park</td><td>Castlebellingham</td><td>annual service</td></tr>
+        <tr><th>21</th><td>04/06/2026</td><td class="x">Michael Moorre</td><td class="x">81 Hill St</td><td class="x"></td><td>emergency - no heat</td></tr>
+      </tbody>
+    </table>
+    <div class="sheet__tab"><span>Jobs 2026</span></div>
+  </div>
+
+  <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+
+  <div class="browser">
+    <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div class="browser__shot"><img id="report" src="report-desktop.png" alt=""></div>
+  </div>
+
+<script>
+  // Mark the page ready once the fonts and the screenshot have loaded,
+  // so render.sh never captures a half-drawn image.
+  Promise.all([
+    document.fonts.load('800 64px "Manrope"'),
+    document.fonts.load('400 12.5px "Inter"'),
+    ...[...document.images].map((img) => img.decode()),
+  ]).then(() => { document.body.dataset.ready = "true"; });
+</script>
+</body>
+</html>
