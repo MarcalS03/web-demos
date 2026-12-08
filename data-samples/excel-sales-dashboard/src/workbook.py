@@ -28,7 +28,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-from analysis import MONTHS, WEEKDAYS, Summary
+from analysis import MONTHS, WEEKDAYS, Summary, euro
 
 # Fixed "created" and "modified" date for the workbook, so rebuilds are byte-identical.
 BUILD_STAMP = dt.datetime(2026, 1, 1)
@@ -295,11 +295,11 @@ def build_dashboard(ws, summary_ws, s: Summary, pos: dict, findings: list[dict],
     best = int(m["net_sales"].idxmax())
     busiest = s.weekday["net_sales"].idxmax()
     peak_hour = int(s.hourly["orders"].idxmax())
-    _kpi(ws, 2, "Net sales", k["net_sales"], EUR, f"after €{k['refunds']:,.0f} of refunds")
+    _kpi(ws, 2, "Net sales", k["net_sales"], EUR, f"after {euro(k['refunds'])} of refunds")
     _kpi(ws, 5, "Orders", k["orders"], INT, f"{k['orders_per_day']:.0f} a day on average")
     _kpi(ws, 8, "Average order", k["aov"], EUR2, f"{k['items_per_order']:.1f} items per order")
     mom = m.loc[best, "mom_change"]
-    best_note = f"€{m.loc[best, 'net_sales']:,.0f}" + ("" if pd.isna(mom) else f", {mom:+.0%} on {MONTHS[best - 2]}")
+    best_note = euro(m.loc[best, 'net_sales']) + ("" if pd.isna(mom) else f", {mom:+.0%} on {MONTHS[best - 2]}")
     _kpi(ws, 11, "Best month", MONTHS[best - 1], None, best_note)
     _kpi(ws, 14, "Busiest day", WEEKDAYS[busiest], None, f"{s.weekday.loc[busiest, 'share_of_sales']:.0%} of the year's sales")
     _kpi(ws, 17, "Peak hour", f"{peak_hour:02d}:00-{peak_hour + 1:02d}:00", None,
@@ -478,7 +478,7 @@ def build_dashboard(ws, summary_ws, s: Summary, pos: dict, findings: list[dict],
     ws.merge_cells(start_row=note_row, start_column=2, end_row=note_row, end_column=19)
     q = ws.cell(note_row, 2,
                 f"Data quality: {counts['Raw rows read']:,} raw rows from two tills became {counts['Clean rows']:,} clean sales lines. "
-                f"Summing the raw files as received would overstate the year by €{impact['overstated_by']:,.0f}. "
+                f"Summing the raw files as received would overstate the year by {euro(impact['overstated_by'])}. "
                 "Every fix is listed on the Cleaning log sheet.")
     q.font = font(9, color=INK_SOFT, italic=True)
     ws.merge_cells(start_row=note_row + 1, start_column=2, end_row=note_row + 1, end_column=19)

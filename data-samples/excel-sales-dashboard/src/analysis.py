@@ -10,6 +10,7 @@ Definitions used throughout:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import ROUND_HALF_UP, Decimal
 
 import pandas as pd
 
@@ -138,7 +139,8 @@ BAKES = {"Fruit Scone, Jam & Cream", "Lemon Drizzle Slice"}
 
 
 def euro(value: float) -> str:
-    return f"€{value:,.0f}"
+    """Whole euros, rounding halves up like Excel and JavaScript so every output shows the same figure."""
+    return f"€{Decimal(str(value)).quantize(Decimal(1), rounding=ROUND_HALF_UP):,}"
 
 
 def findings(summary: Summary, clean: pd.DataFrame, impact: dict) -> list[dict]:

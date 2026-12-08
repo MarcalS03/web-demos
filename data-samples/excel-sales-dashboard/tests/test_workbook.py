@@ -48,6 +48,12 @@ def test_kpi_tiles_show_the_analysis_values(built):
     assert ws["N6"].value == "Saturday"
 
 
+def test_best_month_note_rounds_half_up_like_the_preview_and_readme(built):
+    wb, s, *_ = built
+    assert s.monthly.loc[8, "net_sales"] == pytest.approx(59950.5)
+    assert wb["Dashboard"]["K7"].value.startswith("€59,951,")
+
+
 def _ref(series):
     return series.val.numRef.f, (series.cat.strRef or series.cat.numRef).f if series.cat else None
 
