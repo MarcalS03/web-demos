@@ -16,7 +16,7 @@ window.HUB_CONTENT = {
   contact: {
     fiverr: 'https://www.fiverr.com/mzinoo',
     upwork: 'https://www.upwork.com/freelancers/~018e4a704d86bf5fe7',
-    email: '' // PLACEHOLDER: the Soteras Digital work email once it exists (not a personal one)
+    email: 'hello@soterasdigital.com'
   },
 
   demos: [

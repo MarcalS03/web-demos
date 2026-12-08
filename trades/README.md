@@ -7,7 +7,7 @@ It shows what a small trades or service business gets from a freelance web build
 The name, address, phone number (042 555 0199), email (tidewell@example.com), reviews and statistics are all made up for this demo.
 The site says so in the footer, the reviews section and the form confirmation.
 
-Live demo: <https://marcals03.github.io/web-demos/trades/>
+Live demo: <https://soterasdigital.com/trades/>
 
 ![Desktop hero](screenshots/01-desktop-hero.png)
 

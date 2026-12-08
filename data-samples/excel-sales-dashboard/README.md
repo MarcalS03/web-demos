@@ -2,7 +2,7 @@
 
 A year of messy till exports from a small café, cleaned in Python and turned into an Excel workbook with a one-page dashboard, the tables behind it and a full cleaning log.
 
-**Web preview:** <https://marcals03.github.io/web-demos/data-samples/excel-sales-dashboard/>
+**Web preview:** <https://soterasdigital.com/data-samples/excel-sales-dashboard/>
 **Workbook:** [`saltmarsh-sales-dashboard-2025.xlsx`](saltmarsh-sales-dashboard-2025.xlsx) (5 MB)
 
 > **Fictional business, synthetic data.**
