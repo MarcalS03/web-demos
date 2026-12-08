@@ -56,6 +56,14 @@ print(f"{path} ({w}x{h})")
 PY
 }
 
+# Deletes $1, screenshots the page to it and checks it is exactly $2 x $3 pixels,
+# so a failed capture can never leave an older file in place.
+shoot() {
+  rm -f "$1"
+  axi screenshot "$1" >/dev/null
+  check_size "$@"
+}
+
 set_viewport() {
   axi emulate --viewport "$1" | grep -Fq "$1" || { echo "Could not set the browser viewport to $1" >&2; exit 1; }
 }
@@ -83,16 +91,22 @@ if $recapture; then
     return [...document.querySelectorAll("header, .hero")].every((el) => !/\d{3} \d{4}/.test(el.innerText));
   })' "A phone number is still visible in the trades header or hero"
   axi wait 800 >/dev/null
-  axi screenshot "$here/shots/trades-desktop.png" >/dev/null
-  check_size "$here/shots/trades-desktop.png" 1280 769
+  shoot "$here/shots/trades-desktop.png" 1280 769
 
   # Personal brand phone view at a full 390x844 phone screen (2x), so it fills the phone frame.
+  # At the top of the page the screen would end partway through the first hero button, so the
+  # capture scrolls down to the hero photo. Most of the spare space goes below the buttons, clear of
+  # the phone frame's rounded corners.
   set_viewport "390x844x2,mobile,touch"
   axi open "$base/personal-brand/" >/dev/null
-  expect_true '() => document.fonts.ready.then(() => { window.scrollTo(0, 0); return true; })' "Personal brand page did not load"
+  expect_true '() => document.fonts.ready.then(() => {
+    const top = document.querySelector(".hero__media").getBoundingClientRect().top + window.scrollY;
+    const bottom = document.querySelector(".hero__ctas").getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo(0, Math.round(top - (window.innerHeight - (bottom - top)) / 4));
+    return top >= window.scrollY && bottom <= window.scrollY + window.innerHeight;
+  })' "The personal brand hero photo and buttons do not fit on one phone screen"
   axi wait 800 >/dev/null
-  axi screenshot "$here/shots/personal-brand-mobile.png" >/dev/null
-  check_size "$here/shots/personal-brand-mobile.png" 780 1688
+  shoot "$here/shots/personal-brand-mobile.png" 780 1688
 fi
 
 # Gallery images: 1280x769 at 1x, Fiverr's gallery image size.
@@ -110,6 +124,5 @@ for site in restaurant trades personal-brand; do
       setTimeout(check, 50);
     })();
   })' "compose.html did not finish loading for $site"
-  axi screenshot "$out" >/dev/null
-  check_size "$out" 1280 769
+  shoot "$out" 1280 769
 done

@@ -40,6 +40,7 @@ The browser address bar is left blank, and no image shows a phone number, email,
 - `trades-desktop.png` is a fresh capture of the trades hero in which the two phone-number buttons read "Call us".
   The label is changed in the browser for the capture only, the trades site keeps its number.
 - `personal-brand-mobile.png` is a fresh capture of the personal brand home page at a full 390x844 phone screen, so it fills the phone frame.
+  It is scrolled to the hero photo so the screen ends on whitespace below the hero buttons instead of cutting through one.
 
 ## Regenerating
 
