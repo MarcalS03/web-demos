@@ -251,7 +251,8 @@
       { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 100, y1: 100, line: { color: '#9AA6B8', width: 1, dash: 'dash' }, layer: 'below' }
     ];
     var annotations = [
-      { xref: 'x', yref: 'paper', x: '2021-03-08', y: 1, yanchor: 'top', text: 'Covid shop<br>closures', showarrow: false, font: { size: 11, color: COLOURS.muted } }
+      // Left-aligned to the band's start so the note never spills over the y-axis tick labels.
+      { xref: 'x', yref: 'paper', x: '2021-01-01', y: 1, xanchor: 'left', yanchor: 'top', xshift: 4, align: 'left', text: 'Covid shop<br>closures', showarrow: false, font: { size: 11, color: COLOURS.muted } }
     ];
     var gap = Math.abs(lastValue - lastVolume);
     if (sa && gap >= 1.5) {
