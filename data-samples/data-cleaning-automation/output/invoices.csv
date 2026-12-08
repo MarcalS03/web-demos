@@ -1,0 +1,370 @@
+invoice_no,date,job_ref,customer_id,contact,description,job_type,currency,net,vat,gross,net_eur,gross_eur,status,paid_on,due_date,days_overdue,held_for_review,link_method,source_row
+INV-10021,2026-06-01,SH-004,C0001,Anne McArdle,Leak detection and repair,Leak & burst pipe repair,EUR,167.40,22.60,190.00,167.40,190.00,Paid,2026-06-14,2026-06-15,,False,Matched on customer and date,2
+INV-10022,2026-06-01,SH-005,C0002,Aoife Duffy,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-01,2026-06-15,,False,Matched on customer and date,3
+INV-10023,2026-06-01,SH-006,C0003,Harbour Lettings Ltd,Supply & fit new boiler,New boiler installation,EUR,3215.86,434.14,3650.00,3215.86,3650.00,Paid,2026-06-14,2026-06-15,,False,Matched on customer and date,4
+INV-10024,2026-06-02,SH-007,C0004,Bridget Smyth,Radiator replacement,Radiators & heating controls,EUR,889.87,120.13,1010.00,889.87,1010.00,Paid,2026-06-10,2026-06-16,,False,Matched on customer and date,5
+INV-10025,2026-06-04,SH-009,C0006,John McCann,Burst pipe repair,Leak & burst pipe repair,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-06-07,2026-06-18,,False,Matched on customer and date,6
+INV-10026,2026-06-03,SH-011,C0008,Catherine Duffy,Burst pipe repair,Leak & burst pipe repair,EUR,264.32,35.68,300.00,264.32,300.00,Paid,2026-07-24,2026-06-17,,False,Matched on customer and date,7
+INV-10027,2026-06-02,SH-012,C0009,Niamh Connolly,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-02,2026-06-16,,False,Matched on customer and date,8
+INV-10028,2026-06-05,SH-013,C0010,Liam Mackin,En-suite fit-out,Bathroom & shower fitting,EUR,1101.32,148.68,1250.00,1101.32,1250.00,Paid,2026-06-13,2026-06-19,,False,Matched on customer and date,9
+INV-10029,2026-06-03,SH-014,C0011,Thomas Toner,Burst pipe repair,Leak & burst pipe repair,EUR,383.26,51.74,435.00,383.26,435.00,Paid,2026-06-10,2026-06-17,,False,Matched on customer and date,10
+INV-10030,2026-06-06,SH-015,C0012,Fergal Hanratty,Leak repair,Leak & burst pipe repair,EUR,356.83,48.17,405.00,356.83,405.00,Paid,2026-06-23,2026-06-20,,False,Matched on customer and date,11
+INV-10031,2026-06-04,SH-016,C0013,Patrick Callan,Leak detection and repair,Leak & burst pipe repair,EUR,79.30,10.70,90.00,79.30,90.00,Paid,2026-07-06,2026-06-18,,False,Matched on customer and date,12
+INV-10032,2026-06-03,SH-017,C0014,Áine Dunne,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-03,2026-06-17,,False,Matched on customer and date,13
+INV-10033,2026-06-04,SH-018,C0015,Fiona Crroll,Power flush,Radiators & heating controls,EUR,268.72,36.28,305.00,268.72,305.00,Paid,2026-06-09,2026-06-18,,False,Matched on customer and date,14
+INV-10034,2026-06-05,SH-019,C0016,Seán Mulligan,Heating controls upgrade,Radiators & heating controls,EUR,475.77,64.23,540.00,475.77,540.00,Paid,2026-06-12,2026-06-19,,False,Matched on customer and date,15
+INV-10035,2026-06-04,SH-020,C0017,Deirdre Moore,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-08,2026-06-18,,False,Matched on customer and date,16
+INV-10036,2026-06-04,SH-021,C0018,Michael Moore,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-06-04,2026-06-18,,False,Matched on customer and date,17
+INV-10037,2026-06-08,SH-023,C0020,John Murphy,Annual boiler service,Boiler service,GBP,92.51,12.49,105.00,108.24,122.85,Paid,2026-06-30,2026-06-22,,False,Matched on customer and date,18
+INV-10038,2026-06-08,SH-024,C0021,Siobhán Mackin,Supply & fit new boiler,New boiler installation,EUR,2202.64,297.36,2500.00,2202.64,2500.00,Paid,2026-06-13,2026-06-22,,False,Matched on customer and date,19
+INV-10039,2026-06-08,SH-025,C0022,L. Byne,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-16,2026-06-22,,False,Matched on customer and date,20
+INV-10040,2026-06-09,SH-026,C0023,Noel Sheridan,Leak detection and repair,Leak & burst pipe repair,EUR,414.10,55.90,470.00,414.10,470.00,Paid,2026-06-22,2026-06-23,,False,Matched on customer and date,21
+INV-10041,2026-06-09,SH-027,C0024,,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-09,2026-06-23,,False,Matched on customer and date,22
+INV-10042,2026-06-09,SH-028,C0025,John McArdle,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-06-09,2026-06-23,,False,Matched on customer and date,23
+INV-10043,2026-06-09,SH-029,C0015,Fiona Carroll,Supply & fit new boiler,New boiler installation,EUR,3039.65,410.35,3450.00,3039.65,3450.00,Paid,2026-06-19,2026-06-23,,False,Matched on customer and date,24
+INV-10044,2026-06-12,SH-030,C0026,Ciarán Brennan,Leak repair,Leak & burst pipe repair,EUR,378.85,51.15,430.00,378.85,430.00,Unpaid,,2026-06-26,164.00,False,Matched on customer and date,25
+INV-10045,2026-06-10,SH-031,C0027,Niall McKenna,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-10,2026-06-24,,False,Matched on customer and date,26
+INV-10046,2026-06-12,SH-032,C0013,Patrick Callan,Burst pipe repair,Leak & burst pipe repair,EUR,92.51,12.49,105.00,92.51,105.00,Paid,2026-06-18,2026-06-26,,False,Matched on customer and date,27
+INV-10047,2026-06-12,SH-033,C0028,Ciara Kavanagh,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-12,2026-06-26,,False,Matched on customer and date,28
+INV-10048,2026-06-12,SH-034,C0016,S. Mulligan,Emergency call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-06-12,2026-06-26,,False,Matched on customer and date,29
+INV-10049,2026-06-13,SH-035,C0003,Harbour Lettings Ltd,Leak detection and repair,Leak & burst pipe repair,EUR,246.70,33.30,280.00,246.70,280.00,Paid,2026-06-21,2026-06-27,,False,Matched on customer and date,30
+INV-10050,2026-06-12,SH-036,C0029,Fergal Moore,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-12,2026-06-26,,False,Matched on customer and date,31
+INV-10051,2026-06-14,SH-037,C0030,Patrick Hughes,Supply & fit new boiler,New boiler installation,EUR,2246.70,303.30,2550.00,2246.70,2550.00,Paid,2026-07-09,2026-06-28,,False,Matched on customer and date,32
+INV-10052,2026-06-12,SH-038,C0031,Eoin Doyle,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-12,2026-06-26,,False,Matched on customer and date,33
+INV-10053,2026-06-12,SH-039,C0032,Thomas Hughes,Emergency call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-06-12,2026-06-26,,False,Matched on customer and date,34
+INV-10054,2026-06-15,SH-040,C0033,T. McCann,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-15,2026-06-29,,False,Matched on customer and date,35
+INV-10055,2026-06-18,SH-041,C0034,Róisín Duffy,Leak repair,Leak & burst pipe repair,EUR,92.51,12.49,105.00,92.51,105.00,Paid,2026-06-22,2026-07-02,,False,Matched on customer and date,36
+INV-10056,2026-06-16,SH-042,C0035,Gráinne Matthews,Leak detection and repair,Leak & burst pipe repair,EUR,233.48,31.52,265.00,233.48,265.00,Paid,2026-06-19,2026-06-30,,False,Matched on customer and date,37
+INV-10057,2026-06-19,SH-043,C0036,Fiona Kavanagh,Supply & fit new boiler,New boiler installation,EUR,3039.65,410.35,3450.00,3039.65,3450.00,Paid,2026-06-22,2026-07-03,,False,Matched on customer and date,38
+INV-10058,2026-06-16,SH-045,C0012,Fergal Hanratty,Emergency call-out incl. parts,Emergency call-out,EUR,242.29,32.71,275.00,242.29,275.00,Paid,2026-06-16,2026-06-30,,False,Matched on customer and date,39
+INV-10059,2026-06-17,SH-046,C0038,Colm Duffy,Radiator replacement,Radiators & heating controls,EUR,991.19,133.81,1125.00,991.19,1125.00,Paid,2026-06-23,2026-07-01,,False,Matched on customer and date,40
+INV-10060,2026-06-19,SH-050,C0040,Brendan Woods,Shower installation,Bathroom & shower fitting,EUR,4625.55,624.45,5250.00,4625.55,5250.00,Paid,2026-07-10,2026-07-03,,False,Matched on customer and date,41
+INV-10061,2026-06-18,SH-051,C0041,Orla Kavanagh,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-07-25,2026-07-02,,False,Matched on customer and date,42
+INV-10062,2026-06-19,SH-052,C0032,Thomas Hughes,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-06-19,2026-07-03,,False,Matched on customer and date,43
+INV-10063,2026-06-20,SH-053,C0003,Harbour Lettings Ltd,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-06-20,2026-07-04,,False,Matched on customer and date,44
+INV-10064,2026-06-23,SH-054,C0042,Thmas McArdle,Leak detection and repair,Leak & burst pipe repair,EUR,475.77,64.23,540.00,475.77,540.00,Paid,2026-07-05,2026-07-07,,False,Matched on customer and date,45
+INV-10065,2026-06-26,SH-056,C0019,Deirdre Sheidan,Bathroom refit,Bathroom & shower fitting,EUR,6519.82,880.18,7400.00,6519.82,7400.00,Paid,2026-07-17,2026-07-10,,False,Matched on customer and date,46
+INV-10066,2026-06-26,SH-057,C0043,,Leak detection and repair,Leak & burst pipe repair,EUR,79.30,10.70,90.00,79.30,90.00,Paid,2026-08-13,2026-07-10,,False,Matched on customer and date,47
+INV-10067,2026-06-25,SH-058,C0044,Noel Byrne,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-09,2026-07-09,,False,Matched on customer and date,48
+INV-10068,2026-06-25,SH-059,C0045,Brendan Walsh,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-04,2026-07-09,,False,Matched on customer and date,49
+INV-10069,2026-06-29,SH-060,C0007,Thomas Mulligan,Leak repair,Leak & burst pipe repair,EUR,396.48,53.52,450.00,396.48,450.00,Paid,2026-07-10,2026-07-13,,False,Matched on customer and date,50
+INV-10070,2026-06-27,SH-061,C0046,Michael Duffy,En-suite fit-out,Bathroom & shower fitting,EUR,2158.59,291.41,2450.00,2158.59,2450.00,Paid,2026-06-29,2026-07-11,,False,Matched on customer and date,51
+INV-10071,2026-06-27,SH-063,C0048,Brendan McGuinness,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-06-27,2026-07-11,,False,Matched on customer and date,52
+INV-10072,2026-06-30,SH-065,C0050,Áine Woods,Heating controls upgrade,Radiators & heating controls,EUR,220.26,29.74,250.00,220.26,250.00,Paid,2026-07-10,2026-07-14,,False,Matched on customer and date,53
+INV-10073,2026-06-30,SH-066,C0051,Dermto McMahon,Out of hours call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-06-30,2026-07-14,,False,Matched on customer and date,55
+INV-10074,2026-06-30,SH-067,C0029,Fergal Moore,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-12,2026-07-14,,False,Matched on customer and date,56
+INV-10075,2026-07-01,SH-069,C0052,Anne Mackin,Leak repair,Leak & burst pipe repair,EUR,255.51,34.49,290.00,255.51,290.00,Paid,2026-07-15,2026-07-15,,False,Matched on customer and date,57
+INV-10076,2026-07-04,SH-070,C0053,Deirdre Dunne,Power flush,Radiators & heating controls,EUR,348.02,46.98,395.00,348.02,395.00,Paid,2026-07-07,2026-07-18,,False,Matched on customer and date,58
+INV-10077,2026-07-01,SH-071,C0003,,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-03,2026-07-15,,False,Matched on customer and date,59
+INV-10078,2026-07-02,SH-072,C0054,Thomas O'Neill,Leak repair,Leak & burst pipe repair,EUR,264.32,35.68,300.00,264.32,300.00,Paid,2026-08-31,2026-07-16,,False,Matched on customer and date,60
+INV-10079,2026-07-01,SH-073,C0053,Deirdre Dunne,Shower installation,Bathroom & shower fitting,EUR,1145.37,154.63,1300.00,1145.37,1300.00,Paid,2026-07-10,2026-07-15,,False,Matched on customer and date,61
+INV-10080,2026-07-06,SH-075,C0055,Colm Smyth,Radiator replacement,Radiators & heating controls,EUR,290.75,39.25,330.00,290.75,330.00,Paid,2026-07-12,2026-07-20,,False,Matched on customer and date,62
+INV-10081,2026-07-03,SH-076,C0003,Harbour Lettings Ltd,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-07-08,2026-07-17,,False,Matched on customer and date,63
+INV-10082,2026-07-09,SH-077,C0053,Deirdre Dunne,En-suite fit-out,Bathroom & shower fitting,EUR,6475.77,874.23,7350.00,6475.77,7350.00,Paid,2026-07-22,2026-07-23,,False,Matched on customer and date,64
+INV-10083,2026-07-06,SH-078,C0056,Gráinne Frarell,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-07-10,2026-07-20,,False,Matched on customer and date,65
+INV-10084,2026-07-10,SH-079,C0057,Margaret McGuinness,Bathroom refit,Bathroom & shower fitting,EUR,1629.96,220.04,1850.00,1629.96,1850.00,Paid,2026-07-19,2026-07-24,,False,Matched on customer and date,66
+INV-10085,2026-07-08,SH-081,C0059,Fiona Sheridan,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-08,2026-07-22,,False,Matched on customer and date,67
+INV-10086,2026-07-09,SH-082,C0003,Harbour Lettings Ltd,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-28,2026-07-23,,False,Matched on customer and date,68
+INV-10087,2026-07-12,SH-083,C0060,Demot Toner,Burst pipe repair,Leak & burst pipe repair,EUR,493.39,66.61,560.00,493.39,560.00,Paid,2026-08-20,2026-07-26,,False,Matched on customer and date,69
+INV-10088,2026-07-09,SH-084,C0061,Aoife McCann,Power flush,Radiators & heating controls,EUR,334.80,45.20,380.00,334.80,380.00,Paid,2026-07-21,2026-07-23,,False,Matched on customer and date,70
+INV-10089,2026-07-09,SH-085,C0062,Dermot Clarke,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-09,2026-07-23,,False,Matched on customer and date,71
+INV-10090,2026-07-10,SH-086,C0049,Pádraig Murphy,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-07-10,2026-07-24,,False,Matched on customer and date,72
+INV-10091,2026-07-11,SH-087,C0063,Eileen Matthews,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-07-11,2026-07-25,,False,Matched on customer and date,73
+INV-10092,2026-07-13,SH-088,C0064,Ciara Clarke,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-20,2026-07-27,,False,Matched on customer and date,74
+INV-10093,2026-07-13,SH-089,C0065,Gerard Hughes,Power flush,Radiators & heating controls,EUR,237.89,32.11,270.00,237.89,270.00,Paid,2026-07-24,2026-07-27,,False,Matched on customer and date,75
+INV-10094,2026-07-14,SH-090,C0055,Colm Symth,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-14,2026-07-28,,False,Matched on customer and date,76
+INV-10095,2026-07-14,SH-091,C0066,Niamh O'Brien,Out of hours call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-07-14,2026-07-28,,False,Matched on customer and date,77
+INV-10096,2026-07-14,SH-092,C0054,Thomas O'Neill,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-14,2026-07-28,,False,Matched on customer and date,78
+INV-10097,2026-07-18,SH-093,C0067,Eileen Mackin,Supply & fit new boiler,New boiler installation,EUR,3832.60,517.40,4350.00,3832.60,4350.00,Paid,2026-07-28,2026-08-01,,False,Matched on customer and date,79
+INV-10098,2026-07-15,SH-094,C0068,Michael Duffy,Emergency call-out incl. parts,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-08-31,2026-07-29,,False,Matched on customer and date,80
+INV-10099,2026-07-15,SH-095,C0002,Aoife Duffy,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-15,2026-07-29,,False,Matched on customer and date,81
+INV-10100,2026-07-15,SH-096,C0069,Noel McCann,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-15,2026-07-29,,False,Matched on customer and date,82
+INV-10101,2026-07-15,SH-097,C0070,Margaret Hughes,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-15,2026-07-29,,False,Matched on customer and date,83
+INV-10102,2026-07-16,SH-098,C0071,Laura Woods,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-16,2026-07-30,,False,Matched on customer and date,84
+INV-10103,2026-07-18,SH-099,C0003,Harbour Lettings Ltd,Combi boiler installation,New boiler installation,EUR,2555.07,344.93,2900.00,2555.07,2900.00,Paid,2026-07-19,2026-08-01,,False,Matched on customer and date,85
+INV-10104,2026-07-17,SH-100,C0072,Cooley Guesthouse,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-07-29,2026-07-31,,False,Matched on customer and date,86
+INV-10105,2026-07-18,SH-101,C0073,Catherine Farrell,Emergency call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-07-18,2026-08-01,,False,Matched on customer and date,87
+INV-10106,2026-07-23,SH-104,C0074,Anne Byrne,Leak detection and repair,Leak & burst pipe repair,EUR,154.19,20.81,175.00,154.19,175.00,Paid,2026-09-07,2026-08-06,,False,Matched on customer and date,88
+INV-10107,2026-07-22,SH-107,C0076,Ciara Moore,Emergency call-out incl. parts,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-07-25,2026-08-05,,False,Matched on customer and date,89
+INV-10108,2026-07-23,SH-109,C0078,Sarah Finnegan,Heating controls upgrade,Radiators & heating controls,EUR,171.81,23.19,195.00,171.81,195.00,Paid,2026-08-03,2026-08-06,,False,Matched on customer and date,90
+INV-10109,2026-07-26,SH-110,C0079,Thomas Duffy,Leak repair,Leak & burst pipe repair,GBP,149.78,20.22,170.00,175.24,198.90,Paid,2026-07-29,2026-08-09,,False,Matched on customer and date,91
+INV-10110,2026-07-24,SH-111,C0080,Conor McMahon,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-24,2026-08-07,,False,Matched on customer and date,92
+INV-10111,2026-07-25,SH-112,C0003,Harbour Lettings Ltd,Leak detection and repair,Leak & burst pipe repair,EUR,475.77,64.23,540.00,475.77,540.00,Paid,2026-08-07,2026-08-08,,False,Matched on customer and date,93
+INV-10112,2026-07-27,SH-113,C0081,Oisín Daly,Shower installation,Bathroom & shower fitting,EUR,1629.96,220.04,1850.00,1629.96,1850.00,Paid,2026-07-30,2026-08-10,,False,Matched on customer and date,94
+INV-10113,2026-07-28,SH-114,C0082,Declan Smtyh,Radiator replacement,Radiators & heating controls,EUR,801.76,108.24,910.00,801.76,910.00,Paid,2026-07-29,2026-08-11,,False,Matched on customer and date,95
+INV-10114,2026-07-27,SH-115,C0014,Áine Dunne,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-27,2026-08-10,,False,Matched on customer and date,96
+INV-10115,2026-07-27,SH-116,C0003,Harbour Lettings Ltd,Leak repair,Leak & burst pipe repair,EUR,96.92,13.08,110.00,96.92,110.00,Paid,2026-08-10,2026-08-10,,False,Matched on customer and date,97
+INV-10116,2026-07-30,SH-117,C0083,Aoife O'Brien,Radiator replacement,Radiators & heating controls,EUR,629.96,85.04,715.00,629.96,715.00,Paid,2026-08-13,2026-08-13,,False,Matched on customer and date,98
+INV-10117,2026-07-28,SH-118,C0084,Noel McCardle,Power flush,Radiators & heating controls,EUR,814.98,110.02,925.00,814.98,925.00,Paid,2026-08-11,2026-08-11,,False,Matched on customer and date,99
+INV-10118,2026-07-29,SH-119,C0015,Fina Carroll,Emergency call-out,Emergency call-out,EUR,281.94,38.06,320.00,281.94,320.00,Paid,2026-08-02,2026-08-12,,False,Matched on customer and date,100
+INV-10119,2026-07-29,SH-120,C0085,Catherine O'Neilll,Emergency call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-07-29,2026-08-12,,False,Matched on customer and date,101
+INV-10120,2026-08-01,SH-122,C0087,Dermot Matthews,Bathroom refit,Bathroom & shower fitting,EUR,1057.27,142.73,1200.00,1057.27,1200.00,Paid,2026-08-12,2026-08-15,,False,Matched on customer and date,102
+INV-10121,2026-07-30,SH-123,C0088,Emma O'Brien,Emergency call-out incl. parts,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-07-30,2026-08-13,,False,Matched on customer and date,103
+INV-10122,2026-07-30,SH-124,C0089,Anne Woods,Radiator replacement,Radiators & heating controls,EUR,334.80,45.20,380.00,334.80,380.00,Unpaid,,2026-08-13,116.00,False,Matched on customer and date,104
+INV-10123,2026-07-31,SH-125,C0061,Aoife McCann,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-07-31,2026-08-14,,False,Matched on customer and date,105
+INV-10124,2026-08-01,SH-127,C0090,Saltmarsh Café & Kitchen,Emergency call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-08-02,2026-08-15,,False,Matched on customer and date,106
+INV-10125,2026-08-03,SH-128,C0042,Thomas McArdle,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-03,2026-08-17,,False,Matched on customer and date,108
+INV-10126,2026-08-04,SH-129,C0091,Pádraig Brennan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-04,2026-08-18,,False,Matched on customer and date,109
+INV-10127,2026-08-04,SH-130,C0092,Conor Farrell,Burst pipe repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Paid,2026-08-09,2026-08-18,,False,Matched on customer and date,110
+INV-10128,2026-08-05,SH-131,C0093,John Kelly,Emergency call-out,Emergency call-out,GBP,140.97,19.03,160.00,163.53,185.60,Paid,2026-08-05,2026-08-19,,False,Matched on customer and date,112
+INV-10129,2026-08-06,SH-132,C0094,Niall Callan,Emergency call-out incl. parts,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-08-19,2026-08-20,,False,Matched on customer and date,113
+INV-10130,2026-08-06,SH-133,C0049,Pádraig Murphy,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-08-06,2026-08-20,,False,Matched on customer and date,114
+INV-10131,2026-08-06,SH-134,C0095,Eoin Connolly,Bathroom refit,Bathroom & shower fitting,EUR,1013.22,136.78,1150.00,1013.22,1150.00,Paid,2026-09-18,2026-08-20,,False,Matched on customer and date,115
+INV-10132,2026-08-07,SH-135,C0096,Catherine Matthews,Leak repair,Leak & burst pipe repair,EUR,277.53,37.47,315.00,277.53,315.00,Paid,2026-08-12,2026-08-21,,False,Matched on customer and date,116
+INV-10133,2026-08-08,SH-137,C0098,Liam Byrne,Emergency call-out incl. parts,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-08-08,2026-08-22,,False,Matched on customer and date,117
+INV-10134,2026-08-10,SH-139,C0068,Michael Duffy,Leak detection and repair,Leak & burst pipe repair,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-08-15,2026-08-24,,False,Matched on customer and date,118
+INV-10135,2026-08-11,SH-140,C0090,Saltmarsh Café & Kitchen,Bathroom refit,Bathroom & shower fitting,EUR,4317.18,582.82,4900.00,4317.18,4900.00,Paid,2026-08-21,2026-08-25,,False,Matched on customer and date,119
+INV-10136,2026-08-10,SH-141,C0099,Sinéad Hughes,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-10,2026-08-24,,False,Matched on customer and date,120
+INV-10137,2026-08-10,SH-142,C0003,Harbour Lettings Ltd,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-17,2026-08-24,,False,Matched on customer and date,121
+INV-10138,2026-08-10,SH-143,C0100,G. McCann,Combi boiler installation,New boiler installation,EUR,2995.59,404.41,3400.00,2995.59,3400.00,Paid,2026-08-19,2026-08-24,,False,Matched on customer and date,122
+INV-10139,2026-08-14,SH-144,C0101,S. Doyle,Leak detection and repair,Leak & burst pipe repair,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-08-23,2026-08-28,,False,Matched on customer and date,123
+INV-10140,2026-08-11,SH-145,C0102,Róisín Callan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-11,2026-08-25,,False,Matched on customer and date,124
+INV-10141,2026-08-12,SH-146,C0043,Ciarán Matthews,En-suite fit-out,Bathroom & shower fitting,EUR,881.06,118.94,1000.00,881.06,1000.00,Paid,2026-08-18,2026-08-26,,False,Matched on customer and date,125
+INV-10142,2026-08-13,SH-147,C0103,Margaret McKKenna,Burst pipe repair,Leak & burst pipe repair,EUR,268.72,36.28,305.00,268.72,305.00,Paid,2026-08-14,2026-08-27,,False,Matched on customer and date,126
+INV-10143,2026-08-13,SH-148,C0011,Thomas Toner,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-13,2026-08-27,,False,Matched on customer and date,127
+INV-10144,2026-08-16,SH-149,C0104,Brendan Connolly,Combi boiler installation,New boiler installation,EUR,2555.07,344.93,2900.00,2555.07,2900.00,Paid,2026-08-18,2026-08-30,,False,Matched on customer and date,128
+INV-10145,2026-08-15,SH-150,C0105,Aoife Smyth,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-08-15,2026-08-29,,False,Matched on customer and date,129
+INV-10146,2026-08-17,SH-151,C0106,Emma Carroll,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-08-17,2026-08-31,,False,Matched on customer and date,130
+INV-10147,2026-08-17,SH-152,C0107,Gerard Matthews,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-24,2026-08-31,,False,Matched on customer and date,131
+INV-10148,2026-08-18,SH-154,C0109,Gerard Moore,Supply & fit new boiler,New boiler installation,EUR,3656.39,493.61,4150.00,3656.39,4150.00,Paid,2026-08-28,2026-09-01,,False,Matched on customer and date,132
+INV-10149,2026-08-21,SH-155,C0084,Noel Mcrdle,Power flush,Radiators & heating controls,EUR,167.40,22.60,190.00,167.40,190.00,Unpaid,,2026-09-04,94.00,False,Matched on customer and date,133
+INV-10150,2026-08-18,SH-156,C0019,Deirdre Sheridan,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-08-31,2026-09-01,,False,Matched on customer and date,134
+INV-10151,2026-08-19,SH-157,C0110,Seán Doyle,En-suite fit-out,Bathroom & shower fitting,EUR,2334.80,315.20,2650.00,2334.80,2650.00,Paid,2026-08-21,2026-09-02,,False,Matched on customer and date,135
+INV-10152,2026-08-20,SH-159,C0111,Laura Sheridan,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-21,2026-09-03,,False,Matched on customer and date,136
+INV-10153,2026-08-20,SH-160,C0059,Fiona Sheridan,Emergency call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-08-20,2026-09-03,,False,Matched on customer and date,137
+INV-10154,2026-08-21,SH-161,C0112,Bridget Toner,Burst pipe repair,Leak & burst pipe repair,EUR,118.94,16.06,135.00,118.94,135.00,Paid,2026-08-23,2026-09-04,,False,Matched on customer and date,138
+INV-10155,2026-08-22,SH-163,C0114,Róisín McMahon,Combi boiler installation,New boiler installation,EUR,2643.17,356.83,3000.00,2643.17,3000.00,Paid,2026-08-23,2026-09-05,,False,Matched on customer and date,139
+INV-10156,2026-08-23,SH-164,C0115,Eoin Brennan,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-08-23,2026-09-06,,False,Matched on customer and date,140
+INV-10157,2026-08-25,SH-165,C0116,Margaret Callan,Shower installation,Bathroom & shower fitting,EUR,3303.96,446.04,3750.00,3303.96,3750.00,Paid,2026-08-31,2026-09-08,,False,Matched on customer and date,141
+INV-10158,2026-08-25,SH-166,C0106,Emma Carroll,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-26,2026-09-08,,False,Matched on customer and date,142
+INV-10159,2026-08-26,SH-167,C0003,Harbour Lettings Ltd,Combi boiler installation,New boiler installation,EUR,2466.96,333.04,2800.00,2466.96,2800.00,Paid,2026-09-25,2026-09-09,,False,Matched on customer and date,143
+INV-10160,2026-08-28,SH-168,C0035,Gráinne Matthews,Burst pipe repair,Leak & burst pipe repair,EUR,136.56,18.44,155.00,136.56,155.00,Paid,2026-10-24,2026-09-11,,False,Matched on customer and date,144
+INV-10161,2026-08-27,SH-169,C0117,Catherine Hughes,Leak detection and repair,Leak & burst pipe repair,EUR,220.26,29.74,250.00,220.26,250.00,Paid,2026-10-01,2026-09-10,,False,Matched on customer and date,145
+INV-10162,2026-08-27,SH-170,C0118,Niall Daly,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-27,2026-09-10,,False,Matched on customer and date,146
+INV-10163,2026-08-28,SH-171,C0119,Paaul Sheridan,En-suite fit-out,Bathroom & shower fitting,EUR,1321.59,178.41,1500.00,1321.59,1500.00,Unpaid,,2026-09-11,87.00,False,Matched on customer and date,147
+INV-10164,2026-08-27,SH-172,C0120,Eileen Kelly,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-09-07,2026-09-10,,False,Matched on customer and date,148
+INV-10165,2026-08-27,SH-173,C0084,Noel McArdle,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-08-27,2026-09-10,,False,Matched on customer and date,149
+INV-10166,2026-08-29,SH-174,C0121,Eooin Walsh,Supply & fit new boiler,New boiler installation,EUR,2599.12,350.88,2950.00,2599.12,2950.00,Paid,2026-09-05,2026-09-12,,False,Matched on customer and date,150
+INV-10167,2026-08-29,SH-175,C0122,Conor Kelly,Emergency call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-08-29,2026-09-12,,False,Matched on customer and date,151
+INV-10168,2026-08-31,SH-176,C0123,Siobhán Caroll,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-08-31,2026-09-14,,False,Matched on customer and date,152
+INV-10169,2026-09-01,SH-177,C0124,Orla Matthews,Leak detection and repair,Leak & burst pipe repair,EUR,92.51,12.49,105.00,92.51,105.00,Paid,2026-09-26,2026-09-15,,False,Matched on customer and date,153
+INV-10170,2026-09-01,SH-178,C0058,Paul Kavanagh,Combi boiler installation,New boiler installation,EUR,2422.91,327.09,2750.00,2422.91,2750.00,Paid,2026-10-24,2026-09-15,,False,Matched on customer and date,154
+INV-10171,2026-09-04,TW-2001,C0125,Paul Quinn,Leak repair,Leak & burst pipe repair,EUR,365.64,49.36,415.00,365.64,415.00,Paid,2026-09-15,2026-09-18,,False,Job ID on invoice,155
+INV-10172,2026-09-01,TW-2002,C0070,Margaret Hughes,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-08,2026-09-15,,False,Job ID on invoice,156
+INV-10173,2026-09-03,TW-2003,C0126,Siobhán Mattehws,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-03,2026-09-17,,False,Job ID on invoice,157
+INV-10174,2026-09-03,TW-2004,C0127,John Clarke,Bathroom refit,Bathroom & shower fitting,EUR,881.06,118.94,1000.00,881.06,1000.00,Paid,2026-09-08,2026-09-17,,False,Job ID on invoice,158
+INV-10175,2026-09-03,TW-2005,C0072,Cooley Guesthouse,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-09-12,2026-09-17,,False,Job ID on invoice,159
+INV-10176,2026-09-03,TW-2006,C0128,Eoin Smyth,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-10,2026-09-17,,False,Job ID on invoice,160
+INV-10177,2026-09-04,TW-2007,C0129,Cara Doyle,Leak detection and repair,Leak & burst pipe repair,EUR,92.51,12.49,105.00,92.51,105.00,Paid,2026-09-06,2026-09-18,,False,Job ID on invoice,161
+INV-10178,2026-09-05,TW-2008,C0130,Ciarán Byrne,En-suite fit-out,Bathroom & shower fitting,EUR,2290.75,309.25,2600.00,2290.75,2600.00,Paid,2026-09-25,2026-09-19,,False,Job ID on invoice,162
+INV-10179,2026-09-04,TW-2009,C0131,Patrick Hanratty,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-04,2026-09-18,,False,Job ID on invoice,163
+INV-10180,2026-09-06,,,Niall Daly,Leak detection and repair,Leak & burst pipe repair,EUR,414.10,55.90,470.00,414.10,470.00,Void,,2026-09-20,,False,,164
+INV-10181,2026-09-07,TW-2012,C0132,Fiona Farrell,Supply & fit new boiler,New boiler installation,EUR,2334.80,315.20,2650.00,2334.80,2650.00,Paid,2026-10-14,2026-09-21,,False,Job ID on invoice,165
+INV-10182,2026-09-04,TW-2013,C0133,Fergal Connolly,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-10,2026-09-18,,False,Matched on customer and date,166
+INV-10183,2026-09-05,TW-2014,C0134,Seán Carroll,Emergency call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-09-05,2026-09-19,,False,Job ID on invoice,167
+INV-10184,2026-09-07,TW-2015,C0129,Ciara Doyle,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-31,2026-09-21,,False,Job ID on invoice,168
+INV-10185,2026-09-07,TW-2016,C0135,Dermot Walsh,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-07,2026-09-21,,False,Job ID on invoice,169
+INV-10186,2026-09-08,TW-2017,C0113,Michael Gallagher,Out of hours call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-09-08,2026-09-22,,False,Job ID on invoice,170
+INV-10187,2026-09-08,TW-2018,C0136,Eileen O'Brien,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-11,2026-09-22,,False,Job ID on invoice,171
+INV-10188,2026-09-09,TW-2019,C0072,Cooley Guesthouse,Bathroom refit,Bathroom & shower fitting,EUR,881.06,118.94,1000.00,881.06,1000.00,Paid,2026-09-19,2026-09-23,,False,Job ID on invoice,172
+INV-10189,2026-09-08,TW-2020,C0137,Orla Duffy,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-18,2026-09-22,,False,Job ID on invoice,173
+INV-10190,2026-09-09,TW-2021,C0138,Conor O'Brien,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-09,2026-09-23,,False,Job ID on invoice,174
+INV-10191,2026-09-10,TW-2022,C0139,Seán Lennon,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-10,2026-09-24,,False,Job ID on invoice,175
+INV-10192,2026-09-10,TW-2023,C0003,Harbour Lettings Ltd,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-10,2026-09-24,,False,Job ID on invoice,176
+INV-10193,2026-09-10,TW-2024,C0074,Anne Byrne,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-10,2026-09-24,,False,Matched on customer and date,177
+INV-10194,2026-09-11,TW-2026,C0140,Declan Duffy,Out of hours call-out,Emergency call-out,GBP,70.48,9.52,80.00,81.76,92.80,Paid,2026-09-11,2026-09-25,,False,Job ID on invoice,178
+INV-10195,2026-09-11,TW-2027,C0141,Brendan Rafferty,Supply & fit new boiler,New boiler installation,EUR,2466.96,333.04,2800.00,2466.96,2800.00,Unpaid,,2026-09-25,73.00,False,Job ID on invoice,179
+INV-10196,2026-09-12,TW-2028,C0142,Fiona O'Brien,Leak repair,Leak & burst pipe repair,EUR,488.99,66.01,555.00,488.99,555.00,Paid,2026-11-02,2026-09-26,,False,Job ID on invoice,180
+INV-10197,2026-09-11,TW-2029,C0143,Gerard O'Neill,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-14,2026-09-25,,False,Job ID on invoice,181
+INV-10198,2026-09-14,TW-2030,C0144,Sarah McGuinness,Radiator replacement,Radiators & heating controls,EUR,185.02,24.98,210.00,185.02,210.00,Paid,2026-09-15,2026-09-28,,False,Job ID on invoice,182
+INV-10199,2026-09-11,TW-2031,C0145,Eoin Toner,Out of hours call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-09-14,2026-09-25,,False,Job ID on invoice,183
+INV-10200,2026-09-12,TW-2032,C0102,Róisín Callan,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-09-12,2026-09-26,,False,Job ID on invoice,184
+INV-10201,2026-09-14,TW-2033,C0146,,Power flush,Radiators & heating controls,EUR,180.62,24.38,205.00,180.62,205.00,Paid,2026-09-16,2026-09-28,,False,Job ID on invoice,185
+INV-10202,2026-09-15,TW-2034,C0147,,Supply & fit new boiler,New boiler installation,EUR,2863.44,386.56,3250.00,2863.44,3250.00,Paid,2026-09-24,2026-09-29,,False,Job ID on invoice,186
+INV-10203,2026-09-14,TW-2035,C0148,Róisín Smyth,Emergency call-out,Emergency call-out,EUR,242.29,32.71,275.00,242.29,275.00,Paid,2026-10-10,2026-09-28,,False,Job ID on invoice,187
+INV-10204,2026-09-15,TW-2036,C0149,Pádraig Brennan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-08,2026-09-29,,False,Job ID on invoice,188
+INV-10205,2026-09-15,TW-2037,C0012,Fergal Hanratty,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-15,2026-09-29,,False,Job ID on invoice,189
+INV-10206,2026-09-16,TW-2038,C0150,Deirdre Byrne,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-09-16,2026-09-30,,False,Job ID on invoice,190
+INV-10207,2026-09-16,TW-2039,C0151,Emma Callan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-16,2026-09-30,,False,Job ID on invoice,191
+INV-10208,2026-09-16,TW-2041,C0152,Noel Kelly,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-16,2026-09-30,,False,Job ID on invoice,192
+INV-10209,2026-09-17,TW-2042,C0153,Seán Matthews,Leak repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Paid,2026-09-19,2026-10-01,,False,Job ID on invoice,193
+INV-10210,2026-09-17,TW-2043,C0154,Fergal Hughes,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-17,2026-10-01,,False,Job ID on invoice,194
+INV-10211,2026-09-19,,,Fiona Kavanagh,Supply & fit new boiler,New boiler installation,EUR,2158.59,291.41,2450.00,2158.59,2450.00,Void,,2026-10-03,,False,,195
+INV-10212,2026-09-18,TW-2045,C0155,Fiona McGuinness,Leak repair,Leak & burst pipe repair,EUR,189.43,25.57,215.00,189.43,215.00,Paid,2026-09-30,2026-10-02,,False,Job ID on invoice,196
+INV-10213,2026-09-17,TW-2046,C0156,Aoife McKenna,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-17,2026-10-01,,False,Job ID on invoice,197
+INV-10214,2026-09-18,TW-2047,C0157,Margaret O'Neill,Heating controls upgrade,Radiators & heating controls,EUR,167.40,22.60,190.00,167.40,190.00,Paid,2026-09-27,2026-10-02,,False,Job ID on invoice,198
+INV-10215,2026-09-18,TW-2048,C0071,Laura Woods,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-18,2026-10-02,,False,Job ID on invoice,199
+INV-10216,2026-09-18,TW-2049,C0158,Brian Woods,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-18,2026-10-02,,False,Job ID on invoice,200
+INV-10217,2026-09-20,TW-2050,C0159,Patrick Lennon,Heating controls upgrade,Radiators & heating controls,EUR,471.37,63.63,535.00,471.37,535.00,Paid,2026-10-01,2026-10-04,,False,Job ID on invoice,201
+INV-10218,2026-09-21,TW-2052,C0063,Eileen Matthews,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-21,2026-10-05,,False,Job ID on invoice,202
+INV-10219,2026-09-21,TW-2053,C0139,Seán Lennon,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-29,2026-10-05,,False,Job ID on invoice,203
+INV-10220,2026-09-22,TW-2054,C0161,Áine Kelly,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-22,2026-10-06,,False,Job ID on invoice,204
+INV-10221,2026-09-23,TW-2055,C0075,Mary Hanratty,Leak detection and repair,Leak & burst pipe repair,EUR,132.16,17.84,150.00,132.16,150.00,Paid,2026-09-30,2026-10-07,,False,Job ID on invoice,205
+INV-10222,2026-09-24,TW-2056,C0162,Pádraig Callan,Heating controls upgrade,Radiators & heating controls,EUR,215.86,29.14,245.00,215.86,245.00,Paid,2026-10-25,2026-10-08,,False,Job ID on invoice,206
+INV-10223,2026-09-23,TW-2057,C0163,Laura Walsh,Emergency call-out incl. parts,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-09-23,2026-10-07,,False,Job ID on invoice,207
+INV-10224,2026-09-24,TW-2058,C0164,Brian Byrne,Bathroom refit,Bathroom & shower fitting,EUR,3568.28,481.72,4050.00,3568.28,4050.00,Paid,2026-09-29,2026-10-08,,False,Job ID on invoice,208
+INV-10225,2026-09-23,TW-2059,C0165,Brian McKenna,Leak detection and repair,Leak & burst pipe repair,EUR,259.91,35.09,295.00,259.91,295.00,Paid,2026-10-05,2026-10-07,,False,Matched on customer and date,209
+INV-10226,2026-09-24,TW-2060,C0166,Declan Hughes,Power flush,Radiators & heating controls,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-10-01,2026-10-08,,False,Job ID on invoice,210
+INV-10227,2026-09-24,TW-2061,C0167,,Heating controls upgrade,Radiators & heating controls,EUR,176.21,23.79,200.00,176.21,200.00,Paid,2026-10-03,2026-10-08,,False,Job ID on invoice,211
+INV-10228,2026-09-24,TW-2063,C0048,Brendan McGuinness,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-24,2026-10-08,,False,Job ID on invoice,212
+INV-10229,2026-09-24,TW-2064,C0169,Brian McGuinness,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-08,2026-10-08,,False,Job ID on invoice,213
+INV-10230,2026-09-25,TW-2065,C0068,Michael Duffy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-27,2026-10-09,,False,Job ID on invoice,214
+INV-10231,2026-09-27,TW-2066,C0170,Aoife Boyle,Leak repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Paid,2026-09-28,2026-10-11,,False,Job ID on invoice,215
+INV-10232,2026-09-25,TW-2067,C0171,Seán Murphy,Out of hours call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-09-28,2026-10-09,,False,Job ID on invoice,216
+INV-10233,2026-10-01,TW-2068,C0172,Colm Mulligan,Burst pipe repair,Leak & burst pipe repair,EUR,79.30,10.70,90.00,79.30,90.00,Paid,2026-10-24,2026-10-15,,False,Job ID on invoice,217
+INV-10234,2026-09-28,TW-2069,C0173,Ciarán Woods,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-28,2026-10-12,,False,Matched on customer and date,218
+INV-10235,2026-09-28,TW-2070,C0003,Harbour Lettings Ltd,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-03,2026-10-12,,False,Job ID on invoice,219
+INV-10236,2026-09-30,TW-2071,C0049,Pádraig Murphy,Shower installation,Bathroom & shower fitting,EUR,881.06,118.94,1000.00,881.06,1000.00,Paid,2026-10-02,2026-10-14,,False,Job ID on invoice,220
+INV-10237,2026-09-29,TW-2072,C0068,Michael Duffy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-29,2026-10-13,,False,Job ID on invoice,221
+INV-10238,2026-10-01,TW-2073,C0174,Paul Duffy,Leak repair,Leak & burst pipe repair,EUR,101.32,13.68,115.00,101.32,115.00,Paid,2026-10-05,2026-10-15,,False,Matched on customer and date,222
+INV-10239,2026-09-30,TW-2074,C0065,Gerard Hughes,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-09-30,2026-10-14,,False,Job ID on invoice,223
+INV-10240,2026-10-01,TW-2075,C0175,Sarah Callan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-01,2026-10-15,,False,Job ID on invoice,224
+INV-10241,2026-10-04,TW-2076,C0176,John Sheridan,Heating controls upgrade,Radiators & heating controls,EUR,453.74,61.26,515.00,453.74,515.00,Unpaid,,2026-10-18,50.00,False,Job ID on invoice,225
+INV-10242,2026-10-01,TW-2077,C0177,Siobhán McKenna,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-01,2026-10-15,,False,Matched on customer and date,226
+INV-10243,2026-10-03,TW-2078,C0178,Aoife Mackin,Burst pipe repair,Leak & burst pipe repair,EUR,449.34,60.66,510.00,449.34,510.00,Paid,2026-10-09,2026-10-17,,False,Matched on customer and date,227
+INV-10244,2026-10-02,TW-2079,C0117,Catherine Hughes,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-02,2026-10-16,,False,Job ID on invoice,228
+INV-10245,2026-10-02,TW-2081,C0132,Fiona Farrell,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-02,2026-10-16,,False,Matched on customer and date,229
+INV-10246,2026-10-08,TW-2082,C0180,Noel Smyth,Supply & fit new boiler,New boiler installation,EUR,2863.44,386.56,3250.00,2863.44,3250.00,Unpaid,,2026-10-22,46.00,False,Job ID on invoice,230
+INV-10247,2026-10-08,TW-2083,C0181,Dermot O'Brien,Burst pipe repair,Leak & burst pipe repair,EUR,295.15,39.85,335.00,295.15,335.00,Paid,2026-10-11,2026-10-22,,False,Job ID on invoice,231
+INV-10248,2026-10-05,TW-2084,C0088,Emma O'Brien,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-05,2026-10-19,,False,Job ID on invoice,232
+INV-10249,2026-10-05,TW-2085,C0072,Cooley Guesthouse,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-05,2026-10-19,,False,Matched on customer and date,233
+INV-10250,2026-10-06,TW-2086,C0182,Niamh O'Brien,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-07,2026-10-20,,False,Matched on customer and date,234
+INV-10251,2026-10-07,TW-2087,C0183,Eoin Doyle,Heating controls upgrade,Radiators & heating controls,EUR,801.76,108.24,910.00,801.76,910.00,Paid,2026-10-11,2026-10-21,,False,Job ID on invoice,235
+INV-10252,2026-10-07,TW-2089,C0090,Saltmarsh Café & Kitchen,Leak repair,Leak & burst pipe repair,EUR,308.37,41.63,350.00,308.37,350.00,Paid,2026-10-17,2026-10-21,,False,Job ID on invoice,236
+INV-10253,2026-10-07,TW-2091,C0186,Laura McArdle,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-09,2026-10-21,,False,Job ID on invoice,237
+INV-10254,2026-10-10,TW-2093,C0188,Eileen Moore,Radiator replacement,Radiators & heating controls,EUR,568.28,76.72,645.00,568.28,645.00,Paid,2026-10-27,2026-10-24,,False,Job ID on invoice,238
+INV-10255,2026-10-09,TW-2094,C0189,Eoin Duffy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-09,2026-10-23,,False,Job ID on invoice,239
+INV-10256,2026-10-09,TW-2095,C0190,Colm Boyle,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-10-23,2026-10-23,,False,Job ID on invoice,240
+INV-10257,2026-10-09,TW-2096,C0191,Seán Lennon,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-13,2026-10-23,,False,Job ID on invoice,241
+INV-10258,2026-10-10,TW-2098,C0122,Connor Kelly,Leak repair,Leak & burst pipe repair,EUR,149.78,20.22,170.00,149.78,170.00,Paid,2026-10-20,2026-10-24,,False,Job ID on invoice,242
+INV-10259,2026-10-12,TW-2099,C0193,Brendan Hanratty,Emergency call-out incl. parts,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-10-12,2026-10-26,,False,Job ID on invoice,243
+INV-10260,2026-10-13,TW-2100,C0194,Patrick Hanratty,Leak detection and repair,Leak & burst pipe repair,EUR,233.48,31.52,265.00,233.48,265.00,Paid,2026-12-03,2026-10-27,,False,Job ID on invoice,244
+INV-10261,2026-10-13,TW-2102,C0090,Saltmarsh Café & Kitchen,Radiator replacement,Radiators & heating controls,EUR,255.51,34.49,290.00,255.51,290.00,Paid,2026-10-24,2026-10-27,,False,Matched on customer and date,245
+INV-10262,2026-10-13,TW-2103,C0005,Dermot Waalsh,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-13,2026-10-27,,False,Job ID on invoice,246
+INV-10263,2026-10-14,TW-2104,C0003,Harbour Lettings Ltd,Heating controls upgrade,Radiators & heating controls,EUR,559.47,75.53,635.00,559.47,635.00,Paid,2026-11-09,2026-10-28,,False,Matched on customer and date,247
+INV-10264,2026-10-14,TW-2106,C0111,L. Sheridan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-14,2026-10-28,,False,Job ID on invoice,248
+INV-10265,2026-10-14,TW-2107,C0197,Dermot McKenna,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-10-14,2026-10-28,,False,Job ID on invoice,249
+INV-10266,2026-10-15,TW-2108,C0198,Anne McCann,Supply & fit new boiler,New boiler installation,EUR,3480.18,469.82,3950.00,3480.18,3950.00,Paid,2026-10-20,2026-10-29,,False,Job ID on invoice,251
+INV-10267,2026-10-16,TW-2109,C0199,Michael Murphy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-16,2026-10-30,,False,Job ID on invoice,252
+INV-10268,2026-10-16,TW-2110,C0200,Thomas Mulligan,Power flush,Radiators & heating controls,EUR,590.31,79.69,670.00,590.31,670.00,Paid,2026-10-21,2026-10-30,,False,Job ID on invoice,253
+INV-10269,2026-10-16,TW-2111,C0201,Declan Quinn,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-16,2026-10-30,,False,Job ID on invoice,254
+INV-10270,2026-10-17,TW-2112,C0202,Emma O'Neill,Supply & fit new boiler,New boiler installation,EUR,2951.54,398.46,3350.00,2951.54,3350.00,Paid,2026-11-23,2026-10-31,,False,Job ID on invoice,255
+INV-10271,2026-10-19,TW-2113,C0080,Conor McMahon,Emergency call-out,Emergency call-out,EUR,242.29,32.71,275.00,242.29,275.00,Paid,2026-10-19,2026-11-02,,False,Job ID on invoice,256
+INV-10272,2026-10-22,TW-2114,C0203,Fiona McArdle,En-suite fit-out,Bathroom & shower fitting,EUR,3612.33,487.67,4100.00,3612.33,4100.00,Paid,2026-11-05,2026-11-05,,False,Job ID on invoice,257
+INV-10273,2026-10-20,TW-2115,C0204,Róisín Mackin,Supply & fit new boiler,New boiler installation,EUR,2378.85,321.15,2700.00,2378.85,2700.00,Paid,2026-12-07,2026-11-03,,False,Matched on customer and date,258
+INV-10274,2026-10-22,TW-2116,C0170,Aoife Boyle,Combi boiler installation,New boiler installation,EUR,2158.59,291.41,2450.00,2158.59,2450.00,Paid,2026-10-31,2026-11-05,,False,Job ID on invoice,259
+INV-10275,2026-10-20,TW-2118,C0206,Orla Mackin,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-30,2026-11-03,,False,Job ID on invoice,260
+INV-10276,2026-10-20,TW-2119,C0207,Orla McCann,Power flush,Radiators & heating controls,EUR,867.84,117.16,985.00,867.84,985.00,Unpaid,,2026-11-03,34.00,False,Job ID on invoice,261
+INV-10277,2026-10-22,TW-2120,C0208,Eoin Daly,Leak repair,Leak & burst pipe repair,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-11-05,2026-11-05,,False,Job ID on invoice,262
+INV-10278,2026-10-20,TW-2121,C0209,S. O'Brien,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-20,2026-11-03,,False,Job ID on invoice,263
+INV-10279,2026-10-20,TW-2122,C0210,Sarah Daly,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-20,2026-11-03,,False,Job ID on invoice,264
+INV-10280,2026-10-20,TW-2123,C0211,Orla Farrell,Combi boiler installation,New boiler installation,EUR,3348.02,451.98,3800.00,3348.02,3800.00,Paid,2026-10-31,2026-11-03,,False,Job ID on invoice,265
+INV-10281,2026-10-20,TW-2124,C0212,Brendan O'Neill,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-20,2026-11-03,,False,Job ID on invoice,266
+INV-10282,2026-10-20,TW-2125,C0049,Pádraig Murphy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-20,2026-11-03,,False,Job ID on invoice,267
+INV-10283,2026-10-24,TW-2126,C0072,Cooley Guesthouse,Shower installation,Bathroom & shower fitting,EUR,1365.64,184.36,1550.00,1365.64,1550.00,Unpaid,,2026-11-07,30.00,False,Job ID on invoice,268
+INV-10284,2026-10-25,TW-2127,C0023,Noel Sheridan,Burst pipe repair,Leak & burst pipe repair,EUR,96.92,13.08,110.00,96.92,110.00,Paid,2026-10-26,2026-11-08,,False,Matched on customer and date,269
+INV-10285,2026-10-23,TW-2128,C0213,Ciarán Finnegan,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-05,2026-11-06,,False,Job ID on invoice,270
+INV-10286,2026-10-23,TW-2129,C0214,Fiona McArdle,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-23,2026-11-06,,False,Job ID on invoice,271
+INV-10287,2026-10-23,TW-2130,C0215,Ciarán O'Neill,Leak detection and repair,Leak & burst pipe repair,EUR,321.59,43.41,365.00,321.59,365.00,Paid,2026-10-30,2026-11-06,,False,Matched on customer and date,272
+INV-10288,2026-10-24,TW-2131,C0216,Fiona Kavanagh,Power flush,Radiators & heating controls,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-11-01,2026-11-07,,False,Job ID on invoice,273
+INV-10289,2026-10-23,TW-2132,C0217,Margaret Farrell,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-27,2026-11-06,,False,Job ID on invoice,274
+INV-10290,2026-10-29,TW-2135,C0220,Ciarán Boyle,Radiator replacement,Radiators & heating controls,EUR,947.14,127.86,1075.00,947.14,1075.00,Paid,2026-11-07,2026-11-12,,False,Job ID on invoice,275
+INV-10291,2026-10-27,TW-2137,C0222,Declan Rafferty,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-10-27,2026-11-10,,False,Job ID on invoice,276
+INV-10292,2026-10-28,TW-2138,C0223,Paul O'Neill,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-10-28,2026-11-11,,False,Job ID on invoice,277
+INV-10293,2026-10-28,TW-2139,C0224,Michael Connolly,Radiator replacement,Radiators & heating controls,EUR,806.17,108.83,915.00,806.17,915.00,Paid,2026-10-29,2026-11-11,,False,Job ID on invoice,278
+INV-10294,2026-10-28,TW-2140,C0225,Orla O'Bien,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-03,2026-11-11,,False,Job ID on invoice,279
+INV-10295,2026-10-29,TW-2142,C0226,Fiona Byrne,Annual boiler service,Boiler service,GBP,92.51,12.49,105.00,106.39,120.75,Paid,2026-10-29,2026-11-12,,False,Job ID on invoice,280
+INV-10296,2026-10-31,TW-2143,C0227,Tadhg Raffertty,Burst pipe repair,Leak & burst pipe repair,EUR,475.77,64.23,540.00,475.77,540.00,Paid,2026-11-07,2026-11-14,,False,Job ID on invoice,281
+INV-10297,2026-10-31,TW-2145,C0229,Noel Matthews,Supply & fit new boiler,New boiler installation,EUR,2202.64,297.36,2500.00,2202.64,2500.00,Paid,2026-11-07,2026-11-14,,False,Job ID on invoice,282
+INV-10298,2026-10-30,TW-2146,C0230,Eoin McKenna,Emergency call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-10-31,2026-11-13,,False,Job ID on invoice,283
+INV-10299,2026-10-30,TW-2147,C0231,Snéad Farrell,Emergency call-out incl. parts,Emergency call-out,GBP,211.45,28.55,240.00,243.17,276.00,Paid,2026-11-13,2026-11-13,,False,Job ID on invoice,284
+INV-10300,2026-11-02,TW-2149,C0185,Conor Quinn,Combi boiler installation,New boiler installation,EUR,2158.59,291.41,2450.00,2158.59,2450.00,Paid,2026-11-07,2026-11-16,,False,Job ID on invoice,285
+INV-10301,2026-10-31,TW-2150,C0233,John Toner,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-10-31,2026-11-14,,False,Matched on customer and date,286
+INV-10302,2026-10-31,TW-2152,C0234,Fiona McKenna,Emergency call-out incl. parts,Emergency call-out,EUR,321.59,43.41,365.00,321.59,365.00,Paid,2026-11-02,2026-11-14,,False,Job ID on invoice,287
+INV-10303,2026-11-05,TW-2153,C0115,Eoin Brennan,Burst pipe repair,Leak & burst pipe repair,EUR,180.62,24.38,205.00,180.62,205.00,Unpaid,,2026-11-19,18.00,False,Job ID on invoice,288
+INV-10304,2026-11-02,TW-2154,C0157,Margaret O'Neill,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Unpaid,,2026-11-16,21.00,False,Job ID on invoice,289
+INV-10305,2026-11-02,TW-2155,C0128,Eoin Smyth,Burst pipe repair,Leak & burst pipe repair,EUR,259.91,35.09,295.00,259.91,295.00,Paid,2026-11-07,2026-11-16,,False,Job ID on invoice,290
+INV-10306,2026-11-02,TW-2156,C0235,Fergal O'Neill,Annual boiler service,Boiler service,GBP,92.51,12.49,105.00,106.39,120.75,Paid,2026-11-02,2026-11-16,,False,Job ID on invoice,291
+INV-10307,2026-11-02,TW-2157,C0205,Michael Callan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-02,2026-11-16,,False,Job ID on invoice,292
+INV-10308,2026-11-03,TW-2158,C0049,P. Murphy,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-03,2026-11-17,,False,Job ID on invoice,293
+INV-10309,2026-11-06,TW-2159,C0236,Laura Doyle,Leak repair,Leak & burst pipe repair,EUR,114.54,15.46,130.00,114.54,130.00,Paid,2026-11-10,2026-11-20,,False,Job ID on invoice,294
+INV-10310,2026-11-04,TW-2160,C0237,Liam Ryan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-04,2026-11-18,,False,Job ID on invoice,295
+INV-10311,2026-11-07,TW-2161,C0238,Sinéad Daly,Power flush,Radiators & heating controls,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-11-20,2026-11-21,,False,Job ID on invoice,296
+INV-10312,2026-11-05,TW-2162,C0239,Tadhg Raffery,Combi boiler installation,New boiler installation,EUR,3964.76,535.24,4500.00,3964.76,4500.00,Paid,2026-11-14,2026-11-19,,False,Job ID on invoice,297
+INV-10313,2026-11-04,TW-2163,C0240,Deirdre Doyle,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-04,2026-11-18,,False,Job ID on invoice,298
+INV-10314,2026-11-07,TW-2164,C0241,S. Farrell,Leak detection and repair,Leak & burst pipe repair,EUR,118.94,16.06,135.00,118.94,135.00,Paid,2026-11-21,2026-11-21,,False,Job ID on invoice,299
+INV-10315,2026-11-05,TW-2165,C0242,Bridget Kavanagh,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-05,2026-11-19,,False,Job ID on invoice,300
+INV-10316,2026-11-05,TW-2166,C0243,Seán Brennan,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-05,2026-11-19,,False,Job ID on invoice,301
+INV-10317,2026-11-06,TW-2168,C0245,Ciarán Farrell,Radiator replacement,Radiators & heating controls,EUR,317.18,42.82,360.00,317.18,360.00,Paid,2026-11-25,2026-11-20,,False,Job ID on invoice,302
+INV-10318,2026-11-09,TW-2169,C0246,Emma Byrne,Supply & fit new boiler,New boiler installation,EUR,2775.33,374.67,3150.00,2775.33,3150.00,Paid,2026-11-18,2026-11-23,,False,Job ID on invoice,303
+INV-10319,2026-11-07,TW-2170,C0247,Margaret Reilly,Power flush,Radiators & heating controls,EUR,286.34,38.66,325.00,286.34,325.00,Paid,2026-11-13,2026-11-21,,False,Job ID on invoice,304
+INV-10320,2026-11-06,TW-2171,C0248,,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-06,2026-11-20,,False,Job ID on invoice,305
+INV-10321,2026-11-06,TW-2172,C0249,Noel Cllan,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-06,2026-11-20,,False,Job ID on invoice,306
+INV-10322,2026-11-07,TW-2173,C0137,Orla Duffy,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-07,2026-11-21,,False,Job ID on invoice,307
+INV-10323,2026-11-09,TW-2174,C0090,Saltmarsh Café & Kitchen,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-09,2026-11-23,,False,Job ID on invoice,308
+INV-10324,2026-11-10,TW-2175,C0250,Róisín Finnegan,Leak detection and repair,Leak & burst pipe repair,GBP,154.19,20.81,175.00,177.32,201.25,Paid,2026-11-16,2026-11-24,,False,Job ID on invoice,309
+INV-10325,2026-11-09,TW-2176,C0251,,Boiler service & safety check,Boiler service,GBP,92.51,12.49,105.00,106.39,120.75,Paid,2026-11-14,2026-11-23,,False,Job ID on invoice,310
+INV-10326,2026-11-10,TW-2177,C0252,Gerard Kelly,Supply & fit new boiler,New boiler installation,EUR,2995.59,404.41,3400.00,2995.59,3400.00,Paid,2026-11-16,2026-11-24,,False,Job ID on invoice,311
+INV-10327,2026-11-09,TW-2178,C0253,Siobhán McMahon,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-09,2026-11-23,,False,Job ID on invoice,312
+INV-10328,2026-11-10,TW-2179,C0254,Sarah Brennan,Leak repair,Leak & burst pipe repair,EUR,348.02,46.98,395.00,348.02,395.00,Paid,2026-11-22,2026-11-24,,False,Job ID on invoice,313
+INV-10329,2026-11-10,TW-2180,C0255,Deirdre Farrell,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-10,2026-11-24,,False,Job ID on invoice,314
+INV-10330,2026-11-10,TW-2181,C0256,Fiona Quinn,Burst pipe repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Paid,2026-11-23,2026-11-24,,False,Job ID on invoice,315
+INV-10331,2026-11-12,TW-2182,C0257,Niall Daly,Heating controls upgrade,Radiators & heating controls,EUR,577.09,77.91,655.00,577.09,655.00,Paid,2026-11-15,2026-11-26,,False,Job ID on invoice,316
+INV-10332,2026-11-11,TW-2183,C0003,Harbour Lettings Ltd,Burst pipe repair,Leak & burst pipe repair,EUR,299.56,40.44,340.00,299.56,340.00,Paid,2026-11-23,2026-11-25,,False,Job ID on invoice,317
+INV-10333,2026-11-11,TW-2184,C0258,Declan Hanratty,Radiator replacement,Radiators & heating controls,EUR,273.13,36.87,310.00,273.13,310.00,Paid,2026-11-20,2026-11-25,,False,Job ID on invoice,318
+INV-10334,2026-11-15,TW-2185,C0259,Fergal Matthews,Heating controls upgrade,Radiators & heating controls,EUR,414.10,55.90,470.00,414.10,470.00,Paid,2026-11-17,2026-11-29,,False,Job ID on invoice,319
+INV-10335,2026-11-15,TW-2186,C0248,Fiona Duffy,Combi boiler installation,New boiler installation,EUR,2246.70,303.30,2550.00,2246.70,2550.00,Paid,2026-11-19,2026-11-29,,False,Job ID on invoice,320
+INV-10336,2026-11-12,TW-2187,C0260,Brian Ryan,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-12,2026-11-26,,False,Job ID on invoice,321
+INV-10337,2026-11-12,TW-2188,C0211,Orla Farrell,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-12,2026-11-26,,False,Matched on customer and date,322
+INV-10338,2026-11-12,TW-2189,C0261,Noel Duffy,Combi boiler installation,New boiler installation,EUR,2202.64,297.36,2500.00,2202.64,2500.00,Paid,2026-11-20,2026-11-26,,False,Matched on customer and date,323
+INV-10339,2026-11-12,TW-2190,C0262,Colm Kavanagh,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-14,2026-11-26,,False,Job ID on invoice,324
+INV-10340,2026-11-12,TW-2191,C0003,Harbour Lettings Ltd,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-12,2026-11-26,,False,Job ID on invoice,325
+INV-10341,2026-11-13,TW-2192,C0263,Gráinne Kelly,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-13,2026-11-27,,False,Job ID on invoice,326
+INV-10342,2026-11-13,TW-2193,C0264,Michael Walsh,Radiator replacement,Radiators & heating controls,EUR,171.81,23.19,195.00,171.81,195.00,Paid,2026-11-23,2026-11-27,,False,Job ID on invoice,327
+INV-10343,2026-11-15,TW-2194,C0023,Noel Sheridan,Leak detection and repair,Leak & burst pipe repair,EUR,167.40,22.60,190.00,167.40,190.00,Paid,2026-11-27,2026-11-29,,False,Job ID on invoice,328
+INV-10344,2026-11-14,TW-2195,C0071,Lauar Woods,Emergency call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-11-14,2026-11-28,,False,Job ID on invoice,329
+INV-10345,2026-11-14,TW-2196,C0265,Deirdre Dunne,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-14,2026-11-28,,False,Matched on customer and date,330
+INV-10346,2026-11-17,TW-2197,C0003,Harbour Lettings Ltd,Supply & fit new boiler,New boiler installation,EUR,2687.22,362.78,3050.00,2687.22,3050.00,Paid,2026-11-26,2026-12-01,,False,Job ID on invoice,331
+INV-10347,2026-11-16,TW-2198,C0266,Emma Farrell,Burst pipe repair,Leak & burst pipe repair,EUR,96.92,13.08,110.00,96.92,110.00,Paid,2026-11-21,2026-11-30,,False,Job ID on invoice,332
+INV-10348,2026-11-17,TW-2199,C0267,Anne Carke,Leak detection and repair,Leak & burst pipe repair,EUR,79.30,10.70,90.00,79.30,90.00,Paid,2026-11-28,2026-12-01,,False,Job ID on invoice,333
+INV-10349,2026-11-17,TW-2200,C0268,Catherine Lennon,Out of hours call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-17,2026-12-01,,False,Job ID on invoice,334
+INV-10350,2026-11-17,TW-2201,C0269,Deirdre O'Neill,Out of hours call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-11-17,2026-12-01,,False,Job ID on invoice,335
+INV-10351,2026-11-18,TW-2202,C0270,Mary Finnegan,Leak detection and repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Paid,2026-11-29,2026-12-02,,False,Job ID on invoice,336
+INV-10352,2026-11-18,TW-2203,C0180,Noel Smyth,Emergency call-out incl. parts,Emergency call-out,EUR,281.94,38.06,320.00,281.94,320.00,Paid,2026-11-18,2026-12-02,,False,Job ID on invoice,337
+INV-10353,2026-11-18,TW-2204,C0271,Liam McArdle,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-18,2026-12-02,,False,Job ID on invoice,338
+INV-10354,2026-11-18,TW-2205,C0003,Harbour Lettings Ltd,Shower installation,Bathroom & shower fitting,EUR,1409.69,190.31,1600.00,1409.69,1600.00,Paid,2026-12-02,2026-12-02,,False,Job ID on invoice,339
+INV-10355,2026-11-18,TW-2206,C0272,Patrick Mulligan,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-18,2026-12-02,,False,Job ID on invoice,340
+INV-10356,2026-11-18,TW-2207,C0273,Liam Lennon,Emergency call-out,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-11-18,2026-12-02,,False,Job ID on invoice,341
+INV-10357,2026-11-18,TW-2208,C0274,Ciarán McMahon,Out of hours call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-11-24,2026-12-02,,False,Job ID on invoice,342
+INV-10358,2026-11-19,TW-2209,C0275,Sarah McArdle,Leak repair,Leak & burst pipe repair,EUR,185.02,24.98,210.00,185.02,210.00,Paid,2026-11-28,2026-12-03,,False,Job ID on invoice,343
+INV-10359,2026-11-20,TW-2210,C0276,Deirdre Daly,Leak repair,Leak & burst pipe repair,EUR,484.58,65.42,550.00,484.58,550.00,Unpaid,,2026-12-04,3.00,False,Job ID on invoice,344
+INV-10360,2026-11-19,TW-2211,C0277,Sinéad Kavanagh,Burst pipe repair,Leak & burst pipe repair,EUR,242.29,32.71,275.00,242.29,275.00,Paid,2026-11-28,2026-12-03,,False,Job ID on invoice,345
+INV-10361,2026-11-19,TW-2212,C0278,Michael Mulligan,Emergency call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-19,2026-12-03,,False,Job ID on invoice,346
+INV-10362,2026-11-21,TW-2213,C0279,Emma Carroll,Leak detection and repair,Leak & burst pipe repair,EUR,74.89,10.11,85.00,74.89,85.00,Unpaid,,2026-12-05,2.00,False,Job ID on invoice,347
+INV-10363,2026-11-19,TW-2214,C0280,Paul Finnegan,Emergency call-out incl. parts,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-11-21,2026-12-03,,False,Job ID on invoice,348
+INV-10364,2026-11-23,TW-2216,C0179,Thomas Farrell,Power flush,Radiators & heating controls,EUR,215.86,29.14,245.00,215.86,245.00,Paid,2026-11-24,2026-12-07,,False,Job ID on invoice,349
+INV-10365,2026-11-20,TW-2218,C0281,Declan Rafferty,Emergency call-out incl. parts,Emergency call-out,EUR,83.70,11.30,95.00,83.70,95.00,Paid,2026-12-06,2026-12-04,,False,Job ID on invoice,350
+INV-10366,2026-11-21,TW-2219,C0282,Róisín Finnegan,Heating controls upgrade,Radiators & heating controls,EUR,229.07,30.93,260.00,229.07,260.00,Unpaid,,2026-12-05,2.00,False,Job ID on invoice,351
+INV-10367,2026-11-21,TW-2220,C0283,Margaret Quinn,Leak detection and repair,Leak & burst pipe repair,EUR,251.10,33.90,285.00,251.10,285.00,Unpaid,,2026-12-05,2.00,False,Job ID on invoice,352
+INV-10368,2026-11-21,TW-2221,C0196,Dermot Gallagher,Out of hours call-out,Emergency call-out,EUR,202.64,27.36,230.00,202.64,230.00,Paid,2026-11-21,2026-12-05,,False,Job ID on invoice,353
+INV-10369,2026-11-21,TW-2222,C0284,P. Kavanagh,Emergency call-out incl. parts,Emergency call-out,EUR,281.94,38.06,320.00,281.94,320.00,Paid,2026-11-27,2026-12-05,,False,Job ID on invoice,354
+INV-10370,2026-11-25,TW-2223,C0285,Gerard McCann,Radiator replacement,Radiators & heating controls,EUR,299.56,40.44,340.00,299.56,340.00,Paid,2026-12-07,2026-12-09,,False,Job ID on invoice,355
+INV-10371,2026-11-23,TW-2224,C0286,Anne McArdle,Out of hours call-out,Emergency call-out,EUR,123.35,16.65,140.00,123.35,140.00,Paid,2026-11-23,2026-12-07,,False,Job ID on invoice,356
+INV-10372,2026-11-23,TW-2226,C0171,Seán Murphy,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-23,2026-12-07,,False,Job ID on invoice,357
+INV-10373,2026-11-24,TW-2227,C0287,Paul Ryan,Out of hours call-out,Emergency call-out,EUR,242.29,32.71,275.00,242.29,275.00,Paid,2026-11-24,2026-12-08,,False,Job ID on invoice,358
+INV-10374,2026-11-24,TW-2228,C0288,Niall Clarke,Leak repair,Leak & burst pipe repair,EUR,303.96,41.04,345.00,303.96,345.00,Paid,2026-11-27,2026-12-08,,False,Job ID on invoice,359
+INV-10375,2026-11-25,TW-2229,C0116,Margaret Callan,En-suite fit-out,Bathroom & shower fitting,EUR,37004.41,4995.59,42000.00,37004.41,42000.00,Paid,2026-12-03,2026-12-09,,True,Job ID on invoice,360
+INV-10376,2026-11-24,TW-2230,C0064,Ciara Clarke,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-24,2026-12-08,,False,Job ID on invoice,361
+INV-10377,2026-11-25,TW-2231,C0003,Harbour Lettings Ltd,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-25,2026-12-09,,False,Matched on customer and date,362
+INV-10378,2026-11-25,TW-2232,C0289,Seán Quinn,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-12-03,2026-12-09,,False,Job ID on invoice,363
+INV-10379,2026-11-25,TW-2233,C0290,Fergal Gallagher,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-25,2026-12-09,,False,Job ID on invoice,364
+INV-10380,2026-11-25,TW-2235,C0292,Sarah Kelly,Annual boiler service,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-25,2026-12-09,,False,Matched on customer and date,365
+INV-10381,2026-11-29,TW-2236,C0017,Deirdre Moore,Burst pipe repair,Leak & burst pipe repair,EUR,312.78,42.22,355.00,312.78,355.00,Paid,2026-12-06,2026-12-13,,False,Job ID on invoice,366
+INV-10382,2026-11-28,TW-2237,C0293,Róisín Rafferty,Heating controls upgrade,Radiators & heating controls,EUR,180.62,24.38,205.00,180.62,205.00,Unpaid,,2026-12-12,0.00,False,Job ID on invoice,367
+INV-10383,2026-11-27,TW-2239,C0295,Laura Murphy,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-27,2026-12-11,,False,Job ID on invoice,368
+INV-10384,2026-11-30,TW-2240,C0296,Aoief McGuinness,Emergency call-out,Emergency call-out,EUR,163.00,22.00,185.00,163.00,185.00,Paid,2026-11-30,2026-12-14,,False,Job ID on invoice,369
+INV-10385,2026-11-30,TW-2241,C0295,Laura Murphy,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Paid,2026-11-30,2026-12-14,,False,Matched on customer and date,370
+INV-10386,2026-11-30,TW-2242,C0297,Orla Kelly,Power flush,Radiators & heating controls,EUR,643.17,86.83,730.00,643.17,730.00,Paid,2026-12-04,2026-12-14,,False,Matched on customer and date,371
+INV-10387,2026-11-30,TW-2243,C0298,Sarah Brennan,Boiler service & safety check,Boiler service,EUR,105.73,14.27,120.00,105.73,120.00,Unpaid,,2026-12-14,0.00,False,Job ID on invoice,372
+INV-10388,2026-09-08,TW-2011,C0118,Niall Daly,Leak detection and repair,Leak & burst pipe repair,EUR,414.10,55.90,470.00,414.10,470.00,Paid,2026-09-10,2026-09-22,,False,Job ID on invoice,373
+INV-10389,2026-09-21,TW-2044,C0036,Fiona Kavanagh,Supply & fit new boiler,New boiler installation,EUR,2158.59,291.41,2450.00,2158.59,2450.00,Paid,2026-09-25,2026-10-05,,False,Matched on customer and date,374
