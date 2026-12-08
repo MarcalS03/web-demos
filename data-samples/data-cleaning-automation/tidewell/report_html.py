@@ -220,7 +220,7 @@ def render(report: Report, excel_name: str) -> str:
             ),
             _kpi(
                 "Returning customers",
-                pct(report.returning_customers / report.customers_served if report.customers_served else 0),
+                pct(report.returning_share),
                 f"{report.returning_customers} of {report.customers_served} had used you before",
             ),
         ]

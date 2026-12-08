@@ -46,6 +46,7 @@ class Report:
     job_types: pd.DataFrame  # job_type, jobs, revenue (this month)
     customers_served: int
     returning_customers: int
+    returning_share: float  # returning customers as a share of customers served this month
     repeat_customers: int  # 2+ completed jobs over the whole period
     customers_total: int
     repeat_revenue_share: float
@@ -194,6 +195,7 @@ def build_report(result: Result, month: str | None = None) -> Report:
         job_types=types,
         customers_served=len(served),
         returning_customers=len(served & before),
+        returning_share=len(served & before) / len(served) if served else 0.0,
         repeat_customers=len(repeaters),
         customers_total=int(per_customer.size),
         repeat_revenue_share=round(repeat_revenue / period_revenue, 4) if period_revenue else 0.0,

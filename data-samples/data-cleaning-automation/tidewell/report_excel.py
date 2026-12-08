@@ -150,7 +150,7 @@ def summary_sheet(wb: Workbook, report: Report) -> None:
         ws,
         5,
         "Returning customers",
-        report.returning_customers / report.customers_served,
+        report.returning_share,
         "0%",
         f"{report.returning_customers} of {report.customers_served} customers",
     )

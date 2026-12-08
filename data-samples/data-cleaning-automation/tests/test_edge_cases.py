@@ -8,12 +8,13 @@ import shutil
 
 import pandas as pd
 import pytest
+from openpyxl import load_workbook
 
 from tidewell import config
 from tidewell.metrics import build_report
 from tidewell.pipeline import run, write_outputs
 from tidewell.report_excel import write_excel
-from tidewell.report_html import render
+from tidewell.report_html import render, write_html
 
 
 def _edit_csv(path, key_col: str, key: str, changes: dict[str, str]) -> None:
@@ -26,6 +27,13 @@ def _edit_csv(path, key_col: str, key: str, changes: dict[str, str]) -> None:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _blank_sheet_dates(path, rows: list[int]) -> None:
+    wb = load_workbook(path)
+    for row in rows:
+        wb.worksheets[0].cell(row=row, column=1).value = "TBC"
+    wb.save(path)
 
 
 @pytest.fixture(scope="module")
@@ -48,6 +56,8 @@ def undated(raw_dir, truth, tmp_path_factory):
     # A payment quoting its invoice, and one that has to be matched on amount and name.
     _edit_csv(raw / config.RAW_FILES["bank"], "Details", "CARD PAYMENT INV-10032", {"Date": "TBC"})
     _edit_csv(raw / config.RAW_FILES["bank"], "Details", "TFR E DOYLE", {"Date": "TBC"})
+    # Two jobs in the office spreadsheet.
+    _blank_sheet_dates(raw / config.RAW_FILES["office_sheet"], [4, 6])
     return run(raw)
 
 
@@ -60,7 +70,7 @@ def test_unreadable_dates_are_kept_and_flagged(undated):
     assert invoices.loc["INV-10032", "status"] == "Paid"
 
     checks = undated.log.to_check()
-    assert (checks["what"] == "Dates that could not be read").sum() == 5
+    assert (checks["what"] == "Dates that could not be read").sum() == 7
     details = " ".join(checks["detail"])
     assert "on an unreadable date was completed but never invoiced" in details
     assert "on an unreadable date has no job type" in details
@@ -137,10 +147,23 @@ def test_repeat_customer_with_no_counted_invoice_counts_as_no_revenue(result):
     assert top.get(full.top_repeat.iloc[0]["name"], 0) == 0
 
 
-def test_month_with_no_jobs_reports_zeros(result):
+def test_month_with_no_jobs_reports_zeros(result, tmp_path):
     report = build_report(result, "2026-12")
-    assert report.jobs == 0 and report.customers_served == 0
-    assert "0 of 0 had used you before" in render(report, "report.xlsx")
+    assert report.jobs == 0 and report.customers_served == 0 and report.returning_share == 0
+    excel = write_excel(result, report, tmp_path / "report.xlsx")
+    html = write_html(report, tmp_path, excel.name).read_text(encoding="utf-8")
+    assert "0 of 0 had used you before" in html
+    summary = load_workbook(excel)["Summary"]
+    assert summary["E5"].value == 0 and summary["E6"].value == "0 of 0 customers"
+
+
+@pytest.mark.parametrize("month", ["2026-06", "2026-11", "2026-12"])
+def test_both_reports_build_for_any_month_with_unreadable_dates(undated, tmp_path, month):
+    report = build_report(undated, month)
+    excel = write_excel(undated, report, tmp_path / "report.xlsx")
+    html = write_html(report, tmp_path, excel.name).read_text(encoding="utf-8")
+    assert report.month_name in html
+    assert load_workbook(excel)["Summary"]["A1"].value.endswith(report.month_name)
 
 
 def _leak_sentence(report, details: list[str]) -> str:
