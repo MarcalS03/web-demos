@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Fiverr gallery composition</title>
+<!--
+  Composes one 1280x769 Fiverr gallery image: a browser frame with the site's desktop
+  screenshot, a phone frame with its mobile screenshot, and a short caption.
+  Pick the site with ?site=restaurant | trades | personal-brand.
+  render.sh opens this page at a 1280x769 viewport and screenshots it.
+-->
+<style>
+  @font-face {
+    font-family: "Manrope";
+    src: url("../hub/fonts/manrope-latin-var.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1280px;
+    height: 769px;
+    overflow: hidden;
+  }
+
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Soft tinted shape behind the devices, echoing each site's palette. */
+  .wash {
+    position: absolute;
+    left: -110px;
+    top: 330px;
+    width: 1500px;
+    height: 1500px;
+    border-radius: 50%;
+    background: var(--tint);
+  }
+
+  /* ---------- Caption ---------- */
+  .caption {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+  }
+  .title {
+    font-size: 66px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* ---------- Browser frame ---------- */
+  .browser {
+    position: absolute;
+    left: 64px;
+    top: 146px;
+    width: 880px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 30px 60px -24px var(--shadow),
+      0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    background: #f1f2f4;
+    border-bottom: 1px solid #e2e4e8;
+  }
+  .browser__bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .browser__bar i:nth-child(1) { background: #ec6a5e; }
+  .browser__bar i:nth-child(2) { background: #f4bf4f; }
+  .browser__bar i:nth-child(3) { background: #61c554; }
+  /* Blank address pill: Fiverr does not allow URLs in gallery images. */
+  .browser__bar b {
+    flex: 0 0 38%;
+    height: 18px;
+    margin: 0 auto;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #e2e4e8;
+  }
+  .browser img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1280 / 769;
+  }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    position: absolute;
+    left: 960px;
+    top: 161px;
+    width: 256px;
+    padding: 9px;
+    border-radius: 42px;
+    background: var(--bezel);
+    box-shadow:
+      0 36px 60px -22px var(--shadow),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  }
+  .phone__screen {
+    overflow: hidden;
+    border-radius: 33px;
+    aspect-ratio: 390 / 844;
+    background: var(--bg);
+  }
+  .phone__screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+</style>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+
+  <div class="caption">
+    <h1 class="title" id="title"></h1>
+    <p class="eyebrow">Desktop + mobile</p>
+  </div>
+
+  <div class="browser">
+    <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <img id="desktop" alt="">
+  </div>
+
+  <div class="phone">
+    <div class="phone__screen"><img id="mobile" alt=""></div>
+  </div>
+
+<script>
+  // One entry per gallery image. Colours come from each demo site's own CSS tokens,
+  // so every image picks up its site's palette while the layout stays the same.
+  const SITES = {
+    restaurant: {
+      title: "Restaurant <em>website</em>",
+      bg: "#f6f1e8", tint: "#dfe9e4", ink: "#1d2b2a", accent: "#2f5d55",
+      bezel: "#1d2b2a", shadow: "rgba(29, 43, 42, 0.42)",
+    },
+    trades: {
+      title: "Trades <em>website</em>",
+      bg: "#f7f8fa", tint: "#e7eef8", ink: "#0b2545", accent: "#b53f09",
+      bezel: "#0b2545", shadow: "rgba(11, 37, 69, 0.45)",
+    },
+    "personal-brand": {
+      title: "Photographer <em>website</em>",
+      bg: "#f5f0e8", tint: "#ede5d8", ink: "#1f1b17", accent: "#9e4b2b",
+      bezel: "#1f1b17", shadow: "rgba(31, 27, 23, 0.42)",
+    },
+  };
+
+  const key = new URLSearchParams(location.search).get("site") || "restaurant";
+  const site = SITES[key];
+  if (!site) throw new Error("Unknown site: " + key);
+
+  const style = document.documentElement.style;
+  for (const prop of ["bg", "tint", "ink", "accent", "bezel", "shadow"]) {
+    style.setProperty("--" + prop, site[prop]);
+  }
+  document.getElementById("title").innerHTML = site.title;
+  document.getElementById("desktop").src = "shots/" + key + "-desktop.png";
+  document.getElementById("mobile").src = "shots/" + key + "-mobile.png";
+
+  // Mark the page ready once the font and both screenshots have loaded,
+  // so render.sh never captures a half-drawn image.
+  Promise.all([
+    document.fonts.load('800 66px "Manrope"'),
+    ...[...document.images].map((img) => img.decode()),
+  ]).then(() => { document.body.dataset.ready = "true"; });
+</script>
+</body>
+</html>
