@@ -71,11 +71,11 @@ They reuse the website set's caption style (Manrope, accent word, eyebrow) so bo
 
 ![Excel sales dashboard gallery image](data/excel-sales-dashboard.png)
 
-`data/excel-sales-dashboard.png` shows the workbook's Dashboard sheet in a spreadsheet window beside a "Before" card of real raw till lines, one per kind of problem the cleaning fixed.
+`data/excel-sales-dashboard.png` shows the dashboard from the sample's web preview, which mirrors the workbook's Dashboard sheet, in a plain browser window beside a "Before" card of real raw till lines, one per kind of problem the cleaning fixed.
 The card leaves out the price columns, so the only euro figures are the dashboard's own sales totals.
 
 | Path | What it is |
 | --- | --- |
 | `data/excel-sales-dashboard.html` | The composition, drawn at 1280x769. The raw lines and counts come from `data-samples/excel-sales-dashboard/preview/data.js`, so they always match the build. |
 | `data/render-excel-sales-dashboard.sh` | Serves the repository locally and screenshots the composition with headless Chrome (set `CHROME` if it is not on `PATH`). |
-| `data/shots/excel-sales-dashboard-excel.png` | A capture of the Dashboard sheet taken in Microsoft Excel. Re-capture it by hand if the Dashboard sheet's layout changes. |
+| `data/shots/excel-sales-dashboard-preview.png` | The dashboard section of the sample's web preview at 1280px wide, taken in headless Chrome. It is the same image as `data-samples/excel-sales-dashboard/screenshots/dashboard-web-preview.png`. Re-take it if the build changes. |

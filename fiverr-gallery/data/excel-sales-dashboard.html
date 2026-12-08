@@ -7,8 +7,8 @@
 <title>Fiverr gallery composition: Excel sales dashboard</title>
 <!--
   Composes the 1280x769 Fiverr gallery image for the Excel sales dashboard sample:
-  the workbook's Dashboard sheet (a capture from Excel) in a spreadsheet window, and a
-  card of real raw till lines beside it, under the same caption style as the website set.
+  the dashboard from the sample's web preview (a headless Chrome screenshot, not Excel) in a
+  plain browser window, and a card of real raw till lines beside it, under the same caption style as the website set.
   render-excel-sales-dashboard.sh opens this page at 1280x769 and screenshots it.
   The raw lines come from the sample's own preview data, so they always match the build.
 -->
@@ -43,7 +43,7 @@
   .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
   .eyebrow::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: currentColor; }
 
-  /* ---------- Spreadsheet window ---------- */
+  /* ---------- Browser window ---------- */
   .sheet {
     position: absolute; left: 64px; top: 146px; width: 880px; height: 584px;
     border-radius: 14px; overflow: hidden; background: #fff;
@@ -55,12 +55,9 @@
   .sheet__bar i:nth-child(1) { background: #ec6a5e; }
   .sheet__bar i:nth-child(2) { background: #f4bf4f; }
   .sheet__bar i:nth-child(3) { background: #61c554; }
-  .sheet__bar span { margin-left: 12px; font-size: 13px; font-weight: 600; color: #5b6366; }
+  .sheet__address { margin-left: 14px; flex: 1; height: 20px; border-radius: 10px; background: #fff; border: 1px solid #e2e4e8; }
   .sheet__view { flex: 1; overflow: hidden; background: #f6f1e8; }
   .sheet__view img { display: block; width: 100%; }
-  .sheet__tabs { flex: none; display: flex; gap: 2px; height: 32px; padding-left: 14px; background: #f1f2f4; border-top: 1px solid #e2e4e8; font-size: 12px; font-weight: 600; color: #5b6366; }
-  .sheet__tabs span { display: flex; align-items: center; padding: 0 13px; }
-  .sheet__tabs span.on { background: #fff; color: var(--accent); font-weight: 800; box-shadow: inset 0 -3px 0 var(--accent); }
 
   /* ---------- Before card ---------- */
   .arrow {
@@ -94,9 +91,8 @@
   </div>
 
   <div class="sheet">
-    <div class="sheet__bar" aria-hidden="true"><i></i><i></i><i></i><span>saltmarsh-sales-dashboard-2025.xlsx</span></div>
-    <div class="sheet__view"><img src="shots/excel-sales-dashboard-excel.png" alt=""></div>
-    <div class="sheet__tabs" aria-hidden="true"><span>Read me</span><span class="on">Dashboard</span><span>Summary</span><span>Clean data</span><span>Raw data</span><span>Cleaning log</span></div>
+    <div class="sheet__bar" aria-hidden="true"><i></i><i></i><i></i><span class="sheet__address"></span></div>
+    <div class="sheet__view"><img src="shots/excel-sales-dashboard-preview.png" alt=""></div>
   </div>
 
   <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></div>
