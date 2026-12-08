@@ -1,2 +1,63 @@
 # web-demos
-Demo websites and data samples for freelance work
+
+Demo websites and data analysis samples for my freelance web development and data analysis work.
+Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for free on GitHub Pages.
+
+**Live portfolio:** https://marcals03.github.io/web-demos/
+
+The landing page is a single hub that links every demo, so one URL can go on Fiverr, Upwork, a CV or LinkedIn.
+
+## What's inside
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The portfolio hub: intro, web demos, data analysis samples, packages and contact. |
+| `hub/` | Assets used only by the hub: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
+| `hub/js/content.js` | All swappable hub content in one place: contact links, demo site cards and data samples. |
+| `restaurant/` | Demo website for a made-up restaurant / café. |
+| `trades/` | Demo website for a made-up trades / service business. |
+| `personal-brand/` | Demo website for a made-up personal brand. |
+| `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
+
+Each demo site lives in its own folder with its own `index.html`, so it is served at `https://marcals03.github.io/web-demos/<folder>/`.
+
+## Preview locally
+
+No build step is needed.
+From the repository root, start any static file server and open the printed address:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
+
+Use a server rather than opening `index.html` directly, so relative links between the hub and the demo sites behave exactly as they do on GitHub Pages.
+
+## Updating the hub
+
+Open `hub/js/content.js` and edit the data there:
+
+- `contact` holds the Fiverr, Upwork and email links used across the page.
+- `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
+  Entries marked `placeholder: true` show a "name coming soon" style until real details are added.
+- `samples` holds the data analysis samples.
+  An empty slot shows a "coming soon" card.
+
+Thumbnails go in `hub/img/`, ideally as 1280x800 WebP or PNG screenshots of each demo's home page.
+
+## Deployment
+
+The `Deploy to GitHub Pages` workflow publishes the repository root whenever `main` changes.
+It needs a one-time setting in the repository: **Settings > Pages > Build and deployment > Source = GitHub Actions**.
+
+## Screenshots
+
+Current hub screenshots live in `hub/screenshots/`:
+
+- `desktop-1280x769.png` and `desktop-full-page.png`
+- `mobile-390x844.png` and `mobile-full-page.png`
+
+## Credits
+
+The demo businesses are fictional.
+The hub uses the [Inter](https://github.com/rsms/inter) and [Manrope](https://github.com/googlefonts/manrope) typefaces, self-hosted under the SIL Open Font License (see `hub/fonts/`).
