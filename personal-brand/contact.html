@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Enquiries | Fernlight Studio, Co. Louth</title>
+  <meta name="description" content="Check if Saorla Keane is free for your wedding, elopement, family or brand session. Send an enquiry to Fernlight Studio and get a reply within one working day.">
+  <link rel="canonical" href="https://marcals03.github.io/web-demos/personal-brand/contact.html">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fernlight Studio">
+  <meta property="og:title" content="Check your date | Fernlight Studio">
+  <meta property="og:description" content="Tell Saorla about your plans and she'll check her diary. Replies within one working day.">
+  <meta property="og:url" content="https://marcals03.github.io/web-demos/personal-brand/contact.html">
+  <meta property="og:image" content="https://marcals03.github.io/web-demos/personal-brand/assets/img/og-image.jpg">
+  <meta property="og:locale" content="en_IE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Fernlight Studio",
+    "url": "https://marcals03.github.io/web-demos/personal-brand/contact.html",
+    "about": { "@id": "https://marcals03.github.io/web-demos/personal-brand/#business" },
+    "mainEntity": {
+      "@type": "ProfessionalService",
+      "@id": "https://marcals03.github.io/web-demos/personal-brand/#business",
+      "name": "Fernlight Studio",
+      "telephone": "+353 42 000 0000",
+      "email": "hello@example.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Studio 2, Fernbank Yard",
+        "addressLocality": "Cooley Peninsula",
+        "addressRegion": "Co. Louth",
+        "addressCountry": "IE"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">
+      <span class="logo__word">Fernlight</span> <span class="logo__tag">Studio</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#packages">Packages</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journal/">Journal</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+      <a class="btn btn--ink" href="tel:+35342000000">Call +353 42 000 0000</a>
+    </nav>
+    <a class="btn btn--line header-cta" href="tel:+35342000000">+353 42 000 0000</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head page-head--compact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Enquiries</p>
+      <h1 class="display" id="contact-title">Let&rsquo;s check <em>your date.</em></h1>
+      <p class="lede">Tell me a little about what you&rsquo;re planning. I read every message myself and reply within one working day with availability, prices and a few questions.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0" aria-label="Enquiry form and studio details">
+    <div class="wrap contact-grid">
+      <div class="form-card">
+        <form id="enquiry-form" action="#" aria-describedby="form-intro">
+          <p id="form-intro" class="visually-hidden">Fields marked as required must be filled in. This is a demo form and nothing is sent.</p>
+          <div class="form-alert" id="form-alert" role="alert" hidden></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <fieldset class="field field--full chips" aria-describedby="type-error">
+              <legend>What are you planning?</legend>
+              <label class="chip"><input type="radio" name="type" value="wedding" required><span>Wedding</span></label>
+              <label class="chip"><input type="radio" name="type" value="elopement"><span>Elopement</span></label>
+              <label class="chip"><input type="radio" name="type" value="family"><span>Family session</span></label>
+              <label class="chip"><input type="radio" name="type" value="brand"><span>Brand session</span></label>
+              <label class="chip"><input type="radio" name="type" value="other"><span>Something else</span></label>
+              <p class="error" id="type-error" style="flex-basis: 100%"></p>
+            </fieldset>
+            <div class="field">
+              <label for="date">Date <span class="opt">(if you know it)</span></label>
+              <input id="date" name="date" type="date" aria-describedby="date-error">
+              <p class="error" id="date-error"></p>
+            </div>
+            <div class="field">
+              <label for="location">Venue or area <span class="opt">(optional)</span></label>
+              <input id="location" name="location" type="text" autocomplete="off" placeholder="e.g. Carlingford">
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="heard">How did you find me? <span class="opt">(optional)</span></label>
+              <select id="heard" name="heard">
+                <option value="">Choose one</option>
+                <option>A friend or family member</option>
+                <option>My venue or another supplier</option>
+                <option>Instagram</option>
+                <option>A search engine</option>
+                <option>A wedding fair</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="message">Tell me about your plans</label>
+              <textarea id="message" name="message" rows="5" required aria-describedby="message-hint message-error"></textarea>
+              <p class="hint" id="message-hint">Who&rsquo;s involved, the vibe you&rsquo;re going for, anything you&rsquo;re unsure about.</p>
+              <p class="error" id="message-error"></p>
+            </div>
+            <div class="field field--full">
+              <label class="check"><input type="checkbox" name="consent" id="consent" required aria-describedby="consent-error"><span>I&rsquo;m happy for Saorla to reply to me by email about this enquiry.</span></label>
+              <p class="error" id="consent-error"></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--ink" type="submit">Send my enquiry <span class="arrow" aria-hidden="true">&rarr;</span></button>
+            <small>Replies within one working day.</small>
+          </div>
+          <p class="demo-note">This is a demo site, so the form doesn&rsquo;t send anything.</p>
+        </form>
+
+        <div class="success" id="form-success" tabindex="-1" hidden>
+          <div class="success__icon" aria-hidden="true"></div>
+          <h2>Thank you, <span data-out="name"></span>!</h2>
+          <p>Your enquiry is with me. I&rsquo;ll check my diary and get back to you within one working day, usually sooner.</p>
+          <ul class="summary">
+            <li><span>Planning</span><b data-out="type"></b></li>
+            <li><span>Date</span><b data-out="date"></b></li>
+            <li><span>Reply to</span><b data-out="email"></b></li>
+          </ul>
+          <p class="demo-note">Demo site: nothing was actually sent.</p>
+          <p style="margin-top: 22px"><button class="btn btn--line" type="button" id="form-again">Send another enquiry</button></p>
+        </div>
+      </div>
+
+      <aside aria-label="What happens next and contact details">
+        <div class="aside-card">
+          <h2>What happens next</h2>
+          <ol class="aside-steps">
+            <li><span><b>I reply within a day</b> with availability and the right package for you.</span></li>
+            <li><span><b>We have a chat</b> by video or over coffee in Carlingford.</span></li>
+            <li><span><b>A &euro;500 retainer</b> secures a wedding date. Family and brand sessions are paid in full when you book.</span></li>
+          </ol>
+        </div>
+        <div class="aside-card">
+          <h2>Other ways to reach me</h2>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><span>Phone</span><a href="tel:+35342000000">+353 42 000 0000</a></li>
+            <li><span>Studio</span>Studio 2, Fernbank Yard, Cooley Peninsula, Co. Louth</li>
+            <li><span>Studio hours</span>Tue&ndash;Fri, 10:00&ndash;17:00, by appointment</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="./"><span class="logo__word">Fernlight</span> <span class="logo__tag">Studio</span></a>
+        <p class="footer-about">Wedding, family and brand photography by Saorla Keane. Based on the Cooley Peninsula, working across Louth, Dublin and the North.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Explore</h2>
+        <ul class="footer-list">
+          <li><a href="./#work">Work</a></li>
+          <li><a href="./#packages">Packages</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="journal/">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Studio</h2>
+        <address>Studio 2, Fernbank Yard<br>Cooley Peninsula<br>Co. Louth, Ireland</address>
+        <p style="margin-top: 10px">Tue&ndash;Fri, 10:00&ndash;17:00<br>by appointment</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Say hello</h2>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><a href="tel:+35342000000">+353 42 000 0000</a></li>
+          <li><a href="contact.html">Enquiry form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>&copy; 2026 Fernlight Studio. Photos from Unsplash, see the README for credits.</p>
+      <p class="demo-badge">Demo site: a fictional business built as a web design portfolio piece.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
