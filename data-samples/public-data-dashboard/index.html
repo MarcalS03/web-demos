@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irish retail dashboard: selling more, or just charging more? - Marcal Soteras</title>
+  <meta name="description" content="Interactive dashboard on official CSO retail sales figures for Ireland: real growth after price rises, busy months and online share for 22 kinds of retail business.">
+  <meta name="theme-color" content="#F7F9FC">
+  <link rel="icon" href="dashboard/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="dashboard/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dashboard/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dashboard/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the dashboard</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="back" href="../../">&larr; Portfolio</a>
+      <span class="top__tag">Data analysis sample &middot; real public data</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow" id="period">Irish retail</p>
+        <h1 id="title">Selling more, or just charging more?</h1>
+        <p class="lede">Official monthly figures from the Central Statistics Office for 22 kinds of retail business.
+          Pick your sector to see real growth after price rises, your busy months, and how much trade has moved online.</p>
+      </div>
+      <p class="source-line" id="source-line">Source: CSO Retail Sales Index (RSM08) and online sales share (RSM07), CC BY 4.0</p>
+    </section>
+
+    <form class="filters" id="filters" aria-label="Dashboard filters" onsubmit="return false">
+      <label class="field">
+        <span class="field__label">Sector</span>
+        <select id="sector" name="sector"></select>
+      </label>
+      <label class="field">
+        <span class="field__label">Compare with</span>
+        <select id="compare" name="compare"></select>
+      </label>
+      <fieldset class="toggle">
+        <legend class="field__label">Trend chart</legend>
+        <label><input type="radio" name="view" value="sa" checked><span>Adjusted for season</span></label>
+        <label><input type="radio" name="view" value="raw"><span>Raw monthly</span></label>
+      </fieldset>
+    </form>
+
+    <section class="kpis" aria-label="Key numbers for the selected sector">
+      <article class="kpi">
+        <h2 class="kpi__label">Sales value vs <span data-base-year>2022</span></h2>
+        <p class="kpi__value" id="kpi-value">-</p>
+        <p class="kpi__note" id="kpi-value-note">what goes through the till</p>
+      </article>
+      <article class="kpi">
+        <h2 class="kpi__label">Sales volume vs <span data-base-year>2022</span></h2>
+        <p class="kpi__value" id="kpi-volume">-</p>
+        <p class="kpi__note" id="kpi-volume-note">goods actually sold, after price rises</p>
+      </article>
+      <article class="kpi">
+        <h2 class="kpi__label" id="kpi-ytd-label">This year so far</h2>
+        <p class="kpi__value" id="kpi-ytd">-</p>
+        <p class="kpi__note" id="kpi-ytd-note">volume, same months last year</p>
+      </article>
+      <article class="kpi">
+        <h2 class="kpi__label">Sold online</h2>
+        <p class="kpi__value" id="kpi-online">-</p>
+        <p class="kpi__note" id="kpi-online-note">of turnover</p>
+      </article>
+    </section>
+
+    <p class="sector-note" id="sector-note" hidden></p>
+
+    <section class="charts" aria-label="Charts">
+      <figure class="chart chart--wide">
+        <figcaption>
+          <h2 class="chart__title" id="trend-title">Value vs volume</h2>
+          <p class="chart__sub" id="trend-sub">Index, 2022 average = 100</p>
+        </figcaption>
+        <div class="chart__plot" id="trend-chart" role="img" aria-labelledby="trend-title trend-sub"></div>
+      </figure>
+
+      <figure class="chart">
+        <figcaption>
+          <h2 class="chart__title" id="season-title">Busy and quiet months</h2>
+          <p class="chart__sub" id="season-sub">Sales volume by month, typical month = 100</p>
+        </figcaption>
+        <div class="chart__plot" id="season-chart" role="img" aria-labelledby="season-title season-sub"></div>
+        <p class="chart__foot" id="season-note"></p>
+      </figure>
+
+      <figure class="chart chart--wide">
+        <figcaption>
+          <h2 class="chart__title" id="rank-title">Winners and losers</h2>
+          <p class="chart__sub" id="rank-sub">Change in sales volume. Click a bar to select that sector.</p>
+        </figcaption>
+        <div class="chart__plot chart__plot--tall" id="rank-chart" role="img" aria-labelledby="rank-title rank-sub"></div>
+      </figure>
+
+      <figure class="chart">
+        <figcaption>
+          <h2 class="chart__title" id="online-title">Online share</h2>
+          <p class="chart__sub" id="online-sub">% of turnover from online sales</p>
+        </figcaption>
+        <div class="chart__plot" id="online-chart" role="img" aria-labelledby="online-title online-sub"></div>
+        <p class="chart__empty" id="online-empty" hidden>The CSO does not publish an online share for this sector.</p>
+      </figure>
+    </section>
+
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">Five things a small business can take from this</h2>
+      <ol class="findings__list" id="findings"></ol>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About the data</h2>
+      <div class="about__grid">
+        <div>
+          <h3>Source and licence</h3>
+          <p id="about-source">Central Statistics Office, Ireland: tables RSM08 and RSM07, licensed under CC BY 4.0.</p>
+        </div>
+        <div>
+          <h3>How to read the numbers</h3>
+          <p><strong>Value</strong> is the euro amount sold, prices included.
+            <strong>Volume</strong> removes price changes, so it tracks the amount of goods sold.
+            The CSO indexes start from 2021, a year with Covid closures, so every index here is rebased to the <span data-base-year>2022</span> average&nbsp;=&nbsp;100.</p>
+        </div>
+        <div>
+          <h3>Method and data</h3>
+          <p>A Python pipeline (pandas) downloads the CSO tables, cleans and checks them, and computes every number on this page.
+            Seasonality averages <span id="about-season-years">2022-2025</span>; national figures only.
+            <a href="data/processed/retail_monthly.csv">Download the cleaned data (CSV)</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>Sample analysis by Marcal Soteras, Dundalk.</span>
+      <span>Data: Central Statistics Office, Ireland (CC BY 4.0). Not an official CSO product.</span>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">This dashboard needs JavaScript to draw its charts. The cleaned data is in <a href="data/processed/retail_monthly.csv">retail_monthly.csv</a>.</p></noscript>
+
+  <script src="dashboard/vendor/plotly-basic.min.js"></script>
+  <script src="dashboard/data.js"></script>
+  <script src="dashboard/app.js"></script>
+</body>
+</html>
