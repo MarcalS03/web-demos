@@ -6,10 +6,6 @@ from pipeline.clean import SECTOR_COLUMN
 from pipeline.config import STATISTICS
 
 
-def months(start: str, end: str) -> list[pd.Timestamp]:
-    return list(pd.date_range(start, end, freq="MS"))
-
-
 def index_raw(series: dict[str, dict[str, list[float]]], start: str) -> pd.DataFrame:
     """CSO RSM08-style long rows. series = {sector_code: {measure: [values by month]}}.
 

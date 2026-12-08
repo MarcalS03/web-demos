@@ -44,13 +44,20 @@ def dashboard_payload(monthly: pd.DataFrame, online: pd.DataFrame, summary: pd.D
             "volume_raw": _rounded(rows["volume_raw"]),
             "online": _rounded(share["online_share"], 1) if share["online_share"].notna().any()
             else None,
-            "season": _rounded(info[[f"season_{m:02d}" for m in range(1, 13)]], 1),
+            "season": _rounded(info[[f"season_{m:02d}" for m in range(1, 13)]]),
             "kpi": {
                 "value_vs_base": round(float(info["value_vs_base"]), 2),
                 "volume_vs_base": round(float(info["volume_vs_base"]), 2),
                 "price_effect": round(float(info["price_effect"]), 2),
                 "ytd_volume": round(float(info["ytd_volume"]), 2),
                 "change_since_base": round(float(info["change_since_base"]), 2),
+            },
+            "online_summary": None if pd.isna(info["online_latest"]) else {
+                "latest": float(info["online_latest"]),
+                "avg_2019": None if pd.isna(info["online_2019"]) else
+                round(float(info["online_2019"]), 2),
+                "peak": float(info["online_peak"]),
+                "peak_month": info["online_peak_month"],
             },
         })
     last = pd.Timestamp(months[-1])

@@ -23,7 +23,7 @@ def monthly(raw):
 @pytest.fixture(scope="module")
 def dashboard():
     text = DASHBOARD_DATA.read_text(encoding="utf-8")
-    return json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+    return json.loads(text.split("window.DASHBOARD_DATA = ", 1)[1].strip().rstrip(";"))
 
 
 def test_raw_table_is_complete(raw):

@@ -206,14 +206,17 @@ def findings(summary: pd.DataFrame, monthly: pd.DataFrame) -> list[dict]:
     # 5. Winners and losers.
     ranked = sectors.sort_values("change_since_base", ascending=False)
     up, down = ranked.iloc[:2], ranked.iloc[::-1].iloc[:2]
+    if not (up["change_since_base"] > 0).all() or not (down["change_since_base"] < 0).all():
+        raise ValueError("the winners and losers finding needs two rising and two falling sectors")
     movers = {
         "title": f"{up.iloc[0]['sector']} up, {down.iloc[0]['sector'].lower()} down",
-        "text": (f"Comparing {last_year} with {first_year} by volume, "
-                 f"{up.iloc[0]['sector'].lower()} sold {up.iloc[0]['change_since_base']:+.0f}% "
-                 f"and {up.iloc[1]['sector'].lower()} {up.iloc[1]['change_since_base']:+.0f}%, "
-                 f"while {down.iloc[0]['sector'].lower()} sold "
-                 f"{down.iloc[0]['change_since_base']:+.0f}% and "
-                 f"{down.iloc[1]['sector'].lower()} {down.iloc[1]['change_since_base']:+.0f}%. "
+        "text": (f"By volume, {up.iloc[0]['sector'].lower()} sold "
+                 f"{up.iloc[0]['change_since_base']:.0f}% more in {last_year} than in "
+                 f"{first_year}, and {up.iloc[1]['sector'].lower()} "
+                 f"{up.iloc[1]['change_since_base']:.0f}% more. "
+                 f"{down.iloc[0]['sector']} sold {-down.iloc[0]['change_since_base']:.0f}% less "
+                 f"and {down.iloc[1]['sector'].lower()} "
+                 f"{-down.iloc[1]['change_since_base']:.0f}% less. "
                  f"Pick your own sector above to see where it sits."),
     }
     return [prices, december, january, online, movers]

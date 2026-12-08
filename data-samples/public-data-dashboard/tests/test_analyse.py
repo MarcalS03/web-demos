@@ -1,4 +1,3 @@
-import pandas as pd
 import pytest
 
 from pipeline.analyse import (annual_change, full_years, online_summary, pct, seasonality,
