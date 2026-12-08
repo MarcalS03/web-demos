@@ -537,14 +537,20 @@ tbody tr:last-child td { border-bottom: 0; }
 .foot p + p { margin-top: 6px; }
 
 @media (max-width: 1000px) {
-  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Five cards as three over two, with no empty cell. */
+  .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kpi { grid-column: span 2; }
+  .kpi:nth-child(n+4) { grid-column: span 3; }
+  /* The button and note drop below the title here, so they line up with it on the left. */
+  .top__side { justify-items: start; text-align: left; }
 }
 @media (max-width: 760px) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -36px; }
+  .kpi, .kpi:nth-child(n+4) { grid-column: auto; }
+  .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .kpi__value { font-size: 25px; }
   .grid--2, .quality__grid { grid-template-columns: minmax(0, 1fr); }
   .ageing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .top__side { justify-items: start; text-align: left; }
   .card { padding: 16px; }
   .ba__value { font-size: 36px; }
   .chart .tick { font-size: 17px; }
