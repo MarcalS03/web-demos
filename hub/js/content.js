@@ -1,12 +1,13 @@
 /*
- * Hub content - the one file to edit when details change.
+ * Soteras Digital site content - the one file to edit when details change.
  *
  * - contact: links used by every "Fiverr", "Upwork" and "Email" button on the page.
+ *            This is the single place for the work email.
  * - demos:   one entry per demo website card, in display order.
  * - samples: one entry per data analysis sample card, in display order.
  *
  * Fields marked PLACEHOLDER still need real values.
- * Thumbnails live in hub/img/; see "Updating the hub" in README.md for their size and format.
+ * Thumbnails live in hub/img/; see "Updating the site" in README.md for their size and format.
  * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  * A sample card shows a drawn placeholder until its thumbnail is filled in.
@@ -15,7 +16,7 @@ window.HUB_CONTENT = {
   contact: {
     fiverr: 'https://www.fiverr.com/mzinoo',
     upwork: 'https://www.upwork.com/freelancers/~018e4a704d86bf5fe7',
-    email: '' // PLACEHOLDER: fill in later with a public work email (not your personal one)
+    email: '' // PLACEHOLDER: the Soteras Digital work email once it exists (not a personal one)
   },
 
   demos: [
@@ -79,6 +80,28 @@ window.HUB_CONTENT = {
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/public-data-dashboard',
       thumbnail: 'hub/img/public-data-dashboard.webp',
       tools: ['Python', 'pandas', 'Plotly.js', 'JavaScript']
+    },
+    {
+      category: 'Web scraping',
+      name: 'Competitor price and stock monitor',
+      summary: 'A polite Python scraper that collects a 1,000-product catalogue into Excel and flags every price and stock change since the last run.',
+      source: 'Public practice site, simulated last run',
+      href: 'data-samples/web-scraping/',
+      liveLabel: 'View the summary',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/web-scraping',
+      thumbnail: 'hub/img/web-scraping.webp',
+      tools: ['Python', 'requests', 'BeautifulSoup', 'openpyxl']
+    },
+    {
+      category: 'Spreadsheet automation',
+      name: 'Tidewell job tracker',
+      summary: 'A job sheet that does its own sums: Excel formulas price each job and chase unpaid invoices, and an Apps Script menu emails the weekly report.',
+      source: 'Fictional business, sample data',
+      href: 'data-samples/spreadsheet-automation/',
+      liveLabel: 'View the preview',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/spreadsheet-automation',
+      thumbnail: 'hub/img/spreadsheet-automation.webp',
+      tools: ['Excel', 'Google Sheets', 'Apps Script', 'Python']
     }
   ]
 };
