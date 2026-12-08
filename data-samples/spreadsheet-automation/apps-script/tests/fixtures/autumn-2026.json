@@ -1,0 +1,6814 @@
+{
+ "prices": {
+  "Emergency call-out": {
+   "fixed": 83.7,
+   "included": 0.5,
+   "hourly": 60.0
+  },
+  "Boiler service": {
+   "fixed": 105.73,
+   "included": 0.0,
+   "hourly": 0.0
+  },
+  "Leak & burst pipe repair": {
+   "fixed": 74.89,
+   "included": 1.0,
+   "hourly": 55.0
+  },
+  "New boiler installation": {
+   "fixed": 950.0,
+   "included": 8.0,
+   "hourly": 55.0
+  },
+  "Bathroom & shower fitting": {
+   "fixed": 0.0,
+   "included": 0.0,
+   "hourly": 50.0
+  },
+  "Radiators & heating controls": {
+   "fixed": 158.59,
+   "included": 2.0,
+   "hourly": 55.0
+  }
+ },
+ "settings": {
+  "vatRate": 0.135,
+  "paymentTerms": 14,
+  "invoiceWithin": 2
+ },
+ "engineers": [
+  "Declan Hanratty",
+  "Aoife McCann",
+  "Ciarán Toner"
+ ],
+ "towns": [
+  "Dundalk",
+  "Blackrock",
+  "Carlingford",
+  "Castlebellingham",
+  "Ardee",
+  "Dunleer",
+  "Drogheda"
+ ],
+ "statuses": [
+  "Booked",
+  "Done",
+  "Cancelled"
+ ],
+ "jobs": [
+  {
+   "jobNo": "TW-0301",
+   "date": "2026-09-07",
+   "customer": "Gerard Walsh",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-08",
+   "paid": "2026-10-17"
+  },
+  {
+   "jobNo": "TW-0302",
+   "date": "2026-09-07",
+   "customer": "Helen Byrne",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Bathroom & shower fitting",
+   "hours": 20.0,
+   "materials": 2002.92,
+   "status": "Done",
+   "invoiced": "2026-09-08",
+   "paid": "2026-09-08"
+  },
+  {
+   "jobNo": "TW-0303",
+   "date": "2026-09-07",
+   "customer": "Pádraig Lynch",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-07",
+   "paid": "2026-09-19"
+  },
+  {
+   "jobNo": "TW-0304",
+   "date": "2026-09-08",
+   "customer": "Orla Lennon",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 9.0,
+   "materials": 1442.65,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0305",
+   "date": "2026-09-08",
+   "customer": "Eoin Woods",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-11-23"
+  },
+  {
+   "jobNo": "TW-0306",
+   "date": "2026-09-08",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 351.42,
+   "status": "Done",
+   "invoiced": "2026-09-09",
+   "paid": "2026-09-18"
+  },
+  {
+   "jobNo": "TW-0307",
+   "date": "2026-09-08",
+   "customer": "Laura Moore",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 9.5,
+   "materials": 1654.35,
+   "status": "Done",
+   "invoiced": "2026-09-09",
+   "paid": "2026-09-09"
+  },
+  {
+   "jobNo": "TW-0308",
+   "date": "2026-09-08",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.5,
+   "materials": 377.12,
+   "status": "Done",
+   "invoiced": "2026-09-08",
+   "paid": "2026-10-12"
+  },
+  {
+   "jobNo": "TW-0309",
+   "date": "2026-09-09",
+   "customer": "Brendan Smyth",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 106.3,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-09-20"
+  },
+  {
+   "jobNo": "TW-0310",
+   "date": "2026-09-09",
+   "customer": "Orla Lennon",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-09-10"
+  },
+  {
+   "jobNo": "TW-0311",
+   "date": "2026-09-09",
+   "customer": "Aoife Carroll",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 7.5,
+   "materials": 1368.14,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-09-16"
+  },
+  {
+   "jobNo": "TW-0312",
+   "date": "2026-09-09",
+   "customer": "Laura Moore",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 91.03,
+   "status": "Done",
+   "invoiced": "2026-09-12",
+   "paid": "2026-09-21"
+  },
+  {
+   "jobNo": "TW-0313",
+   "date": "2026-09-10",
+   "customer": "Máire Carroll",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-11",
+   "paid": "2026-09-15"
+  },
+  {
+   "jobNo": "TW-0314",
+   "date": "2026-09-10",
+   "customer": "Helen Byrne",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 128.32,
+   "status": "Done",
+   "invoiced": "2026-09-13",
+   "paid": "2026-09-13"
+  },
+  {
+   "jobNo": "TW-0315",
+   "date": "2026-09-10",
+   "customer": "Tomás Clarke",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-09-19"
+  },
+  {
+   "jobNo": "TW-0316",
+   "date": "2026-09-10",
+   "customer": "Brendan Smyth",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 127.46,
+   "status": "Done",
+   "invoiced": "2026-09-10",
+   "paid": "2026-10-15"
+  },
+  {
+   "jobNo": "TW-0317",
+   "date": "2026-09-10",
+   "customer": "Eimear O'Hare",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-12",
+   "paid": "2026-09-20"
+  },
+  {
+   "jobNo": "TW-0318",
+   "date": "2026-09-11",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-13",
+   "paid": "2026-10-24"
+  },
+  {
+   "jobNo": "TW-0319",
+   "date": "2026-09-11",
+   "customer": "Una Clarke",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-11",
+   "paid": "2026-09-11"
+  },
+  {
+   "jobNo": "TW-0320",
+   "date": "2026-09-11",
+   "customer": "Ronan Walsh",
+   "town": "Dunleer",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0321",
+   "date": "2026-09-11",
+   "customer": "Pádraig Moore",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 230.32,
+   "status": "Done",
+   "invoiced": "2026-09-12",
+   "paid": "2026-09-16"
+  },
+  {
+   "jobNo": "TW-0322",
+   "date": "2026-09-11",
+   "customer": "Fiona Clarke",
+   "town": "Castlebellingham",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-12",
+   "paid": "2026-09-12"
+  },
+  {
+   "jobNo": "TW-0323",
+   "date": "2026-09-12",
+   "customer": "Ciara Byrne",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 12.63,
+   "status": "Done",
+   "invoiced": "2026-09-12",
+   "paid": "2026-09-12"
+  },
+  {
+   "jobNo": "TW-0324",
+   "date": "2026-09-14",
+   "customer": "Una Murphy",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 237.45,
+   "status": "Done",
+   "invoiced": "2026-09-15",
+   "paid": "2026-09-18"
+  },
+  {
+   "jobNo": "TW-0325",
+   "date": "2026-09-14",
+   "customer": "Tomás Gallagher",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 24.47,
+   "status": "Done",
+   "invoiced": "2026-09-15",
+   "paid": "2026-09-15"
+  },
+  {
+   "jobNo": "TW-0326",
+   "date": "2026-09-14",
+   "customer": "Pádraig Moore",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 227.73,
+   "status": "Done",
+   "invoiced": "2026-09-15",
+   "paid": "2026-09-15"
+  },
+  {
+   "jobNo": "TW-0327",
+   "date": "2026-09-14",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 25.76,
+   "status": "Done",
+   "invoiced": "2026-09-15",
+   "paid": "2026-09-23"
+  },
+  {
+   "jobNo": "TW-0328",
+   "date": "2026-09-14",
+   "customer": "Noel Connolly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-16",
+   "paid": "2026-09-21"
+  },
+  {
+   "jobNo": "TW-0329",
+   "date": "2026-09-15",
+   "customer": "Niamh Connolly",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0330",
+   "date": "2026-09-15",
+   "customer": "Bridget O'Neill",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-16",
+   "paid": "2026-09-16"
+  },
+  {
+   "jobNo": "TW-0331",
+   "date": "2026-09-15",
+   "customer": "Orla Smyth",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 8.0,
+   "materials": 1546.74,
+   "status": "Done",
+   "invoiced": "2026-09-16",
+   "paid": "2026-09-30"
+  },
+  {
+   "jobNo": "TW-0332",
+   "date": "2026-09-16",
+   "customer": "Eimear McEneaney",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 103.99,
+   "status": "Done",
+   "invoiced": "2026-09-17",
+   "paid": "2026-09-17"
+  },
+  {
+   "jobNo": "TW-0333",
+   "date": "2026-09-16",
+   "customer": "Orla Lennon",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0334",
+   "date": "2026-09-16",
+   "customer": "Eoin Callan",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-16",
+   "paid": "2026-09-19"
+  },
+  {
+   "jobNo": "TW-0335",
+   "date": "2026-09-16",
+   "customer": "Máire Callan",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-16",
+   "paid": "2026-09-16"
+  },
+  {
+   "jobNo": "TW-0336",
+   "date": "2026-09-16",
+   "customer": "Seán Murphy",
+   "town": "Castlebellingham",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-18",
+   "paid": "2026-10-01"
+  },
+  {
+   "jobNo": "TW-0337",
+   "date": "2026-09-17",
+   "customer": "Gerard Walsh",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-17",
+   "paid": "2026-09-24"
+  },
+  {
+   "jobNo": "TW-0338",
+   "date": "2026-09-17",
+   "customer": "Helen Connolly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 16.95,
+   "status": "Done",
+   "invoiced": "2026-09-17",
+   "paid": "2026-09-17"
+  },
+  {
+   "jobNo": "TW-0339",
+   "date": "2026-09-17",
+   "customer": "Helen Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 39.89,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0340",
+   "date": "2026-09-17",
+   "customer": "Colm Moore",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 10.5,
+   "materials": 1334.21,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-09-19"
+  },
+  {
+   "jobNo": "TW-0341",
+   "date": "2026-09-17",
+   "customer": "Sinéad Toal",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 40.95,
+   "status": "Done",
+   "invoiced": "2026-09-17",
+   "paid": "2026-09-24"
+  },
+  {
+   "jobNo": "TW-0342",
+   "date": "2026-09-18",
+   "customer": "Bridget O'Neill",
+   "town": "Dunleer",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 153.99,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-09-27"
+  },
+  {
+   "jobNo": "TW-0343",
+   "date": "2026-09-18",
+   "customer": "Niamh Clarke",
+   "town": "Castlebellingham",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-09-24"
+  },
+  {
+   "jobNo": "TW-0344",
+   "date": "2026-09-18",
+   "customer": "Ronan Walsh",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0345",
+   "date": "2026-09-18",
+   "customer": "Gerard Murphy",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.75,
+   "materials": 27.7,
+   "status": "Done",
+   "invoiced": "2026-09-18",
+   "paid": "2026-09-18"
+  },
+  {
+   "jobNo": "TW-0346",
+   "date": "2026-09-19",
+   "customer": "Colm Gallagher",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-23",
+   "paid": "2026-09-23"
+  },
+  {
+   "jobNo": "TW-0347",
+   "date": "2026-09-19",
+   "customer": "Kevin Duffy",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 115.97,
+   "status": "Done",
+   "invoiced": "2026-09-19",
+   "paid": "2026-10-05"
+  },
+  {
+   "jobNo": "TW-0348",
+   "date": "2026-09-20",
+   "customer": "Tomás McEneaney",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.75,
+   "materials": 66.56,
+   "status": "Done",
+   "invoiced": "2026-09-22",
+   "paid": "2026-09-22"
+  },
+  {
+   "jobNo": "TW-0349",
+   "date": "2026-09-21",
+   "customer": "Ronan Sharkey",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-22",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0350",
+   "date": "2026-09-21",
+   "customer": "Dermot Sharkey",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 10.5,
+   "materials": 1524.48,
+   "status": "Done",
+   "invoiced": "2026-09-22",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0351",
+   "date": "2026-09-21",
+   "customer": "Fiona Sharkey",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-21",
+   "paid": "2026-09-26"
+  },
+  {
+   "jobNo": "TW-0352",
+   "date": "2026-09-21",
+   "customer": "Seán McGuinness",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-21",
+   "paid": "2026-09-28"
+  },
+  {
+   "jobNo": "TW-0353",
+   "date": "2026-09-22",
+   "customer": "Dermot Dunne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 316.66,
+   "status": "Done",
+   "invoiced": "2026-09-23",
+   "paid": "2026-09-23"
+  },
+  {
+   "jobNo": "TW-0354",
+   "date": "2026-09-22",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 76.05,
+   "status": "Done",
+   "invoiced": "2026-09-22",
+   "paid": "2026-11-03"
+  },
+  {
+   "jobNo": "TW-0355",
+   "date": "2026-09-22",
+   "customer": "Kevin Connolly",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-23",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0356",
+   "date": "2026-09-22",
+   "customer": "Bridget O'Neill",
+   "town": "Dunleer",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 18.75,
+   "status": "Done",
+   "invoiced": "2026-09-24",
+   "paid": "2026-09-30"
+  },
+  {
+   "jobNo": "TW-0357",
+   "date": "2026-09-23",
+   "customer": "Laura Moore",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 10.0,
+   "materials": 1357.69,
+   "status": "Done",
+   "invoiced": "2026-09-27",
+   "paid": "2026-09-27"
+  },
+  {
+   "jobNo": "TW-0358",
+   "date": "2026-09-23",
+   "customer": "Sinéad McCabe",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-26",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0359",
+   "date": "2026-09-23",
+   "customer": "Laura Moore",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.25,
+   "materials": 137.44,
+   "status": "Done",
+   "invoiced": "2026-09-24",
+   "paid": "2026-10-22"
+  },
+  {
+   "jobNo": "TW-0360",
+   "date": "2026-09-23",
+   "customer": "Tomás O'Hare",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 0.5,
+   "materials": 66.91,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0361",
+   "date": "2026-09-24",
+   "customer": "Una Lynch",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Bathroom & shower fitting",
+   "hours": 23.0,
+   "materials": 1355.1,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-10-02"
+  },
+  {
+   "jobNo": "TW-0362",
+   "date": "2026-09-24",
+   "customer": "Deirdre Toal",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-10-07"
+  },
+  {
+   "jobNo": "TW-0363",
+   "date": "2026-09-24",
+   "customer": "Dermot Byrne",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Bathroom & shower fitting",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0364",
+   "date": "2026-09-25",
+   "customer": "Bridget Reilly",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0365",
+   "date": "2026-09-25",
+   "customer": "Una Quinn",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.5,
+   "materials": 149.41,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0366",
+   "date": "2026-09-25",
+   "customer": "Colm Byrne",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-10-20"
+  },
+  {
+   "jobNo": "TW-0367",
+   "date": "2026-09-25",
+   "customer": "Aoife Lennon",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-25",
+   "paid": "2026-09-25"
+  },
+  {
+   "jobNo": "TW-0368",
+   "date": "2026-09-26",
+   "customer": "Pádraig McArdle",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-27",
+   "paid": "2026-10-14"
+  },
+  {
+   "jobNo": "TW-0369",
+   "date": "2026-09-27",
+   "customer": "Dermot Byrne",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-28",
+   "paid": "2026-09-28"
+  },
+  {
+   "jobNo": "TW-0370",
+   "date": "2026-09-28",
+   "customer": "Bridget Woods",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 12.45,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0371",
+   "date": "2026-09-28",
+   "customer": "Una Murphy",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 42.3,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-10-01"
+  },
+  {
+   "jobNo": "TW-0372",
+   "date": "2026-09-28",
+   "customer": "Ciara Farrell",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 45.58,
+   "status": "Done",
+   "invoiced": "2026-09-28",
+   "paid": "2026-09-28"
+  },
+  {
+   "jobNo": "TW-0373",
+   "date": "2026-09-28",
+   "customer": "Gerard Duffy",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 10.0,
+   "materials": 1509.51,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0374",
+   "date": "2026-09-28",
+   "customer": "Bridget Woods",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 180.14,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0375",
+   "date": "2026-09-29",
+   "customer": "Martin O'Neill",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 56.68,
+   "status": "Done",
+   "invoiced": "2026-09-30",
+   "paid": "2026-10-11"
+  },
+  {
+   "jobNo": "TW-0376",
+   "date": "2026-09-29",
+   "customer": "Helen Byrne",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-10-03"
+  },
+  {
+   "jobNo": "TW-0377",
+   "date": "2026-09-29",
+   "customer": "Deirdre Carroll",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 67.69,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-09-29"
+  },
+  {
+   "jobNo": "TW-0378",
+   "date": "2026-09-29",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 33.18,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-11-04"
+  },
+  {
+   "jobNo": "TW-0379",
+   "date": "2026-09-29",
+   "customer": "Máire Gallagher",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-09-29",
+   "paid": "2026-10-04"
+  },
+  {
+   "jobNo": "TW-0380",
+   "date": "2026-09-30",
+   "customer": "Róisín Farrell",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 239.7,
+   "status": "Done",
+   "invoiced": "2026-10-01",
+   "paid": "2026-10-12"
+  },
+  {
+   "jobNo": "TW-0381",
+   "date": "2026-09-30",
+   "customer": "Róisín Quinn",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 96.25,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-10-02"
+  },
+  {
+   "jobNo": "TW-0382",
+   "date": "2026-09-30",
+   "customer": "Máire Callan",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 309.6,
+   "status": "Done",
+   "invoiced": "2026-10-01",
+   "paid": "2026-10-09"
+  },
+  {
+   "jobNo": "TW-0383",
+   "date": "2026-10-01",
+   "customer": "Ronan McGuinness",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 173.26,
+   "status": "Done",
+   "invoiced": "2026-10-01",
+   "paid": "2026-10-01"
+  },
+  {
+   "jobNo": "TW-0384",
+   "date": "2026-10-01",
+   "customer": "Tomás Lennon",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-03",
+   "paid": "2026-10-03"
+  },
+  {
+   "jobNo": "TW-0385",
+   "date": "2026-10-01",
+   "customer": "Brendan Toal",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-01",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0386",
+   "date": "2026-10-02",
+   "customer": "Deirdre McArdle",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0387",
+   "date": "2026-10-02",
+   "customer": "Una O'Hare",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 337.49,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-10-02"
+  },
+  {
+   "jobNo": "TW-0388",
+   "date": "2026-10-02",
+   "customer": "Seán Woods",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0389",
+   "date": "2026-10-02",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.5,
+   "materials": 79.06,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0390",
+   "date": "2026-10-02",
+   "customer": "Sinéad Clarke",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.75,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-02",
+   "paid": "2026-10-16"
+  },
+  {
+   "jobNo": "TW-0391",
+   "date": "2026-10-03",
+   "customer": "Sinéad Ward",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 8.5,
+   "materials": 1705.67,
+   "status": "Done",
+   "invoiced": "2026-10-03",
+   "paid": "2026-10-14"
+  },
+  {
+   "jobNo": "TW-0392",
+   "date": "2026-10-05",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-07",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0393",
+   "date": "2026-10-05",
+   "customer": "Fiona Lennon",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 8.0,
+   "materials": 1169.28,
+   "status": "Done",
+   "invoiced": "2026-10-05",
+   "paid": "2026-10-18"
+  },
+  {
+   "jobNo": "TW-0394",
+   "date": "2026-10-05",
+   "customer": "Kevin Kirk",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 19.16,
+   "status": "Done",
+   "invoiced": "2026-10-07",
+   "paid": "2026-10-19"
+  },
+  {
+   "jobNo": "TW-0395",
+   "date": "2026-10-05",
+   "customer": "Aoife Sharkey",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 20.01,
+   "status": "Done",
+   "invoiced": "2026-10-05",
+   "paid": "2026-10-05"
+  },
+  {
+   "jobNo": "TW-0396",
+   "date": "2026-10-05",
+   "customer": "Bridget Clarke",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 10.5,
+   "materials": 1372.29,
+   "status": "Done",
+   "invoiced": "2026-10-05",
+   "paid": "2026-10-05"
+  },
+  {
+   "jobNo": "TW-0397",
+   "date": "2026-10-06",
+   "customer": "Fergal Moore",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 13.61,
+   "status": "Done",
+   "invoiced": "2026-10-08",
+   "paid": "2026-10-08"
+  },
+  {
+   "jobNo": "TW-0398",
+   "date": "2026-10-06",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 12.0,
+   "materials": 1596.26,
+   "status": "Done",
+   "invoiced": "2026-10-06",
+   "paid": "2026-11-17"
+  },
+  {
+   "jobNo": "TW-0399",
+   "date": "2026-10-06",
+   "customer": "Dermot Sharkey",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.25,
+   "materials": 133.68,
+   "status": "Done",
+   "invoiced": "2026-10-06",
+   "paid": "2026-10-06"
+  },
+  {
+   "jobNo": "TW-0400",
+   "date": "2026-10-07",
+   "customer": "Pádraig McArdle",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 70.54,
+   "status": "Done",
+   "invoiced": "2026-10-08",
+   "paid": "2026-10-08"
+  },
+  {
+   "jobNo": "TW-0401",
+   "date": "2026-10-07",
+   "customer": "Una Murphy",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 25.44,
+   "status": "Done",
+   "invoiced": "2026-10-07",
+   "paid": "2026-10-20"
+  },
+  {
+   "jobNo": "TW-0402",
+   "date": "2026-10-07",
+   "customer": "Aoife Lennon",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-07",
+   "paid": "2026-10-13"
+  },
+  {
+   "jobNo": "TW-0403",
+   "date": "2026-10-07",
+   "customer": "Máire Moore",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 102.79,
+   "status": "Done",
+   "invoiced": "2026-10-09",
+   "paid": "2026-10-09"
+  },
+  {
+   "jobNo": "TW-0404",
+   "date": "2026-10-08",
+   "customer": "Eoin O'Hare",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 122.74,
+   "status": "Done",
+   "invoiced": "2026-10-09",
+   "paid": "2026-10-15"
+  },
+  {
+   "jobNo": "TW-0405",
+   "date": "2026-10-08",
+   "customer": "Fergal Moore",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 373.57,
+   "status": "Done",
+   "invoiced": "2026-10-11",
+   "paid": "2026-10-11"
+  },
+  {
+   "jobNo": "TW-0406",
+   "date": "2026-10-08",
+   "customer": "Liam Clarke",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 18.02,
+   "status": "Done",
+   "invoiced": "2026-10-08",
+   "paid": "2026-11-21"
+  },
+  {
+   "jobNo": "TW-0407",
+   "date": "2026-10-09",
+   "customer": "Gerard Dunne",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-09",
+   "paid": "2026-10-09"
+  },
+  {
+   "jobNo": "TW-0408",
+   "date": "2026-10-09",
+   "customer": "Dermot Reilly",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 266.41,
+   "status": "Done",
+   "invoiced": "2026-10-10",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0409",
+   "date": "2026-10-09",
+   "customer": "Laura Moore",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.75,
+   "materials": 86.5,
+   "status": "Done",
+   "invoiced": "2026-10-10",
+   "paid": "2026-10-10"
+  },
+  {
+   "jobNo": "TW-0410",
+   "date": "2026-10-10",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.0,
+   "materials": 111.43,
+   "status": "Done",
+   "invoiced": "2026-10-13",
+   "paid": "2026-11-21"
+  },
+  {
+   "jobNo": "TW-0411",
+   "date": "2026-10-10",
+   "customer": "Helen O'Hare",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.25,
+   "materials": 285.89,
+   "status": "Done",
+   "invoiced": "2026-10-11",
+   "paid": "2026-10-19"
+  },
+  {
+   "jobNo": "TW-0412",
+   "date": "2026-10-12",
+   "customer": "Fiona Kelly",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 36.7,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-11-17"
+  },
+  {
+   "jobNo": "TW-0413",
+   "date": "2026-10-12",
+   "customer": "Brendan Gallagher",
+   "town": "Ardee",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.75,
+   "materials": 102.54,
+   "status": "Done",
+   "invoiced": "2026-10-13",
+   "paid": "2026-11-20"
+  },
+  {
+   "jobNo": "TW-0414",
+   "date": "2026-10-12",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-13",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0415",
+   "date": "2026-10-12",
+   "customer": "Thomas Toal",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-12",
+   "paid": "2026-10-26"
+  },
+  {
+   "jobNo": "TW-0416",
+   "date": "2026-10-12",
+   "customer": "Niamh McArdle",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-12",
+   "paid": "2026-11-21"
+  },
+  {
+   "jobNo": "TW-0417",
+   "date": "2026-10-13",
+   "customer": "Kevin Gallagher",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.25,
+   "materials": 156.5,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-10-30"
+  },
+  {
+   "jobNo": "TW-0418",
+   "date": "2026-10-13",
+   "customer": "Laura Lynch",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-10-16"
+  },
+  {
+   "jobNo": "TW-0419",
+   "date": "2026-10-13",
+   "customer": "Bridget O'Hare",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 73.74,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-10-14"
+  },
+  {
+   "jobNo": "TW-0420",
+   "date": "2026-10-13",
+   "customer": "Helen Callan",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Bathroom & shower fitting",
+   "hours": 21.0,
+   "materials": 1616.16,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-10-22"
+  },
+  {
+   "jobNo": "TW-0421",
+   "date": "2026-10-13",
+   "customer": "Pádraig Moore",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 67.03,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-10-30"
+  },
+  {
+   "jobNo": "TW-0422",
+   "date": "2026-10-14",
+   "customer": "Máire Duffy",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.25,
+   "materials": 34.15,
+   "status": "Done",
+   "invoiced": "2026-10-14",
+   "paid": "2026-10-19"
+  },
+  {
+   "jobNo": "TW-0423",
+   "date": "2026-10-14",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 1.75,
+   "materials": 302.4,
+   "status": "Done",
+   "invoiced": "2026-10-15",
+   "paid": "2026-11-26"
+  },
+  {
+   "jobNo": "TW-0424",
+   "date": "2026-10-14",
+   "customer": "Fergal Reilly",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-15",
+   "paid": "2026-11-05"
+  },
+  {
+   "jobNo": "TW-0425",
+   "date": "2026-10-14",
+   "customer": "Kevin Walsh",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.75,
+   "materials": 80.13,
+   "status": "Done",
+   "invoiced": "2026-10-16",
+   "paid": "2026-10-22"
+  },
+  {
+   "jobNo": "TW-0426",
+   "date": "2026-10-15",
+   "customer": "Niamh Kirk",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-10-17"
+  },
+  {
+   "jobNo": "TW-0427",
+   "date": "2026-10-15",
+   "customer": "Thomas Toal",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 39.92,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-11-22"
+  },
+  {
+   "jobNo": "TW-0428",
+   "date": "2026-10-15",
+   "customer": "Martin McArdle",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 9.0,
+   "materials": 1698.36,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-10-17"
+  },
+  {
+   "jobNo": "TW-0429",
+   "date": "2026-10-15",
+   "customer": "Liam Reilly",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0430",
+   "date": "2026-10-16",
+   "customer": "Una Quinn",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-16",
+   "paid": "2026-10-16"
+  },
+  {
+   "jobNo": "TW-0431",
+   "date": "2026-10-16",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 112.1,
+   "status": "Done",
+   "invoiced": "2026-10-16",
+   "paid": "2026-11-01"
+  },
+  {
+   "jobNo": "TW-0432",
+   "date": "2026-10-16",
+   "customer": "Eimear Kirk",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 134.93,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-10-31"
+  },
+  {
+   "jobNo": "TW-0433",
+   "date": "2026-10-16",
+   "customer": "Gerard McGuinness",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-16",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0434",
+   "date": "2026-10-17",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-17",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0435",
+   "date": "2026-10-18",
+   "customer": "Noel Lynch",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-18",
+   "paid": "2026-10-18"
+  },
+  {
+   "jobNo": "TW-0436",
+   "date": "2026-10-19",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 277.72,
+   "status": "Done",
+   "invoiced": "2026-10-21",
+   "paid": "2026-12-03"
+  },
+  {
+   "jobNo": "TW-0437",
+   "date": "2026-10-19",
+   "customer": "Tomás McEneaney",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 35.42,
+   "status": "Done",
+   "invoiced": "2026-10-20",
+   "paid": "2026-10-28"
+  },
+  {
+   "jobNo": "TW-0438",
+   "date": "2026-10-19",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 134.89,
+   "status": "Done",
+   "invoiced": "2026-10-20",
+   "paid": "2026-11-17"
+  },
+  {
+   "jobNo": "TW-0439",
+   "date": "2026-10-19",
+   "customer": "Dermot Byrne",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0440",
+   "date": "2026-10-19",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 110.17,
+   "status": "Done",
+   "invoiced": "2026-10-20",
+   "paid": "2026-10-20"
+  },
+  {
+   "jobNo": "TW-0441",
+   "date": "2026-10-20",
+   "customer": "Helen Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 62.1,
+   "status": "Done",
+   "invoiced": "2026-10-20",
+   "paid": "2026-10-20"
+  },
+  {
+   "jobNo": "TW-0442",
+   "date": "2026-10-20",
+   "customer": "Liam Smyth",
+   "town": "Ardee",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 8.0,
+   "materials": 1784.59,
+   "status": "Done",
+   "invoiced": "2026-10-21",
+   "paid": "2026-10-23"
+  },
+  {
+   "jobNo": "TW-0443",
+   "date": "2026-10-20",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-20",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0444",
+   "date": "2026-10-21",
+   "customer": "Ronan Ward",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-22",
+   "paid": "2026-10-22"
+  },
+  {
+   "jobNo": "TW-0445",
+   "date": "2026-10-21",
+   "customer": "Eimear Kirk",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 87.98,
+   "status": "Done",
+   "invoiced": "2026-10-21",
+   "paid": "2026-10-21"
+  },
+  {
+   "jobNo": "TW-0446",
+   "date": "2026-10-21",
+   "customer": "Ciara Farrell",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-22",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0447",
+   "date": "2026-10-22",
+   "customer": "Deirdre Byrne",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-23",
+   "paid": "2026-10-25"
+  },
+  {
+   "jobNo": "TW-0448",
+   "date": "2026-10-22",
+   "customer": "Gerard Duffy",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.25,
+   "materials": 182.43,
+   "status": "Done",
+   "invoiced": "2026-10-23",
+   "paid": "2026-10-23"
+  },
+  {
+   "jobNo": "TW-0449",
+   "date": "2026-10-22",
+   "customer": "Orla Carroll",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-23",
+   "paid": "2026-11-25"
+  },
+  {
+   "jobNo": "TW-0450",
+   "date": "2026-10-22",
+   "customer": "Brendan Gallagher",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-25",
+   "paid": "2026-11-03"
+  },
+  {
+   "jobNo": "TW-0451",
+   "date": "2026-10-22",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 14.72,
+   "status": "Done",
+   "invoiced": "2026-10-22",
+   "paid": "2026-12-05"
+  },
+  {
+   "jobNo": "TW-0452",
+   "date": "2026-10-23",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-26",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0453",
+   "date": "2026-10-23",
+   "customer": "Brendan McGuinness",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.75,
+   "materials": 153.64,
+   "status": "Done",
+   "invoiced": "2026-10-23",
+   "paid": "2026-11-01"
+  },
+  {
+   "jobNo": "TW-0454",
+   "date": "2026-10-23",
+   "customer": "Gráinne Duffy",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-23",
+   "paid": "2026-10-23"
+  },
+  {
+   "jobNo": "TW-0455",
+   "date": "2026-10-24",
+   "customer": "Noel Kelly",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-25",
+   "paid": "2026-11-11"
+  },
+  {
+   "jobNo": "TW-0456",
+   "date": "2026-10-24",
+   "customer": "Helen Connolly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 73.33,
+   "status": "Done",
+   "invoiced": "2026-10-27",
+   "paid": "2026-10-27"
+  },
+  {
+   "jobNo": "TW-0457",
+   "date": "2026-10-24",
+   "customer": "Fiona Lennon",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 287.16,
+   "status": "Done",
+   "invoiced": "2026-10-25",
+   "paid": "2026-10-27"
+  },
+  {
+   "jobNo": "TW-0458",
+   "date": "2026-10-26",
+   "customer": "Eimear Murphy",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 44.96,
+   "status": "Done",
+   "invoiced": "2026-10-26",
+   "paid": "2026-10-26"
+  },
+  {
+   "jobNo": "TW-0459",
+   "date": "2026-10-26",
+   "customer": "Sinéad Walsh",
+   "town": "Ardee",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 8.5,
+   "materials": 1697.72,
+   "status": "Done",
+   "invoiced": "2026-10-26",
+   "paid": "2026-11-09"
+  },
+  {
+   "jobNo": "TW-0460",
+   "date": "2026-10-26",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-26",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0461",
+   "date": "2026-10-26",
+   "customer": "Niamh Clarke",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-26",
+   "paid": "2026-11-03"
+  },
+  {
+   "jobNo": "TW-0462",
+   "date": "2026-10-26",
+   "customer": "Thomas Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-27",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0463",
+   "date": "2026-10-27",
+   "customer": "Aoife Carroll",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.75,
+   "materials": 391.13,
+   "status": "Done",
+   "invoiced": "2026-10-30",
+   "paid": "2026-10-30"
+  },
+  {
+   "jobNo": "TW-0464",
+   "date": "2026-10-27",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 48.39,
+   "status": "Done",
+   "invoiced": "2026-10-27",
+   "paid": "2026-10-27"
+  },
+  {
+   "jobNo": "TW-0465",
+   "date": "2026-10-27",
+   "customer": "Martin Callan",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 76.94,
+   "status": "Done",
+   "invoiced": "2026-10-28",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0466",
+   "date": "2026-10-27",
+   "customer": "Thomas Carroll",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-28",
+   "paid": "2026-11-08"
+  },
+  {
+   "jobNo": "TW-0467",
+   "date": "2026-10-27",
+   "customer": "Niamh Ward",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-27",
+   "paid": "2026-11-07"
+  },
+  {
+   "jobNo": "TW-0468",
+   "date": "2026-10-28",
+   "customer": "Seán Lennon",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 31.44,
+   "status": "Done",
+   "invoiced": "2026-11-01",
+   "paid": "2026-11-11"
+  },
+  {
+   "jobNo": "TW-0469",
+   "date": "2026-10-28",
+   "customer": "Aoife O'Hare",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 234.96,
+   "status": "Done",
+   "invoiced": "2026-10-28",
+   "paid": "2026-11-05"
+  },
+  {
+   "jobNo": "TW-0470",
+   "date": "2026-10-28",
+   "customer": "Dermot Dunne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-28",
+   "paid": "2026-10-28"
+  },
+  {
+   "jobNo": "TW-0471",
+   "date": "2026-10-28",
+   "customer": "Una Lynch",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 9.5,
+   "materials": 1267.83,
+   "status": "Done",
+   "invoiced": "2026-10-28",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0472",
+   "date": "2026-10-28",
+   "customer": "Tomás Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-29",
+   "paid": "2026-10-29"
+  },
+  {
+   "jobNo": "TW-0473",
+   "date": "2026-10-29",
+   "customer": "Kevin Walsh",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.75,
+   "materials": 19.05,
+   "status": "Done",
+   "invoiced": "2026-10-30",
+   "paid": "2026-11-07"
+  },
+  {
+   "jobNo": "TW-0474",
+   "date": "2026-10-29",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-29",
+   "paid": "2026-10-29"
+  },
+  {
+   "jobNo": "TW-0475",
+   "date": "2026-10-29",
+   "customer": "Fiona McGuinness",
+   "town": "Dunleer",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-10-29",
+   "paid": "2026-10-29"
+  },
+  {
+   "jobNo": "TW-0476",
+   "date": "2026-10-30",
+   "customer": "Kevin McCabe",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 230.82,
+   "status": "Done",
+   "invoiced": "2026-10-31",
+   "paid": "2026-11-12"
+  },
+  {
+   "jobNo": "TW-0477",
+   "date": "2026-10-30",
+   "customer": "Thomas O'Hare",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 77.13,
+   "status": "Done",
+   "invoiced": "2026-10-30",
+   "paid": "2026-11-12"
+  },
+  {
+   "jobNo": "TW-0478",
+   "date": "2026-10-30",
+   "customer": "Martin Quinn",
+   "town": "Castlebellingham",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 133.04,
+   "status": "Done",
+   "invoiced": "2026-10-30",
+   "paid": "2026-10-30"
+  },
+  {
+   "jobNo": "TW-0479",
+   "date": "2026-10-30",
+   "customer": "Brendan McCabe",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Bathroom & shower fitting",
+   "hours": 23.0,
+   "materials": 1274.38,
+   "status": "Done",
+   "invoiced": "2026-10-30",
+   "paid": "2026-11-08"
+  },
+  {
+   "jobNo": "TW-0480",
+   "date": "2026-10-31",
+   "customer": "Niamh McCabe",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.75,
+   "materials": 421.9,
+   "status": "Done",
+   "invoiced": "2026-11-02",
+   "paid": "2026-11-09"
+  },
+  {
+   "jobNo": "TW-0481",
+   "date": "2026-11-02",
+   "customer": "Eoin Ward",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 24.84,
+   "status": "Done",
+   "invoiced": "2026-11-02",
+   "paid": "2026-11-08"
+  },
+  {
+   "jobNo": "TW-0482",
+   "date": "2026-11-02",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 23.73,
+   "status": "Done",
+   "invoiced": "2026-11-03",
+   "paid": "2026-11-08"
+  },
+  {
+   "jobNo": "TW-0483",
+   "date": "2026-11-02",
+   "customer": "Liam Kelly",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 39.24,
+   "status": "Done",
+   "invoiced": "2026-11-02",
+   "paid": "2026-11-02"
+  },
+  {
+   "jobNo": "TW-0484",
+   "date": "2026-11-03",
+   "customer": "Eimear McEneaney",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.0,
+   "materials": 160.53,
+   "status": "Done",
+   "invoiced": "2026-11-05",
+   "paid": "2026-11-13"
+  },
+  {
+   "jobNo": "TW-0485",
+   "date": "2026-11-03",
+   "customer": "Tomás Ward",
+   "town": "Dunleer",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-04",
+   "paid": "2026-12-05"
+  },
+  {
+   "jobNo": "TW-0486",
+   "date": "2026-11-03",
+   "customer": "Gerard Kelly",
+   "town": "Castlebellingham",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.5,
+   "materials": 159.71,
+   "status": "Done",
+   "invoiced": "2026-11-05",
+   "paid": "2026-11-05"
+  },
+  {
+   "jobNo": "TW-0487",
+   "date": "2026-11-03",
+   "customer": "Brendan Carroll",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.25,
+   "materials": 56.26,
+   "status": "Done",
+   "invoiced": "2026-11-03",
+   "paid": "2026-11-06"
+  },
+  {
+   "jobNo": "TW-0488",
+   "date": "2026-11-03",
+   "customer": "Liam Lynch",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 3.0,
+   "materials": 35.05,
+   "status": "Done",
+   "invoiced": "2026-11-06",
+   "paid": "2026-11-08"
+  },
+  {
+   "jobNo": "TW-0489",
+   "date": "2026-11-04",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 60.47,
+   "status": "Done",
+   "invoiced": "2026-11-05",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0490",
+   "date": "2026-11-04",
+   "customer": "Gerard McGuinness",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 61.19,
+   "status": "Done",
+   "invoiced": "2026-11-04",
+   "paid": "2026-11-11"
+  },
+  {
+   "jobNo": "TW-0491",
+   "date": "2026-11-04",
+   "customer": "Kevin Kirk",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-04",
+   "paid": "2026-11-11"
+  },
+  {
+   "jobNo": "TW-0492",
+   "date": "2026-11-05",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 49.05,
+   "status": "Done",
+   "invoiced": "2026-11-07",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0493",
+   "date": "2026-11-05",
+   "customer": "Liam McArdle",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 344.62,
+   "status": "Done",
+   "invoiced": "2026-11-05",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0494",
+   "date": "2026-11-05",
+   "customer": "Orla Carroll",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-05",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0495",
+   "date": "2026-11-05",
+   "customer": "Dermot Carroll",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 91.1,
+   "status": "Done",
+   "invoiced": "2026-11-06",
+   "paid": "2026-11-06"
+  },
+  {
+   "jobNo": "TW-0496",
+   "date": "2026-11-06",
+   "customer": "Fairgreen Dental Practice",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 64.65,
+   "status": "Done",
+   "invoiced": "2026-11-06",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0497",
+   "date": "2026-11-06",
+   "customer": "Seán O'Neill",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 385.1,
+   "status": "Done",
+   "invoiced": "2026-11-06",
+   "paid": "2026-11-13"
+  },
+  {
+   "jobNo": "TW-0498",
+   "date": "2026-11-06",
+   "customer": "Brendan Dunne",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 8.5,
+   "materials": 1461.39,
+   "status": "Done",
+   "invoiced": "2026-11-06",
+   "paid": "2026-11-06"
+  },
+  {
+   "jobNo": "TW-0499",
+   "date": "2026-11-07",
+   "customer": "Sinéad O'Hare",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-07",
+   "paid": "2026-11-07"
+  },
+  {
+   "jobNo": "TW-0500",
+   "date": "2026-11-07",
+   "customer": "Bridget O'Hare",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-07",
+   "paid": "2026-11-16"
+  },
+  {
+   "jobNo": "TW-0501",
+   "date": "2026-11-09",
+   "customer": "Sinéad Byrne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 172.47,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-20"
+  },
+  {
+   "jobNo": "TW-0502",
+   "date": "2026-11-09",
+   "customer": "Aoife McCabe",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-09",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0503",
+   "date": "2026-11-09",
+   "customer": "Brendan Lynch",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 41.45,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-13"
+  },
+  {
+   "jobNo": "TW-0504",
+   "date": "2026-11-09",
+   "customer": "Bridget Dunne",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 65.57,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0505",
+   "date": "2026-11-09",
+   "customer": "Niamh Gallagher",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 47.11,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0506",
+   "date": "2026-11-10",
+   "customer": "Kevin Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 8.5,
+   "materials": 1771.05,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-15"
+  },
+  {
+   "jobNo": "TW-0507",
+   "date": "2026-11-10",
+   "customer": "Pádraig Moore",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0508",
+   "date": "2026-11-10",
+   "customer": "Orla Dunne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 7.5,
+   "materials": 1619.41,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-12-01"
+  },
+  {
+   "jobNo": "TW-0509",
+   "date": "2026-11-10",
+   "customer": "Ronan McGuinness",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 295.01,
+   "status": "Done",
+   "invoiced": "2026-11-11",
+   "paid": "2026-11-11"
+  },
+  {
+   "jobNo": "TW-0510",
+   "date": "2026-11-10",
+   "customer": "Sinéad Kirk",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-10",
+   "paid": "2026-11-10"
+  },
+  {
+   "jobNo": "TW-0511",
+   "date": "2026-11-11",
+   "customer": "Fiona McCabe",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0512",
+   "date": "2026-11-11",
+   "customer": "Ciara McArdle",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-14",
+   "paid": "2026-11-25"
+  },
+  {
+   "jobNo": "TW-0513",
+   "date": "2026-11-11",
+   "customer": "Eoin Quinn",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-11",
+   "paid": "2026-11-22"
+  },
+  {
+   "jobNo": "TW-0514",
+   "date": "2026-11-12",
+   "customer": "Dermot Kelly",
+   "town": "Castlebellingham",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 37.36,
+   "status": "Done",
+   "invoiced": "2026-11-16",
+   "paid": "2026-11-23"
+  },
+  {
+   "jobNo": "TW-0515",
+   "date": "2026-11-12",
+   "customer": "Thomas McEneaney",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.25,
+   "materials": 103.66,
+   "status": "Done",
+   "invoiced": "2026-11-13",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0516",
+   "date": "2026-11-12",
+   "customer": "Deirdre Quinn",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 140.02,
+   "status": "Done",
+   "invoiced": "2026-11-14",
+   "paid": "2026-11-23"
+  },
+  {
+   "jobNo": "TW-0517",
+   "date": "2026-11-13",
+   "customer": "Eoin McEneaney",
+   "town": "Castlebellingham",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 2.5,
+   "materials": 36.39,
+   "status": "Done",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0518",
+   "date": "2026-11-13",
+   "customer": "Kevin Toal",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 79.09,
+   "status": "Done",
+   "invoiced": "2026-11-15",
+   "paid": "2026-11-28"
+  },
+  {
+   "jobNo": "TW-0519",
+   "date": "2026-11-13",
+   "customer": "Liam Kirk",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 140.22,
+   "status": "Done",
+   "invoiced": "2026-11-14",
+   "paid": "2026-11-14"
+  },
+  {
+   "jobNo": "TW-0520",
+   "date": "2026-11-13",
+   "customer": "Laura Dunne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 358.44,
+   "status": "Done",
+   "invoiced": "2026-11-13",
+   "paid": "2026-11-20"
+  },
+  {
+   "jobNo": "TW-0521",
+   "date": "2026-11-14",
+   "customer": "Sinéad Duffy",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-16",
+   "paid": "2026-11-16"
+  },
+  {
+   "jobNo": "TW-0522",
+   "date": "2026-11-14",
+   "customer": "Niamh Kirk",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 143.18,
+   "status": "Done",
+   "invoiced": "2026-11-15",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0523",
+   "date": "2026-11-16",
+   "customer": "Noel Connolly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 26.41,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0524",
+   "date": "2026-11-16",
+   "customer": "Brendan Walsh",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 117.19,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-12-01"
+  },
+  {
+   "jobNo": "TW-0525",
+   "date": "2026-11-16",
+   "customer": "Orla Walsh",
+   "town": "Dunleer",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 102.04,
+   "status": "Done",
+   "invoiced": "2026-11-17",
+   "paid": "2026-11-17"
+  },
+  {
+   "jobNo": "TW-0526",
+   "date": "2026-11-16",
+   "customer": "Aoife Callan",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 2.5,
+   "materials": 35.95,
+   "status": "Done",
+   "invoiced": "2026-11-18",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0527",
+   "date": "2026-11-16",
+   "customer": "Tomás Mulligan",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 321.5,
+   "status": "Done",
+   "invoiced": "2026-11-17",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0528",
+   "date": "2026-11-17",
+   "customer": "Eimear Ward",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-18",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0529",
+   "date": "2026-11-17",
+   "customer": "Seán Sharkey",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 8.5,
+   "materials": 1479.92,
+   "status": "Done",
+   "invoiced": "2026-11-18",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0530",
+   "date": "2026-11-17",
+   "customer": "Gráinne Dunne",
+   "town": "Dunleer",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 44.96,
+   "status": "Done",
+   "invoiced": "2026-11-18",
+   "paid": "2026-11-18"
+  },
+  {
+   "jobNo": "TW-0531",
+   "date": "2026-11-18",
+   "customer": "Helen Clarke",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 37.21,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-12-02"
+  },
+  {
+   "jobNo": "TW-0532",
+   "date": "2026-11-18",
+   "customer": "Noel Mulligan",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Bathroom & shower fitting",
+   "hours": 22.0,
+   "materials": 1264.73,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0533",
+   "date": "2026-11-18",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 40.83,
+   "status": "Done",
+   "invoiced": "2026-11-18",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0534",
+   "date": "2026-11-18",
+   "customer": "Una Duffy",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 22.26,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": "2026-11-20"
+  },
+  {
+   "jobNo": "TW-0535",
+   "date": "2026-11-19",
+   "customer": "Gerard Quinn",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 47.25,
+   "status": "Done",
+   "invoiced": "2026-11-21",
+   "paid": "2026-11-26"
+  },
+  {
+   "jobNo": "TW-0536",
+   "date": "2026-11-19",
+   "customer": "Máire Farrell",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "New boiler installation",
+   "hours": 7.5,
+   "materials": 1290.04,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-11-19"
+  },
+  {
+   "jobNo": "TW-0537",
+   "date": "2026-11-19",
+   "customer": "Pádraig Mulligan",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.75,
+   "materials": 157.81,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": "2026-11-20"
+  },
+  {
+   "jobNo": "TW-0538",
+   "date": "2026-11-19",
+   "customer": "Niamh Ward",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.0,
+   "materials": 42.73,
+   "status": "Done",
+   "invoiced": "2026-11-19",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0539",
+   "date": "2026-11-20",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0540",
+   "date": "2026-11-20",
+   "customer": "Ronan McGuinness",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 93.12,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0541",
+   "date": "2026-11-20",
+   "customer": "Bridget McEneaney",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 59.75,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": "2026-11-23"
+  },
+  {
+   "jobNo": "TW-0542",
+   "date": "2026-11-20",
+   "customer": "Deirdre Sharkey",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": "2026-12-06"
+  },
+  {
+   "jobNo": "TW-0543",
+   "date": "2026-11-20",
+   "customer": "Fairgreen Dental Practice",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 23.72,
+   "status": "Done",
+   "invoiced": "2026-11-20",
+   "paid": "2026-12-03"
+  },
+  {
+   "jobNo": "TW-0544",
+   "date": "2026-11-21",
+   "customer": "Sinéad Kirk",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 27.47,
+   "status": "Done",
+   "invoiced": "2026-11-21",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0545",
+   "date": "2026-11-22",
+   "customer": "Pádraig Lynch",
+   "town": "Carlingford",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.75,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-23",
+   "paid": "2026-11-26"
+  },
+  {
+   "jobNo": "TW-0546",
+   "date": "2026-11-23",
+   "customer": "Eimear Clarke",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.25,
+   "materials": 57.85,
+   "status": "Done",
+   "invoiced": "2026-11-24",
+   "paid": "2026-12-06"
+  },
+  {
+   "jobNo": "TW-0547",
+   "date": "2026-11-23",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 0.75,
+   "materials": 35.5,
+   "status": "Done",
+   "invoiced": "2026-11-24",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0548",
+   "date": "2026-11-23",
+   "customer": "Niamh Callan",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-23",
+   "paid": "2026-11-23"
+  },
+  {
+   "jobNo": "TW-0549",
+   "date": "2026-11-23",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 15.26,
+   "status": "Done",
+   "invoiced": "2026-11-23",
+   "paid": "2026-12-02"
+  },
+  {
+   "jobNo": "TW-0550",
+   "date": "2026-11-24",
+   "customer": "Gerard Byrne",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 1.75,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-24",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0551",
+   "date": "2026-11-24",
+   "customer": "Eimear O'Neill",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-24",
+   "paid": "2026-11-24"
+  },
+  {
+   "jobNo": "TW-0552",
+   "date": "2026-11-24",
+   "customer": "Noel Clarke",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 18.29,
+   "status": "Done",
+   "invoiced": "2026-11-24",
+   "paid": "2026-11-29"
+  },
+  {
+   "jobNo": "TW-0553",
+   "date": "2026-11-24",
+   "customer": "Fergal O'Hare",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-27",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0554",
+   "date": "2026-11-25",
+   "customer": "Brendan Carroll",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.75,
+   "materials": 138.53,
+   "status": "Done",
+   "invoiced": "2026-11-27",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0555",
+   "date": "2026-11-25",
+   "customer": "Thomas Connolly",
+   "town": "Ardee",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.75,
+   "materials": 40.67,
+   "status": "Done",
+   "invoiced": "2026-11-25",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0556",
+   "date": "2026-11-25",
+   "customer": "Dermot McGuinness",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 309.32,
+   "status": "Done",
+   "invoiced": "2026-11-26",
+   "paid": "2026-11-26"
+  },
+  {
+   "jobNo": "TW-0557",
+   "date": "2026-11-25",
+   "customer": "Eoin McGuinness",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 98.17,
+   "status": "Done",
+   "invoiced": "2026-11-25",
+   "paid": "2026-11-28"
+  },
+  {
+   "jobNo": "TW-0558",
+   "date": "2026-11-25",
+   "customer": "Aoife Quinn",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.75,
+   "materials": 64.99,
+   "status": "Done",
+   "invoiced": "2026-11-25",
+   "paid": "2026-11-25"
+  },
+  {
+   "jobNo": "TW-0559",
+   "date": "2026-11-26",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": 9.5,
+   "materials": 1573.66,
+   "status": "Done",
+   "invoiced": "2026-11-27",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0560",
+   "date": "2026-11-26",
+   "customer": "Eoin Lynch",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-26",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0561",
+   "date": "2026-11-26",
+   "customer": "Laura O'Hare",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 106.23,
+   "status": "Done",
+   "invoiced": "2026-11-26",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0562",
+   "date": "2026-11-26",
+   "customer": "Niamh Sharkey",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-27",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0563",
+   "date": "2026-11-27",
+   "customer": "Martin Reilly",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-28",
+   "paid": "2026-12-05"
+  },
+  {
+   "jobNo": "TW-0564",
+   "date": "2026-11-27",
+   "customer": "Róisín Toal",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 128.45,
+   "status": "Done",
+   "invoiced": "2026-11-28",
+   "paid": "2026-11-28"
+  },
+  {
+   "jobNo": "TW-0565",
+   "date": "2026-11-27",
+   "customer": "Orla Lennon",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 28.82,
+   "status": "Done",
+   "invoiced": "2026-11-27",
+   "paid": "2026-11-27"
+  },
+  {
+   "jobNo": "TW-0566",
+   "date": "2026-11-28",
+   "customer": "Fiona McCabe",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 1.75,
+   "materials": 80.06,
+   "status": "Done",
+   "invoiced": "2026-11-29",
+   "paid": "2026-11-29"
+  },
+  {
+   "jobNo": "TW-0567",
+   "date": "2026-11-28",
+   "customer": "Aoife McEneaney",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-11-29",
+   "paid": "2026-12-02"
+  },
+  {
+   "jobNo": "TW-0568",
+   "date": "2026-11-28",
+   "customer": "Liam Reilly",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.0,
+   "materials": 56.36,
+   "status": "Done",
+   "invoiced": "2026-11-29",
+   "paid": "2026-11-29"
+  },
+  {
+   "jobNo": "TW-0569",
+   "date": "2026-11-29",
+   "customer": "Orla Kirk",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 0.5,
+   "materials": 16.9,
+   "status": "Done",
+   "invoiced": "2026-11-30",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0570",
+   "date": "2026-11-30",
+   "customer": "Helen Toal",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 2.5,
+   "materials": 39.74,
+   "status": "Done",
+   "invoiced": "2026-12-01",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0571",
+   "date": "2026-11-30",
+   "customer": "Brendan McGuinness",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.25,
+   "materials": 77.33,
+   "status": "Done",
+   "invoiced": "2026-12-04",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0572",
+   "date": "2026-11-30",
+   "customer": "Martin Quinn",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.0,
+   "materials": 239.26,
+   "status": "Done",
+   "invoiced": "2026-12-01",
+   "paid": "2026-12-01"
+  },
+  {
+   "jobNo": "TW-0573",
+   "date": "2026-11-30",
+   "customer": "Fergal Ward",
+   "town": "Blackrock",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-01",
+   "paid": "2026-12-01"
+  },
+  {
+   "jobNo": "TW-0574",
+   "date": "2026-11-30",
+   "customer": "Deirdre Dunne",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-01",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0575",
+   "date": "2026-12-01",
+   "customer": "Laura Callan",
+   "town": "Ardee",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 3.0,
+   "materials": 132.28,
+   "status": "Done",
+   "invoiced": "2026-12-02",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0576",
+   "date": "2026-12-01",
+   "customer": "Orla Sharkey",
+   "town": "Drogheda",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": 2.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-02",
+   "paid": "2026-12-02"
+  },
+  {
+   "jobNo": "TW-0577",
+   "date": "2026-12-01",
+   "customer": "Colm Farrell",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 210.55,
+   "status": "Done",
+   "invoiced": "2026-12-01",
+   "paid": "2026-12-01"
+  },
+  {
+   "jobNo": "TW-0578",
+   "date": "2026-12-01",
+   "customer": "Seán O'Neill",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.5,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-03",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0579",
+   "date": "2026-12-02",
+   "customer": "Laura Connolly",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.75,
+   "materials": 75.4,
+   "status": "Done",
+   "invoiced": "2026-12-06",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0580",
+   "date": "2026-12-02",
+   "customer": "Fiona Mulligan",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-03",
+   "paid": "2026-12-03"
+  },
+  {
+   "jobNo": "TW-0581",
+   "date": "2026-12-02",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 4.5,
+   "materials": 206.82,
+   "status": "Done",
+   "invoiced": "2026-12-02",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0582",
+   "date": "2026-12-02",
+   "customer": "Liam Kirk",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 1.0,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-02",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0583",
+   "date": "2026-12-03",
+   "customer": "Colm McCabe",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": 1.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-04",
+   "paid": "2026-12-04"
+  },
+  {
+   "jobNo": "TW-0584",
+   "date": "2026-12-03",
+   "customer": "Fairgreen Dental Practice",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Emergency call-out",
+   "hours": 1.0,
+   "materials": 17.73,
+   "status": "Done",
+   "invoiced": "2026-12-03",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0585",
+   "date": "2026-12-03",
+   "customer": "Noel Lennon",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.5,
+   "materials": 85.17,
+   "status": "Done",
+   "invoiced": "2026-12-03",
+   "paid": "2026-12-03"
+  },
+  {
+   "jobNo": "TW-0586",
+   "date": "2026-12-04",
+   "customer": "Thomas Sharkey",
+   "town": "Drogheda",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": 1.25,
+   "materials": 53.35,
+   "status": "Done",
+   "invoiced": "2026-12-04",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0587",
+   "date": "2026-12-04",
+   "customer": "Martin Duffy",
+   "town": "Ardee",
+   "engineer": "Ciarán Toner",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 0.0,
+   "status": "Done",
+   "invoiced": "2026-12-04",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0588",
+   "date": "2026-12-04",
+   "customer": "Laura Kelly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 2.25,
+   "materials": 447.03,
+   "status": "Done",
+   "invoiced": "2026-12-04",
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0589",
+   "date": "2026-12-04",
+   "customer": "Noel Kelly",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Leak & burst pipe repair",
+   "hours": 2.5,
+   "materials": 92.74,
+   "status": "Done",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0590",
+   "date": "2026-12-05",
+   "customer": "Helen McEneaney",
+   "town": "Blackrock",
+   "engineer": "Ciarán Toner",
+   "jobType": "New boiler installation",
+   "hours": 7.5,
+   "materials": 1335.41,
+   "status": "Done",
+   "invoiced": "2026-12-05",
+   "paid": "2026-12-05"
+  },
+  {
+   "jobNo": "TW-0591",
+   "date": "2026-12-05",
+   "customer": "Noel Kelly",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": null,
+   "materials": null,
+   "status": "Cancelled",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0592",
+   "date": "2026-12-05",
+   "customer": "Helen Mulligan",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Radiators & heating controls",
+   "hours": 3.5,
+   "materials": 264.94,
+   "status": "Done",
+   "invoiced": "2026-12-06",
+   "paid": "2026-12-06"
+  },
+  {
+   "jobNo": "TW-0593",
+   "date": "2026-12-07",
+   "customer": "Eoin Smyth",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0594",
+   "date": "2026-12-07",
+   "customer": "Thomas Kelly",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0595",
+   "date": "2026-12-07",
+   "customer": "Helen Lynch",
+   "town": "Dundalk",
+   "engineer": "Declan Hanratty",
+   "jobType": "Emergency call-out",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0596",
+   "date": "2026-12-08",
+   "customer": "Brendan Toal",
+   "town": "Blackrock",
+   "engineer": "Declan Hanratty",
+   "jobType": "Leak & burst pipe repair",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0597",
+   "date": "2026-12-08",
+   "customer": "Máire Lynch",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Radiators & heating controls",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0598",
+   "date": "2026-12-08",
+   "customer": "Gerard Kelly",
+   "town": "Castlebellingham",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0599",
+   "date": "2026-12-08",
+   "customer": "Noel McCabe",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0600",
+   "date": "2026-12-09",
+   "customer": "Orla Smyth",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0601",
+   "date": "2026-12-09",
+   "customer": "Harbour Lettings Ltd",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Emergency call-out",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0602",
+   "date": "2026-12-09",
+   "customer": "Niamh Reilly",
+   "town": "Carlingford",
+   "engineer": "Aoife McCann",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0603",
+   "date": "2026-12-10",
+   "customer": "Gráinne Farrell",
+   "town": "Dundalk",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0604",
+   "date": "2026-12-10",
+   "customer": "Eoin McGuinness",
+   "town": "Drogheda",
+   "engineer": "Aoife McCann",
+   "jobType": "Leak & burst pipe repair",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0605",
+   "date": "2026-12-11",
+   "customer": "Aoife Kirk",
+   "town": "Dundalk",
+   "engineer": "Ciarán Toner",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0606",
+   "date": "2026-12-11",
+   "customer": "Máire Callan",
+   "town": "Ardee",
+   "engineer": "Declan Hanratty",
+   "jobType": "Boiler service",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  },
+  {
+   "jobNo": "TW-0607",
+   "date": "2026-12-11",
+   "customer": "The Quay Guesthouse",
+   "town": "Carlingford",
+   "engineer": "Declan Hanratty",
+   "jobType": "New boiler installation",
+   "hours": null,
+   "materials": null,
+   "status": "Booked",
+   "invoiced": null,
+   "paid": null
+  }
+ ],
+ "today": "2026-12-07",
+ "weeks": {
+  "2026-09-07": {
+   "week": "2026-09-07",
+   "weekEnd": "2026-09-13",
+   "asOf": "2026-09-13",
+   "kpis": {
+    "jobsDone": 22,
+    "hours": 78.5,
+    "net": 14348.99,
+    "invoiced": 16286.06,
+    "paidIn": 7285.55,
+    "unpaid": 9000.51,
+    "overdue": 0,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 6,
+     "hours": 37.5,
+     "net": 6565.09,
+     "average": 1094.18
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 10,
+     "hours": 25.5,
+     "net": 4547.8,
+     "average": 454.78
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 6,
+     "hours": 15.5,
+     "net": 3236.1,
+     "average": 539.35
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 1,
+     "net": 113.7
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 10,
+     "net": 1069.93
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 4,
+     "net": 1013.92
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 3,
+     "net": 7452.64
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 1,
+     "net": 3002.92
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 3,
+     "net": 1695.88
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 15,
+     "total": 9000.51
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-07-20",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-07-27",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-03",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-10",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-17",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    }
+   ],
+   "chase": []
+  },
+  "2026-09-14": {
+   "week": "2026-09-14",
+   "weekEnd": "2026-09-20",
+   "asOf": "2026-09-20",
+   "kpis": {
+    "jobsDone": 23,
+    "hours": 59.25,
+    "net": 9111.81,
+    "invoiced": 9966.2,
+    "paidIn": 9498.15,
+    "unpaid": 9468.56,
+    "overdue": 0,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 7,
+     "hours": 14.75,
+     "net": 1720.28,
+     "average": 245.75
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 6,
+     "hours": 8.5,
+     "net": 764.96,
+     "average": 127.49
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 10,
+     "hours": 36.0,
+     "net": 6626.57,
+     "average": 662.66
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 4,
+     "net": 746.36
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 8,
+     "net": 902.68
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 5,
+     "net": 1009.82
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 4918.45
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 4,
+     "net": 1534.5
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 18,
+     "total": 9468.56
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-07-27",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-03",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-10",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-17",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    }
+   ],
+   "chase": []
+  },
+  "2026-09-21": {
+   "week": "2026-09-21",
+   "weekEnd": "2026-09-27",
+   "asOf": "2026-09-27",
+   "kpis": {
+    "jobsDone": 20,
+    "hours": 71.75,
+    "net": 10604.15,
+    "invoiced": 12248.27,
+    "paidIn": 6668.4,
+    "unpaid": 15048.43,
+    "overdue": 4043.05,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 8,
+     "hours": 13.5,
+     "net": 1487.14,
+     "average": 185.89
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 6,
+     "hours": 40.25,
+     "net": 5797.73,
+     "average": 966.29
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 6,
+     "hours": 18.0,
+     "net": 3319.28,
+     "average": 553.21
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 5,
+     "net": 785.41
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 7,
+     "net": 758.86
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 2,
+     "net": 267.08
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 5029.67
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 1,
+     "net": 2505.1
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 3,
+     "net": 1258.03
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 16,
+     "total": 11005.38
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 5,
+     "total": 4043.05
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-08-03",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-10",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-17",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0301",
+     "customer": "Gerard Walsh",
+     "total": 120.0,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0308",
+     "customer": "Harbour Lettings Ltd",
+     "total": 764.09,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0304",
+     "customer": "Orla Lennon",
+     "total": 2778.08,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0316",
+     "customer": "Brendan Smyth",
+     "total": 260.88,
+     "flag": "Overdue 3 days"
+    }
+   ]
+  },
+  "2026-09-28": {
+   "week": "2026-09-28",
+   "weekEnd": "2026-10-04",
+   "asOf": "2026-10-04",
+   "kpis": {
+    "jobsDone": 21,
+    "hours": 53.5,
+    "net": 9596.8,
+    "invoiced": 11055.46,
+    "paidIn": 14811.19,
+    "unpaid": 11292.7,
+    "overdue": 4537.1,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 5,
+     "hours": 16.5,
+     "net": 3358.67,
+     "average": 671.73
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 12,
+     "hours": 31.5,
+     "net": 5686.88,
+     "average": 473.91
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 4,
+     "hours": 5.5,
+     "net": 551.25,
+     "average": 137.81
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 3,
+     "net": 473.4
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 5,
+     "net": 541.1
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 5,
+     "net": 921.33
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 5252.68
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 6,
+     "net": 2408.29
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 16,
+     "total": 6755.6
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 7,
+     "total": 4537.1
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-08-10",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-17",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0301",
+     "customer": "Gerard Walsh",
+     "total": 120.0,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0308",
+     "customer": "Harbour Lettings Ltd",
+     "total": 764.09,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0304",
+     "customer": "Orla Lennon",
+     "total": 2778.08,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0316",
+     "customer": "Brendan Smyth",
+     "total": 260.88,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0318",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 7 days"
+    },
+    {
+     "jobNo": "TW-0347",
+     "customer": "Kevin Duffy",
+     "total": 374.05,
+     "flag": "Overdue 1 day"
+    }
+   ]
+  },
+  "2026-10-05": {
+   "week": "2026-10-05",
+   "weekEnd": "2026-10-11",
+   "asOf": "2026-10-11",
+   "kpis": {
+    "jobsDone": 20,
+    "hours": 68.0,
+    "net": 11730.19,
+    "invoiced": 12882.43,
+    "paidIn": 10470.67,
+    "unpaid": 13704.46,
+    "overdue": 2164.63,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 9,
+     "hours": 35.5,
+     "net": 6880.68,
+     "average": 764.52
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 7,
+     "hours": 23.5,
+     "net": 3749.93,
+     "average": 535.7
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 4,
+     "hours": 9.0,
+     "net": 1099.58,
+     "average": 274.9
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 1,
+     "net": 199.14
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 7,
+     "net": 810.91
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 4,
+     "net": 1025.88
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 3,
+     "net": 7345.33
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 5,
+     "net": 2348.93
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 15,
+     "total": 11539.83
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 8,
+     "total": 2164.63
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-08-17",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0301",
+     "customer": "Gerard Walsh",
+     "total": 120.0,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0308",
+     "customer": "Harbour Lettings Ltd",
+     "total": 764.09,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0316",
+     "customer": "Brendan Smyth",
+     "total": 260.88,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0318",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 14 days"
+    },
+    {
+     "jobNo": "TW-0354",
+     "customer": "Harbour Lettings Ltd",
+     "total": 202.53,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0359",
+     "customer": "Laura Moore",
+     "total": 414.03,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0366",
+     "customer": "Colm Byrne",
+     "total": 163.1,
+     "flag": "Overdue 2 days"
+    }
+   ]
+  },
+  "2026-10-12": {
+   "week": "2026-10-12",
+   "weekEnd": "2026-10-18",
+   "asOf": "2026-10-18",
+   "kpis": {
+    "jobsDone": 23,
+    "hours": 71.5,
+    "net": 9769.17,
+    "invoiced": 11519.29,
+    "paidIn": 11746.16,
+    "unpaid": 13477.59,
+    "overdue": 1536.91,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 9,
+     "hours": 43.0,
+     "net": 6771.98,
+     "average": 752.44
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 6,
+     "hours": 12.25,
+     "net": 1151.01,
+     "average": 191.84
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 8,
+     "hours": 16.25,
+     "net": 1846.18,
+     "average": 230.77
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 7,
+     "net": 1135.49
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 5,
+     "net": 528.65
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 3,
+     "net": 708.51
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 1,
+     "net": 2703.36
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 1,
+     "net": 2666.16
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 6,
+     "net": 2027.0
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 24,
+     "total": 11940.68
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 7,
+     "total": 1536.91
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-08-24",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 24 days"
+    },
+    {
+     "jobNo": "TW-0318",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 21 days"
+    },
+    {
+     "jobNo": "TW-0354",
+     "customer": "Harbour Lettings Ltd",
+     "total": 202.53,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0359",
+     "customer": "Laura Moore",
+     "total": 414.03,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0366",
+     "customer": "Colm Byrne",
+     "total": 163.1,
+     "flag": "Overdue 9 days"
+    },
+    {
+     "jobNo": "TW-0378",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.3,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0389",
+     "customer": "Harbour Lettings Ltd",
+     "total": 300.95,
+     "flag": "Overdue 2 days"
+    }
+   ]
+  },
+  "2026-10-19": {
+   "week": "2026-10-19",
+   "weekEnd": "2026-10-25",
+   "asOf": "2026-10-25",
+   "kpis": {
+    "jobsDone": 21,
+    "hours": 46.0,
+    "net": 7049.33,
+    "invoiced": 7634.69,
+    "paidIn": 10019.95,
+    "unpaid": 11092.33,
+    "overdue": 4239.95,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 10,
+     "hours": 18.0,
+     "net": 2328.31,
+     "average": 232.83
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 5,
+     "hours": 9.5,
+     "net": 972.33,
+     "average": 194.47
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 6,
+     "hours": 18.5,
+     "net": 3748.69,
+     "average": 624.78
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 2,
+     "net": 322.54
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 9,
+     "net": 951.57
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 3,
+     "net": 613.08
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 1,
+     "net": 2734.59
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 6,
+     "net": 2427.55
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 26,
+     "total": 6852.38
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 6,
+     "total": 4119.95
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 1,
+     "total": 120.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-08-31",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 31 days"
+    },
+    {
+     "jobNo": "TW-0354",
+     "customer": "Harbour Lettings Ltd",
+     "total": 202.53,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0378",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.3,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0389",
+     "customer": "Harbour Lettings Ltd",
+     "total": 300.95,
+     "flag": "Overdue 9 days"
+    },
+    {
+     "jobNo": "TW-0398",
+     "customer": "Harbour Lettings Ltd",
+     "total": 3139.71,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0392",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 4 days"
+    },
+    {
+     "jobNo": "TW-0406",
+     "customer": "Liam Clarke",
+     "total": 140.46,
+     "flag": "Overdue 3 days"
+    }
+   ]
+  },
+  "2026-10-26": {
+   "week": "2026-10-26",
+   "weekEnd": "2026-11-01",
+   "asOf": "2026-11-01",
+   "kpis": {
+    "jobsDone": 23,
+    "hours": 82.5,
+    "net": 12323.17,
+    "invoiced": 13584.95,
+    "paidIn": 5245.81,
+    "unpaid": 19431.47,
+    "overdue": 6518.21,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 5,
+     "hours": 11.5,
+     "net": 1594.31,
+     "average": 318.86
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 9,
+     "hours": 18.0,
+     "net": 2086.47,
+     "average": 231.83
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 9,
+     "hours": 53.0,
+     "net": 8642.39,
+     "average": 960.27
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 8,
+     "net": 1385.57
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 5,
+     "net": 528.65
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 2,
+     "net": 391.72
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 4975.55
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 1,
+     "net": 2424.38
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 5,
+     "net": 2617.3
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 23,
+     "total": 12913.26
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 16,
+     "total": 6398.21
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 1,
+     "total": 120.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-09-07",
+     "jobs": 22,
+     "net": 14348.99
+    },
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 38 days"
+    },
+    {
+     "jobNo": "TW-0354",
+     "customer": "Harbour Lettings Ltd",
+     "total": 202.53,
+     "flag": "Overdue 26 days"
+    },
+    {
+     "jobNo": "TW-0378",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.3,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0389",
+     "customer": "Harbour Lettings Ltd",
+     "total": 300.95,
+     "flag": "Overdue 16 days"
+    },
+    {
+     "jobNo": "TW-0398",
+     "customer": "Harbour Lettings Ltd",
+     "total": 3139.71,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0392",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 11 days"
+    },
+    {
+     "jobNo": "TW-0406",
+     "customer": "Liam Clarke",
+     "total": 140.46,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0416",
+     "customer": "Niamh McArdle",
+     "total": 120.0,
+     "flag": "Overdue 6 days"
+    },
+    {
+     "jobNo": "TW-0410",
+     "customer": "Harbour Lettings Ltd",
+     "total": 431.32,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0413",
+     "customer": "Brendan Gallagher",
+     "total": 310.63,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0414",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0412",
+     "customer": "Fiona Kelly",
+     "total": 204.75,
+     "flag": "Overdue 4 days"
+    },
+    {
+     "jobNo": "TW-0423",
+     "customer": "Harbour Lettings Ltd",
+     "total": 523.22,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0424",
+     "customer": "Fergal Reilly",
+     "total": 120.0,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 2 days"
+    },
+    {
+     "jobNo": "TW-0427",
+     "customer": "Thomas Toal",
+     "total": 208.34,
+     "flag": "Overdue 1 day"
+    },
+    {
+     "jobNo": "TW-0434",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 1 day"
+    }
+   ]
+  },
+  "2026-11-02": {
+   "week": "2026-11-02",
+   "weekEnd": "2026-11-08",
+   "asOf": "2026-11-08",
+   "kpis": {
+    "jobsDone": 20,
+    "hours": 43.5,
+    "net": 6681.58,
+    "invoiced": 8351.67,
+    "paidIn": 9120.92,
+    "unpaid": 18662.22,
+    "overdue": 7428.37,
+    "toInvoice": 0
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 5,
+     "hours": 14.25,
+     "net": 3448.17,
+     "average": 689.63
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 4,
+     "hours": 7.0,
+     "net": 943.19,
+     "average": 235.8
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 11,
+     "hours": 22.25,
+     "net": 2290.22,
+     "average": 208.2
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 4,
+     "net": 755.88
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 5,
+     "net": 591.62
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 6,
+     "net": 977.12
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 1,
+     "net": 2438.89
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 4,
+     "net": 1918.07
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 22,
+     "total": 11233.85
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 19,
+     "total": 7308.37
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 1,
+     "total": 120.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-09-14",
+     "jobs": 23,
+     "net": 9111.81
+    },
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 45 days"
+    },
+    {
+     "jobNo": "TW-0389",
+     "customer": "Harbour Lettings Ltd",
+     "total": 300.95,
+     "flag": "Overdue 23 days"
+    },
+    {
+     "jobNo": "TW-0398",
+     "customer": "Harbour Lettings Ltd",
+     "total": 3139.71,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0392",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 18 days"
+    },
+    {
+     "jobNo": "TW-0406",
+     "customer": "Liam Clarke",
+     "total": 140.46,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0416",
+     "customer": "Niamh McArdle",
+     "total": 120.0,
+     "flag": "Overdue 13 days"
+    },
+    {
+     "jobNo": "TW-0410",
+     "customer": "Harbour Lettings Ltd",
+     "total": 431.32,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0413",
+     "customer": "Brendan Gallagher",
+     "total": 310.63,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0414",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0412",
+     "customer": "Fiona Kelly",
+     "total": 204.75,
+     "flag": "Overdue 11 days"
+    },
+    {
+     "jobNo": "TW-0423",
+     "customer": "Harbour Lettings Ltd",
+     "total": 523.22,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 9 days"
+    },
+    {
+     "jobNo": "TW-0427",
+     "customer": "Thomas Toal",
+     "total": 208.34,
+     "flag": "Overdue 8 days"
+    },
+    {
+     "jobNo": "TW-0434",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 8 days"
+    },
+    {
+     "jobNo": "TW-0438",
+     "customer": "Harbour Lettings Ltd",
+     "total": 333.1,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0436",
+     "customer": "Harbour Lettings Ltd",
+     "total": 542.03,
+     "flag": "Overdue 4 days"
+    },
+    {
+     "jobNo": "TW-0446",
+     "customer": "Ciara Farrell",
+     "total": 120.0,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0451",
+     "customer": "Harbour Lettings Ltd",
+     "total": 213.86,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0449",
+     "customer": "Orla Carroll",
+     "total": 120.0,
+     "flag": "Overdue 2 days"
+    }
+   ]
+  },
+  "2026-11-09": {
+   "week": "2026-11-09",
+   "weekEnd": "2026-11-15",
+   "asOf": "2026-11-15",
+   "kpis": {
+    "jobsDone": 21,
+    "hours": 53.25,
+    "net": 9730.43,
+    "invoiced": 10333.61,
+    "paidIn": 14056.51,
+    "unpaid": 14939.32,
+    "overdue": 7548.37,
+    "toInvoice": 2
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 8,
+     "hours": 14.75,
+     "net": 1540.75,
+     "average": 192.59
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 7,
+     "hours": 19.5,
+     "net": 4391.4,
+     "average": 627.34
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 6,
+     "hours": 19.0,
+     "net": 3798.28,
+     "average": 633.05
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 3,
+     "net": 606.3
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 4,
+     "net": 422.92
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 8,
+     "net": 1626.81
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 5317.96
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 4,
+     "net": 1756.44
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 18,
+     "total": 7390.95
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 20,
+     "total": 7428.37
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 1,
+     "total": 120.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-09-21",
+     "jobs": 20,
+     "net": 10604.15
+    },
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    },
+    {
+     "week": "2026-11-09",
+     "jobs": 21,
+     "net": 9730.43
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 52 days"
+    },
+    {
+     "jobNo": "TW-0389",
+     "customer": "Harbour Lettings Ltd",
+     "total": 300.95,
+     "flag": "Overdue 30 days"
+    },
+    {
+     "jobNo": "TW-0398",
+     "customer": "Harbour Lettings Ltd",
+     "total": 3139.71,
+     "flag": "Overdue 26 days"
+    },
+    {
+     "jobNo": "TW-0406",
+     "customer": "Liam Clarke",
+     "total": 140.46,
+     "flag": "Overdue 24 days"
+    },
+    {
+     "jobNo": "TW-0416",
+     "customer": "Niamh McArdle",
+     "total": 120.0,
+     "flag": "Overdue 20 days"
+    },
+    {
+     "jobNo": "TW-0410",
+     "customer": "Harbour Lettings Ltd",
+     "total": 431.32,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0413",
+     "customer": "Brendan Gallagher",
+     "total": 310.63,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0414",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0412",
+     "customer": "Fiona Kelly",
+     "total": 204.75,
+     "flag": "Overdue 18 days"
+    },
+    {
+     "jobNo": "TW-0423",
+     "customer": "Harbour Lettings Ltd",
+     "total": 523.22,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 16 days"
+    },
+    {
+     "jobNo": "TW-0427",
+     "customer": "Thomas Toal",
+     "total": 208.34,
+     "flag": "Overdue 15 days"
+    },
+    {
+     "jobNo": "TW-0434",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 15 days"
+    },
+    {
+     "jobNo": "TW-0438",
+     "customer": "Harbour Lettings Ltd",
+     "total": 333.1,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 12 days"
+    },
+    {
+     "jobNo": "TW-0436",
+     "customer": "Harbour Lettings Ltd",
+     "total": 542.03,
+     "flag": "Overdue 11 days"
+    },
+    {
+     "jobNo": "TW-0446",
+     "customer": "Ciara Farrell",
+     "total": 120.0,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0451",
+     "customer": "Harbour Lettings Ltd",
+     "total": 213.86,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0449",
+     "customer": "Orla Carroll",
+     "total": 120.0,
+     "flag": "Overdue 9 days"
+    },
+    {
+     "jobNo": "TW-0452",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 6 days"
+    },
+    {
+     "jobNo": "TW-0460",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 6 days"
+    },
+    {
+     "jobNo": "TW-0511",
+     "customer": "Fiona McCabe",
+     "total": 131.82,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0514",
+     "customer": "Dermot Kelly",
+     "total": 205.5,
+     "flag": "Invoice to send"
+    }
+   ]
+  },
+  "2026-11-16": {
+   "week": "2026-11-16",
+   "weekEnd": "2026-11-22",
+   "asOf": "2026-11-22",
+   "kpis": {
+    "jobsDone": 23,
+    "hours": 75.0,
+    "net": 11115.01,
+    "invoiced": 12741.52,
+    "paidIn": 15461.1,
+    "unpaid": 12219.74,
+    "overdue": 2867.05,
+    "toInvoice": 2
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 12,
+     "hours": 29.0,
+     "net": 4625.6,
+     "average": 385.47
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 5,
+     "hours": 13.25,
+     "net": 2858.4,
+     "average": 571.68
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 6,
+     "hours": 32.75,
+     "net": 3631.01,
+     "average": 605.17
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 6,
+     "net": 1051.2
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 4,
+     "net": 483.85
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 7,
+     "net": 1268.15
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 2,
+     "net": 4697.46
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 1,
+     "net": 2364.73
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 3,
+     "net": 1249.62
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 20,
+     "total": 9352.69
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 14,
+     "total": 2747.05
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 1,
+     "total": 120.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-09-28",
+     "jobs": 21,
+     "net": 9596.8
+    },
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    },
+    {
+     "week": "2026-11-09",
+     "jobs": 21,
+     "net": 9730.43
+    },
+    {
+     "week": "2026-11-16",
+     "jobs": 23,
+     "net": 11115.01
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0305",
+     "customer": "Eoin Woods",
+     "total": 120.0,
+     "flag": "Overdue 59 days"
+    },
+    {
+     "jobNo": "TW-0414",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 26 days"
+    },
+    {
+     "jobNo": "TW-0423",
+     "customer": "Harbour Lettings Ltd",
+     "total": 523.22,
+     "flag": "Overdue 24 days"
+    },
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 23 days"
+    },
+    {
+     "jobNo": "TW-0434",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 22 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 19 days"
+    },
+    {
+     "jobNo": "TW-0436",
+     "customer": "Harbour Lettings Ltd",
+     "total": 542.03,
+     "flag": "Overdue 18 days"
+    },
+    {
+     "jobNo": "TW-0446",
+     "customer": "Ciara Farrell",
+     "total": 120.0,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0451",
+     "customer": "Harbour Lettings Ltd",
+     "total": 213.86,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0449",
+     "customer": "Orla Carroll",
+     "total": 120.0,
+     "flag": "Overdue 16 days"
+    },
+    {
+     "jobNo": "TW-0452",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 13 days"
+    },
+    {
+     "jobNo": "TW-0460",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 13 days"
+    },
+    {
+     "jobNo": "TW-0485",
+     "customer": "Tomás Ward",
+     "total": 120.0,
+     "flag": "Overdue 4 days"
+    },
+    {
+     "jobNo": "TW-0489",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.06,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0492",
+     "customer": "Harbour Lettings Ltd",
+     "total": 171.88,
+     "flag": "Overdue 1 day"
+    },
+    {
+     "jobNo": "TW-0511",
+     "customer": "Fiona McCabe",
+     "total": 131.82,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0517",
+     "customer": "Eoin McEneaney",
+     "total": 272.5,
+     "flag": "Invoice to send"
+    }
+   ]
+  },
+  "2026-11-23": {
+   "week": "2026-11-23",
+   "weekEnd": "2026-11-29",
+   "asOf": "2026-11-29",
+   "kpis": {
+    "jobsDone": 24,
+    "hours": 47.25,
+    "net": 6767.56,
+    "invoiced": 7747.09,
+    "paidIn": 9141.0,
+    "unpaid": 10825.83,
+    "overdue": 4540.11,
+    "toInvoice": 2
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 12,
+     "hours": 28.75,
+     "net": 4668.21,
+     "average": 389.02
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 9,
+     "hours": 15.25,
+     "net": 1753.69,
+     "average": 194.85
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 3,
+     "hours": 3.25,
+     "net": 345.66,
+     "average": 115.22
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 5,
+     "net": 721.57
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 7,
+     "net": 773.66
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 8,
+     "net": 1607.49
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 1,
+     "net": 2606.16
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 3,
+     "net": 1058.68
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 18,
+     "total": 6285.72
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 9,
+     "total": 4540.11
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 0,
+     "total": 0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-10-05",
+     "jobs": 20,
+     "net": 11730.19
+    },
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    },
+    {
+     "week": "2026-11-09",
+     "jobs": 21,
+     "net": 9730.43
+    },
+    {
+     "week": "2026-11-16",
+     "jobs": 23,
+     "net": 11115.01
+    },
+    {
+     "week": "2026-11-23",
+     "jobs": 24,
+     "net": 6767.56
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 30 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 26 days"
+    },
+    {
+     "jobNo": "TW-0436",
+     "customer": "Harbour Lettings Ltd",
+     "total": 542.03,
+     "flag": "Overdue 25 days"
+    },
+    {
+     "jobNo": "TW-0451",
+     "customer": "Harbour Lettings Ltd",
+     "total": 213.86,
+     "flag": "Overdue 24 days"
+    },
+    {
+     "jobNo": "TW-0485",
+     "customer": "Tomás Ward",
+     "total": 120.0,
+     "flag": "Overdue 11 days"
+    },
+    {
+     "jobNo": "TW-0489",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.06,
+     "flag": "Overdue 10 days"
+    },
+    {
+     "jobNo": "TW-0492",
+     "customer": "Harbour Lettings Ltd",
+     "total": 171.88,
+     "flag": "Overdue 8 days"
+    },
+    {
+     "jobNo": "TW-0502",
+     "customer": "Aoife McCabe",
+     "total": 120.0,
+     "flag": "Overdue 6 days"
+    },
+    {
+     "jobNo": "TW-0508",
+     "customer": "Orla Dunne",
+     "total": 2916.28,
+     "flag": "Overdue 5 days"
+    },
+    {
+     "jobNo": "TW-0511",
+     "customer": "Fiona McCabe",
+     "total": 131.82,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0517",
+     "customer": "Eoin McEneaney",
+     "total": 272.5,
+     "flag": "Invoice to send"
+    }
+   ]
+  },
+  "2026-11-30": {
+   "week": "2026-11-30",
+   "weekEnd": "2026-12-06",
+   "asOf": "2026-12-06",
+   "kpis": {
+    "jobsDone": 22,
+    "hours": 54.25,
+    "net": 7734.58,
+    "invoiced": 8609.01,
+    "paidIn": 10444.42,
+    "unpaid": 8990.42,
+    "overdue": 1415.38,
+    "toInvoice": 2
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 8,
+     "hours": 19.75,
+     "net": 2689.45,
+     "average": 336.18
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 6,
+     "hours": 9.5,
+     "net": 920.16,
+     "average": 153.36
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 8,
+     "hours": 25.0,
+     "net": 4124.97,
+     "average": 515.62
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 6,
+     "net": 1048.02
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 2,
+     "net": 211.46
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 5,
+     "net": 1054.7
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 1,
+     "net": 2285.41
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 8,
+     "net": 3134.99
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 20,
+     "total": 7575.04
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 6,
+     "total": 1175.38
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 2,
+     "total": 240.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-10-12",
+     "jobs": 23,
+     "net": 9769.17
+    },
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    },
+    {
+     "week": "2026-11-09",
+     "jobs": 21,
+     "net": 9730.43
+    },
+    {
+     "week": "2026-11-16",
+     "jobs": 23,
+     "net": 11115.01
+    },
+    {
+     "week": "2026-11-23",
+     "jobs": 24,
+     "net": 6767.56
+    },
+    {
+     "week": "2026-11-30",
+     "jobs": 22,
+     "net": 7734.58
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 37 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 33 days"
+    },
+    {
+     "jobNo": "TW-0489",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.06,
+     "flag": "Overdue 17 days"
+    },
+    {
+     "jobNo": "TW-0492",
+     "customer": "Harbour Lettings Ltd",
+     "total": 171.88,
+     "flag": "Overdue 15 days"
+    },
+    {
+     "jobNo": "TW-0502",
+     "customer": "Aoife McCabe",
+     "total": 120.0,
+     "flag": "Overdue 13 days"
+    },
+    {
+     "jobNo": "TW-0522",
+     "customer": "Niamh Kirk",
+     "total": 325.54,
+     "flag": "Overdue 7 days"
+    },
+    {
+     "jobNo": "TW-0539",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 2 days"
+    },
+    {
+     "jobNo": "TW-0540",
+     "customer": "Ronan McGuinness",
+     "total": 221.9,
+     "flag": "Overdue 2 days"
+    },
+    {
+     "jobNo": "TW-0511",
+     "customer": "Fiona McCabe",
+     "total": 131.82,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0517",
+     "customer": "Eoin McEneaney",
+     "total": 272.5,
+     "flag": "Invoice to send"
+    }
+   ]
+  },
+  "2026-12-07": {
+   "week": "2026-12-07",
+   "weekEnd": "2026-12-13",
+   "asOf": "2026-12-07",
+   "kpis": {
+    "jobsDone": 0,
+    "hours": 0,
+    "net": 0,
+    "invoiced": 0,
+    "paidIn": 0,
+    "unpaid": 8990.42,
+    "overdue": 1415.38,
+    "toInvoice": 3
+   },
+   "byEngineer": [
+    {
+     "engineer": "Declan Hanratty",
+     "jobs": 0,
+     "hours": 0,
+     "net": 0,
+     "average": 0.0
+    },
+    {
+     "engineer": "Aoife McCann",
+     "jobs": 0,
+     "hours": 0,
+     "net": 0,
+     "average": 0.0
+    },
+    {
+     "engineer": "Ciarán Toner",
+     "jobs": 0,
+     "hours": 0,
+     "net": 0,
+     "average": 0.0
+    }
+   ],
+   "byType": [
+    {
+     "jobType": "Emergency call-out",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Boiler service",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Leak & burst pipe repair",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "New boiler installation",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Bathroom & shower fitting",
+     "jobs": 0,
+     "net": 0
+    },
+    {
+     "jobType": "Radiators & heating controls",
+     "jobs": 0,
+     "net": 0
+    }
+   ],
+   "ageing": [
+    {
+     "age": "Not due yet",
+     "invoices": 20,
+     "total": 7575.04
+    },
+    {
+     "age": "1 to 30 days",
+     "invoices": 6,
+     "total": 1175.38
+    },
+    {
+     "age": "31 to 60 days",
+     "invoices": 2,
+     "total": 240.0
+    },
+    {
+     "age": "Over 60 days",
+     "invoices": 0,
+     "total": 0
+    }
+   ],
+   "trend": [
+    {
+     "week": "2026-10-19",
+     "jobs": 21,
+     "net": 7049.33
+    },
+    {
+     "week": "2026-10-26",
+     "jobs": 23,
+     "net": 12323.17
+    },
+    {
+     "week": "2026-11-02",
+     "jobs": 20,
+     "net": 6681.58
+    },
+    {
+     "week": "2026-11-09",
+     "jobs": 21,
+     "net": 9730.43
+    },
+    {
+     "week": "2026-11-16",
+     "jobs": 23,
+     "net": 11115.01
+    },
+    {
+     "week": "2026-11-23",
+     "jobs": 24,
+     "net": 6767.56
+    },
+    {
+     "week": "2026-11-30",
+     "jobs": 22,
+     "net": 7734.58
+    },
+    {
+     "week": "2026-12-07",
+     "jobs": 0,
+     "net": 0
+    }
+   ],
+   "chase": [
+    {
+     "jobNo": "TW-0433",
+     "customer": "Gerard McGuinness",
+     "total": 120.0,
+     "flag": "Overdue 38 days"
+    },
+    {
+     "jobNo": "TW-0443",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 34 days"
+    },
+    {
+     "jobNo": "TW-0489",
+     "customer": "Harbour Lettings Ltd",
+     "total": 216.06,
+     "flag": "Overdue 18 days"
+    },
+    {
+     "jobNo": "TW-0492",
+     "customer": "Harbour Lettings Ltd",
+     "total": 171.88,
+     "flag": "Overdue 16 days"
+    },
+    {
+     "jobNo": "TW-0502",
+     "customer": "Aoife McCabe",
+     "total": 120.0,
+     "flag": "Overdue 14 days"
+    },
+    {
+     "jobNo": "TW-0522",
+     "customer": "Niamh Kirk",
+     "total": 325.54,
+     "flag": "Overdue 8 days"
+    },
+    {
+     "jobNo": "TW-0539",
+     "customer": "Harbour Lettings Ltd",
+     "total": 120.0,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0540",
+     "customer": "Ronan McGuinness",
+     "total": 221.9,
+     "flag": "Overdue 3 days"
+    },
+    {
+     "jobNo": "TW-0511",
+     "customer": "Fiona McCabe",
+     "total": 131.82,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0517",
+     "customer": "Eoin McEneaney",
+     "total": 272.5,
+     "flag": "Invoice to send"
+    },
+    {
+     "jobNo": "TW-0589",
+     "customer": "Noel Kelly",
+     "total": 283.9,
+     "flag": "Invoice to send"
+    }
+   ]
+  }
+ }
+}
