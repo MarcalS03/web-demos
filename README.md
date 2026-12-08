@@ -45,10 +45,10 @@ Open `hub/js/content.js` and edit the data there:
   These values are intentionally empty until real ones exist, so every contact button points to the contact section and the email button reads "Email me".
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
-- `samples` holds the data analysis samples.
-  An empty slot shows a "coming soon" card.
+- `samples` holds one entry per data analysis sample: name, summary, data source note, tools, live link, case study link and thumbnail.
+  A card shows a drawn placeholder while its thumbnail is empty.
 
-Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from each demo's home-page screenshot.
+Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own screenshot.
 
 ## Deployment
 
