@@ -150,7 +150,7 @@
   });
   form.addEventListener('focusout', function (event) {
     var name = event.target.name;
-    if (fields.indexOf(name) !== -1 && name !== 'type' && event.target.value) check(name);
+    if (fields.indexOf(name) !== -1 && name !== 'type' && event.target.type !== 'checkbox' && event.target.value) check(name);
   });
 
   form.addEventListener('submit', function (event) {

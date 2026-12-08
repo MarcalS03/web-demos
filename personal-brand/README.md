@@ -62,7 +62,7 @@ personal-brand/
 └── screenshots/             gallery images for the portfolio listing
 ```
 
-Every page works without JavaScript.
+All content is readable without JavaScript.
 The script only adds the mobile menu toggle, the gallery filters and viewer, and client-side form checks.
 
 ## Preview locally
