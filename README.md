@@ -44,7 +44,7 @@ Open `hub/js/content.js` and edit the data there:
 - `samples` holds the data analysis samples.
   An empty slot shows a "coming soon" card.
 
-Thumbnails go in `hub/img/`, ideally as 1280x800 WebP or PNG screenshots of each demo's home page.
+Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from each demo's home-page screenshot.
 
 ## Deployment
 
