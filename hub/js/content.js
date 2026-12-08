@@ -6,7 +6,7 @@
  * - samples: data analysis samples; leave an entry as a placeholder to show a "coming soon" card.
  *
  * Fields marked PLACEHOLDER still need real values.
- * Thumbnails are 960x600 WebP crops of each demo's home page, kept in hub/img/.
+ * Thumbnails live in hub/img/; see "Updating the hub" in README.md for their size and format.
  * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  */
