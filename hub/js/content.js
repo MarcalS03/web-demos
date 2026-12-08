@@ -6,6 +6,7 @@
  * - samples: data analysis samples; leave an entry as a placeholder to show a "coming soon" card.
  *
  * Fields marked PLACEHOLDER still need real values.
+ * Thumbnails are 960x600 WebP crops of each demo's home page, kept in hub/img/.
  * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  */
@@ -19,27 +20,27 @@ window.HUB_CONTENT = {
   demos: [
     {
       category: 'Restaurant & café',
-      name: '', // PLACEHOLDER: business name, e.g. 'The Corner Café'
-      tagline: '', // PLACEHOLDER: one short line about the site
+      name: 'Saltmarsh Café & Kitchen',
+      tagline: 'Local plates & proper coffee, a stroll from the bay.',
       href: 'restaurant/',
-      thumbnail: '', // PLACEHOLDER: e.g. 'hub/img/restaurant.webp' (1280x800 screenshot)
-      highlights: ['Menu', 'Opening hours', 'Bookings']
+      thumbnail: 'hub/img/restaurant.webp',
+      highlights: ['Tabbed menu', 'Hours & map', 'Table booking', 'Photo gallery']
     },
     {
       category: 'Trades & services',
-      name: '', // PLACEHOLDER
-      tagline: '', // PLACEHOLDER
+      name: 'Tidewell Plumbing & Heating',
+      tagline: 'Leaks fixed. Boilers serviced. No surprises on the bill.',
       href: 'trades/',
-      thumbnail: '', // PLACEHOLDER: e.g. 'hub/img/trades.webp'
-      highlights: ['Services', 'Reviews', 'Quote request']
+      thumbnail: 'hub/img/trades.webp',
+      highlights: ['Price list', 'Reviews', 'Area map', 'Quote form']
     },
     {
       category: 'Personal brand',
-      name: '', // PLACEHOLDER
-      tagline: '', // PLACEHOLDER
+      name: 'Fernlight Studio',
+      tagline: 'Honest pictures of the days you’ll want to keep, by photographer Saorla Keane.',
       href: 'personal-brand/',
-      thumbnail: '', // PLACEHOLDER: e.g. 'hub/img/personal-brand.webp'
-      highlights: ['About', 'Portfolio', 'Contact']
+      thumbnail: 'hub/img/personal-brand.webp',
+      highlights: ['Portfolio', 'Packages', 'Journal', 'Enquiry form']
     }
   ],
 
