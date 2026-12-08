@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor price and stock monitor | Web scraping sample</title>
+<meta name="description" content="A polite Python web scraper turns a 1,000-product catalogue into a clean CSV and Excel workbook, and flags price and stock changes since the last run.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-var.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #F7F9FC; --surface: #FFFFFF; --tint: #EEF2F8; --ink: #0F1B2D; --muted: #4A5568; --line: #E3E8F0;
+  --blue: #2952CC; --blue-dark: #1F3FA3; --blue-soft: #E8EEFC; --teal: #0F7A6C;
+  --red: #B42318; --red-soft: #FDECEA; --green: #1E7B34; --green-soft: #E4F4E8; --amber: #A15C07; --amber-soft: #FDF1DE;
+  --radius: 14px; --shadow: 0 20px 40px -28px rgba(15, 27, 45, 0.35);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Manrope", "Inter", sans-serif; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+a { color: var(--blue); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.top { background: var(--ink); color: #fff; padding: 40px 0 92px; }
+.top .eyebrow { font: 700 12px/1 "Manrope"; letter-spacing: .16em; text-transform: uppercase; color: #8fb0ff; }
+.top h1 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800; margin: 12px 0 10px; }
+.top p { color: #c9d3e3; max-width: 760px; margin: 0; }
+.sim { display: inline-block; background: #FDF1DE; color: #7a4500; font-weight: 700; font-size: 13px; padding: 1px 8px; border-radius: 6px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 "Inter"; padding: 11px 16px; border-radius: 10px; text-decoration: none; }
+.btn--primary { background: var(--blue); color: #fff; }
+.btn--primary:hover { background: var(--blue-dark); }
+.btn--ghost { border: 1px solid rgba(255,255,255,.28); color: #fff; }
+.btn--ghost:hover { background: rgba(255,255,255,.08); }
+main.wrap { margin-top: -64px; display: grid; gap: 22px; padding-bottom: 56px; }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.kpi small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kpi b { display: block; font: 800 30px/1.2 "Manrope"; margin: 4px 0 2px; }
+.kpi span { font-size: 13px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); min-width: 0; }
+.card h2 { font-size: 21px; font-weight: 800; }
+.card .sub { color: var(--muted); margin: 4px 0 14px; font-size: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #F4F6FA; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.t { min-width: 220px; }
+.changes td:nth-child(3) { white-space: nowrap; }
+.changes { table-layout: auto; }
+.up { color: var(--red); font-weight: 700; }
+.down { color: var(--green); font-weight: 700; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; background: var(--tint); color: var(--ink); }
+.chip--price_up, .chip--sold_out { background: var(--red-soft); color: var(--red); }
+.chip--price_down, .chip--back_in_stock { background: var(--green-soft); color: var(--green); }
+.chip--new_listing { background: var(--blue-soft); color: var(--blue-dark); }
+.flag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.flag--low { background: var(--amber-soft); color: var(--amber); }
+details { margin-top: 10px; }
+details summary { cursor: pointer; font-weight: 700; color: var(--blue); padding: 6px 0; }
+details table { margin-top: 6px; }
+svg { display: block; width: 100%; height: auto; }
+svg .bar { fill: var(--blue); }
+svg .axis { stroke: #c5cddb; }
+svg text { font-family: "Inter", sans-serif; }
+svg .val { font-size: 14px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+svg .lab { font-size: 13px; text-anchor: middle; fill: var(--muted); }
+svg .cat { font-size: 13px; text-anchor: end; fill: var(--ink); }
+svg .hval { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+svg .muted { fill: var(--muted); }
+.insights { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.log th { width: 130px; color: var(--muted); font-weight: 600; font-size: 13.5px; }
+.log td { font-size: 14px; overflow-wrap: anywhere; }
+.note { color: var(--muted); font-size: 13.5px; }
+footer { color: var(--muted); font-size: 13.5px; padding: 0 0 40px; }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi b { font-size: 25px; }
+  .card { padding: 18px 16px; }
+  .top { padding: 32px 0 84px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">Web scraping sample · price and stock monitor</span>
+    <h1>Competitor catalogue, 8 December 2026</h1>
+    <p>1,000 products scraped politely from <a href="https://books.toscrape.com/" style="color:#8fb0ff">Books to Scrape</a>, a sandbox shop built for scraping practice, standing in for a competitor's site. Compared with the run of 1 December 2026 <span class="sim">simulated for this demo</span>, because the sandbox never changes.</p>
+    <div class="downloads">
+      <a class="btn btn--primary" href="output/competitor-prices-2026-12-08.xlsx">Download the Excel workbook</a>
+      <a class="btn btn--ghost" href="output/products.csv">products.csv</a>
+      <a class="btn btn--ghost" href="output/changes.csv">changes.csv</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="kpis" aria-label="Key numbers">
+    <div class="kpi"><small>Products tracked</small><b>1,000</b><span>50 categories</span></div>
+    <div class="kpi"><small>Price changes</small><b>18</b><span>11 up, 7 down</span></div>
+    <div class="kpi"><small>Stock changes</small><b>15</b><span>3 back in stock, 0 sold out</span></div>
+    <div class="kpi"><small>New listings</small><b>4</b><span>0 removed</span></div>
+    <div class="kpi"><small>Low stock</small><b>308</b><span>3 or fewer copies left</span></div>
+  </section>
+
+  <section class="card">
+    <h2>What changed since the last run</h2>
+    <p class="sub">The biggest change of each kind. Prices in GBP, stock in copies.</p>
+    <div class="scroll"><table class="changes">
+      <thead><tr><th>Change</th><th>Product</th><th>Category</th><th class="n">Was</th><th class="n">Now</th><th class="n">Change</th><th class="n">In stock</th><th>Flag</th></tr></thead>
+      <tbody><tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Fool Me Once</td><td>Default</td><td class="n">£14.79</td><td class="n">£16.96</td><td class="n up">+14.7%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Avatar: The Last Airbender: Smoke and Shadow, Part 3 (Smoke and Shadow #3)</td><td>Fantasy</td><td class="n">£24.79</td><td class="n">£28.09</td><td class="n up">+13.3%</td><td class="n">16</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Kite Runner</td><td>Default</td><td class="n">£51.84</td><td class="n">£41.82</td><td class="n down">-19.3%</td><td class="n">15</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">Walk the Edge (Thunder Road #2)</td><td>Young Adult</td><td class="n">£39.32</td><td class="n">£32.36</td><td class="n down">-17.7%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--back_in_stock">Back in stock</span></td><td class="t">Amatus</td><td>Default</td><td class="n">0</td><td class="n">15</td><td class="n "></td><td class="n">15</td><td></td></tr>
+<tr><td><span class="chip chip--back_in_stock">Back in stock</span></td><td class="t">Annie on My Mind</td><td>Young Adult</td><td class="n">0</td><td class="n">3</td><td class="n "></td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">The Communist Manifesto</td><td>Add a comment</td><td class="n">8</td><td class="n">1</td><td class="n ">-87.5%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">Shatter Me (Shatter Me #1)</td><td>Default</td><td class="n">7</td><td class="n">1</td><td class="n ">-85.7%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_up">More in stock</span></td><td class="t">How to Stop Worrying and Start Living</td><td>Self Help</td><td class="n">4</td><td class="n">6</td><td class="n ">+50.0%</td><td class="n">6</td><td></td></tr>
+<tr><td><span class="chip chip--stock_up">More in stock</span></td><td class="t">The Guilty (Will Robie #4)</td><td>Thriller</td><td class="n">12</td><td class="n">14</td><td class="n ">+16.7%</td><td class="n">14</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">Dress Your Family in Corduroy and Denim</td><td>Humor</td><td class="n">–</td><td class="n">£43.68</td><td class="n "></td><td class="n">9</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">Sharp Objects</td><td>Mystery</td><td class="n">–</td><td class="n">£47.82</td><td class="n "></td><td class="n">20</td><td></td></tr></tbody>
+    </table></div>
+    <details><summary>Show all 37 changes</summary><div class="scroll"><table class="changes"><thead><tr><th>Change</th><th>Product</th><th>Category</th><th class="n">Was</th><th class="n">Now</th><th class="n">Change</th><th class="n">In stock</th><th>Flag</th></tr></thead><tbody><tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Fool Me Once</td><td>Default</td><td class="n">£14.79</td><td class="n">£16.96</td><td class="n up">+14.7%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Avatar: The Last Airbender: Smoke and Shadow, Part 3 (Smoke and Shadow #3)</td><td>Fantasy</td><td class="n">£24.79</td><td class="n">£28.09</td><td class="n up">+13.3%</td><td class="n">16</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Packing for Mars: The Curious Science of Life in the Void</td><td>Default</td><td class="n">£51.36</td><td class="n">£56.68</td><td class="n up">+10.4%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">In a Dark, Dark Wood</td><td>Mystery</td><td class="n">£17.93</td><td class="n">£19.63</td><td class="n up">+9.5%</td><td class="n">18</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">The Dream Thieves (The Raven Cycle #2)</td><td>Default</td><td class="n">£32.03</td><td class="n">£34.50</td><td class="n up">+7.7%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">The Dirty Little Secrets of Getting Your Dream Job</td><td>Business</td><td class="n">£31.21</td><td class="n">£33.34</td><td class="n up">+6.8%</td><td class="n">19</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">The Jazz of Physics: The Secret Link Between Music and the Structure of the Universe</td><td>Nonfiction</td><td class="n">£36.86</td><td class="n">£38.71</td><td class="n up">+5.0%</td><td class="n">4</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Fruits Basket, Vol. 5 (Fruits Basket #5)</td><td>Sequential Art</td><td class="n">£15.58</td><td class="n">£16.33</td><td class="n up">+4.8%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">The Art of Fielding</td><td>Fiction</td><td class="n">£21.34</td><td class="n">£22.10</td><td class="n up">+3.6%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">Surely You&#x27;re Joking, Mr. Feynman!: Adventures of a Curious Character</td><td>Science</td><td class="n">£25.00</td><td class="n">£25.83</td><td class="n up">+3.3%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--price_up">Price up</span></td><td class="t">A People&#x27;s History of the United States</td><td>Add a comment</td><td class="n">£39.52</td><td class="n">£40.79</td><td class="n up">+3.2%</td><td class="n">14</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Kite Runner</td><td>Default</td><td class="n">£51.84</td><td class="n">£41.82</td><td class="n down">-19.3%</td><td class="n">15</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">Walk the Edge (Thunder Road #2)</td><td>Young Adult</td><td class="n">£39.32</td><td class="n">£32.36</td><td class="n down">-17.7%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Song of Achilles</td><td>Add a comment</td><td class="n">£44.55</td><td class="n">£37.40</td><td class="n down">-16.0%</td><td class="n">14</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Perfect Play (Play by Play #1)</td><td>Romance</td><td class="n">£71.18</td><td class="n">£59.99</td><td class="n down">-15.7%</td><td class="n">4</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Name of the Wind (The Kingkiller Chronicle #1)</td><td>Default</td><td class="n">£57.71</td><td class="n">£50.59</td><td class="n down">-12.3%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">The Power Greens Cookbook: 140 Delicious Superfood Recipes</td><td>Food and Drink</td><td class="n">£12.19</td><td class="n">£11.05</td><td class="n down">-9.4%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--price_down">Price down</span></td><td class="t">If I Stay (If I Stay #1)</td><td>Default</td><td class="n">£40.76</td><td class="n">£38.13</td><td class="n down">-6.5%</td><td class="n">5</td><td></td></tr>
+<tr><td><span class="chip chip--back_in_stock">Back in stock</span></td><td class="t">Amatus</td><td>Default</td><td class="n">0</td><td class="n">15</td><td class="n "></td><td class="n">15</td><td></td></tr>
+<tr><td><span class="chip chip--back_in_stock">Back in stock</span></td><td class="t">Annie on My Mind</td><td>Young Adult</td><td class="n">0</td><td class="n">3</td><td class="n "></td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--back_in_stock">Back in stock</span></td><td class="t">Mama Tried: Traditional Italian Cooking for the Screwed, Crude, Vegan, and Tattooed</td><td>Food and Drink</td><td class="n">0</td><td class="n">16</td><td class="n "></td><td class="n">16</td><td></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">The Communist Manifesto</td><td>Add a comment</td><td class="n">8</td><td class="n">1</td><td class="n ">-87.5%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">Shatter Me (Shatter Me #1)</td><td>Default</td><td class="n">7</td><td class="n">1</td><td class="n ">-85.7%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">The Republic</td><td>Add a comment</td><td class="n">4</td><td class="n">1</td><td class="n ">-75.0%</td><td class="n">1</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">The Exiled</td><td>Mystery</td><td class="n">10</td><td class="n">3</td><td class="n ">-70.0%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">Twilight (Twilight #1)</td><td>Default</td><td class="n">8</td><td class="n">3</td><td class="n ">-62.5%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">Career of Evil (Cormoran Strike #3)</td><td>Mystery</td><td class="n">7</td><td class="n">3</td><td class="n ">-57.1%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">Can You Keep a Secret?</td><td>Womens Fiction</td><td class="n">9</td><td class="n">4</td><td class="n ">-55.6%</td><td class="n">4</td><td></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">The Nanny Diaries (Nanny #1)</td><td>Womens Fiction</td><td class="n">6</td><td class="n">3</td><td class="n ">-50.0%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_down">Fewer in stock</span></td><td class="t">When You Are Engulfed in Flames</td><td>Humor</td><td class="n">6</td><td class="n">3</td><td class="n ">-50.0%</td><td class="n">3</td><td><span class="flag flag--low">Low stock</span></td></tr>
+<tr><td><span class="chip chip--stock_up">More in stock</span></td><td class="t">How to Stop Worrying and Start Living</td><td>Self Help</td><td class="n">4</td><td class="n">6</td><td class="n ">+50.0%</td><td class="n">6</td><td></td></tr>
+<tr><td><span class="chip chip--stock_up">More in stock</span></td><td class="t">The Guilty (Will Robie #4)</td><td>Thriller</td><td class="n">12</td><td class="n">14</td><td class="n ">+16.7%</td><td class="n">14</td><td></td></tr>
+<tr><td><span class="chip chip--stock_up">More in stock</span></td><td class="t">Libertarianism for Beginners</td><td>Politics</td><td class="n">18</td><td class="n">19</td><td class="n ">+5.6%</td><td class="n">19</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">Dress Your Family in Corduroy and Denim</td><td>Humor</td><td class="n">–</td><td class="n">£43.68</td><td class="n "></td><td class="n">9</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">Sharp Objects</td><td>Mystery</td><td class="n">–</td><td class="n">£47.82</td><td class="n "></td><td class="n">20</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">The Third Wave: An Entrepreneur’s Vision of the Future</td><td>Business</td><td class="n">–</td><td class="n">£12.61</td><td class="n "></td><td class="n">15</td><td></td></tr>
+<tr><td><span class="chip chip--new_listing">New listing</span></td><td class="t">Thirteen Reasons Why</td><td>Default</td><td class="n">–</td><td class="n">£52.72</td><td class="n "></td><td class="n">15</td><td></td></tr></tbody></table></div></details>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>How prices are spread</h2>
+      <p class="sub">Products per price band. Median £35.98.</p>
+      <svg viewBox="0 0 560 250" role="img" aria-label="Products by price band"><line x1="8" x2="552" y1="216" y2="216" class="axis"/><rect x="28.7" y="35.2" width="67.5" height="180.8" rx="4" class="bar"/><text x="62.4" y="28.2" class="val">196</text><text x="62.4" y="238" class="lab">under £20</text><rect x="137.5" y="26.0" width="67.5" height="190.0" rx="4" class="bar"/><text x="171.2" y="19.0" class="val">206</text><text x="171.2" y="238" class="lab">£20-30</text><rect x="246.3" y="36.1" width="67.5" height="179.9" rx="4" class="bar"/><text x="280.0" y="29.1" class="val">195</text><text x="280.0" y="238" class="lab">£30-40</text><rect x="355.1" y="26.9" width="67.5" height="189.1" rx="4" class="bar"/><text x="388.8" y="19.9" class="val">205</text><text x="388.8" y="238" class="lab">£40-50</text><rect x="463.9" y="33.4" width="67.5" height="182.6" rx="4" class="bar"/><text x="497.6" y="26.4" class="val">198</text><text x="497.6" y="238" class="lab">£50-60</text></svg>
+    </div>
+    <div class="card">
+      <h2>Average price, ten biggest categories</h2>
+      <p class="sub">Number of products in brackets; catch-all categories left out.</p>
+      <svg viewBox="0 0 560 266" role="img" aria-label="Average price by category"><text x="160" y="18" class="cat">Nonfiction <tspan class="muted">(110)</tspan></text><rect x="170" y="6" width="282.1" height="16" rx="3" class="bar"/><text x="458.1" y="19" class="hval">£34.26</text><text x="160" y="44" class="cat">Sequential Art <tspan class="muted">(75)</tspan></text><rect x="170" y="32" width="284.7" height="16" rx="3" class="bar"/><text x="460.7" y="45" class="hval">£34.57</text><text x="160" y="70" class="cat">Fiction <tspan class="muted">(65)</tspan></text><rect x="170" y="58" width="297.0" height="16" rx="3" class="bar"/><text x="473.0" y="71" class="hval">£36.07</text><text x="160" y="96" class="cat">Young Adult <tspan class="muted">(54)</tspan></text><rect x="170" y="84" width="291.9" height="16" rx="3" class="bar"/><text x="467.9" y="97" class="hval">£35.45</text><text x="160" y="122" class="cat">Fantasy <tspan class="muted">(48)</tspan></text><rect x="170" y="110" width="326.0" height="16" rx="3" class="bar"/><text x="502.0" y="123" class="hval">£39.59</text><text x="160" y="148" class="cat">Romance <tspan class="muted">(35)</tspan></text><rect x="170" y="136" width="279.4" height="16" rx="3" class="bar"/><text x="455.4" y="149" class="hval">£33.93</text><text x="160" y="174" class="cat">Mystery <tspan class="muted">(32)</tspan></text><rect x="170" y="162" width="261.2" height="16" rx="3" class="bar"/><text x="437.2" y="175" class="hval">£31.72</text><text x="160" y="200" class="cat">Food and Drink <tspan class="muted">(30)</tspan></text><rect x="170" y="188" width="258.6" height="16" rx="3" class="bar"/><text x="434.6" y="201" class="hval">£31.41</text><text x="160" y="226" class="cat">Childrens <tspan class="muted">(29)</tspan></text><rect x="170" y="214" width="268.8" height="16" rx="3" class="bar"/><text x="444.8" y="227" class="hval">£32.64</text><text x="160" y="252" class="cat">Historical Fiction <tspan class="muted">(26)</tspan></text><rect x="170" y="240" width="277.0" height="16" rx="3" class="bar"/><text x="453.0" y="253" class="hval">£33.64</text></svg>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>What the data says</h2>
+      <ul class="insights"><li><b>1,000 products in 50 categories</b>, all collected with no failed pages and no fields missing.</li><li><b>Half the catalogue costs between £22.11 and £47.46</b> (median £35.98, full range £10.00 to £59.99).</li><li><b>Nonfiction is the biggest category</b> with 110 products. Among categories with ten or more, Travel is dearest on average (£39.79) and Food and Drink cheapest (£31.41).</li><li><b>219 products (22%) have no real genre</b>: the shop files them under the catch-all categories &ldquo;Add a comment&rdquo; and &ldquo;Default&rdquo;. They are kept as scraped and left out of the category comparisons.</li><li><b>Star ratings do not predict price</b>: one-star books average £34.56 and five-star books £35.37. Expected here, since the sandbox assigns both at random.</li><li><b>308 products are down to 3 copies or fewer</b>, out of 8,585 copies in stock across the catalogue.</li></ul>
+    </div>
+    <div class="card">
+      <h2>How it was collected</h2>
+      <p class="sub">The site is built to be scraped and has no robots.txt; the scraper checks it anyway on every run.</p>
+      <table class="log"><tr><th>Started</th><td>2026-12-08 19:19 UTC</td></tr>
+<tr><th>Took</th><td>15 s (this pass)</td></tr>
+<tr><th>robots.txt</th><td>no robots.txt (HTTP 404): nothing disallowed</td></tr>
+<tr><th>User-Agent</th><td>PortfolioDemoBot/1.0 (portfolio web scraping demo)</td></tr>
+<tr><th>Pace</th><td>one request at a time, 1 s apart</td></tr>
+<tr><th>Pages</th><td>50 catalogue + 1,000 product pages</td></tr>
+<tr><th>Requests</th><td>6 sent, 1,045 pages reused from the cache of an earlier pass, 0 retried, 0 failed</td></tr>
+<tr><th>Clean-up</th><td>0 duplicates dropped, 0 missing fields</td></tr></table>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Portfolio sample. Books to Scrape is a public practice site for web scraping; its prices and ratings are randomly assigned and have no real meaning. No personal data is collected. Built with Python (requests, Beautiful Soup, pandas, openpyxl).</p>
+</footer>
+</body>
+</html>

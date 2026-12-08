@@ -20,6 +20,7 @@ The landing page is a single hub that links every demo, so one URL can go on Fiv
 | `data-samples/` | Data analysis samples, one folder each with its own README (`public-data-dashboard/`: Irish retail dashboard on CSO data). |
 | `data-samples/data-cleaning-automation/` | Data sample: a Python pipeline that cleans four messy exports for the made-up Tidewell plumber and builds a monthly Excel and web report (synthetic data). Its Fiverr gallery image is `fiverr-gallery/data/data-cleaning-automation.png`. |
 | `data-samples/excel-sales-dashboard/` | Data analysis sample: messy café till exports cleaned in Python and turned into an Excel dashboard, with a web preview. |
+| `data-samples/web-scraping/` | Web scraping sample: a polite Python scraper turns a 1,000-product practice shop into a clean CSV and Excel workbook, and flags price and stock changes since the last run. Its Fiverr gallery image is `fiverr-gallery/data/web-scraping.png`. |
 | `fiverr-gallery/` | Fiverr gig gallery images: the three website gig images with the page and script that render them, and the data gig images in `data/`. |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
 
