@@ -117,8 +117,8 @@ def clean_invoices(raw: pd.DataFrame, log: IssueLog) -> pd.DataFrame:
                 f"£{amounts.gross:,.2f} converted to €{rec['gross_eur']:,.2f} at {rate_fx} (Newry job)",
             )
         else:
-            rec["net_eur"] = amounts.net if amounts else None
-            rec["gross_eur"] = amounts.gross if amounts else None
+            rec["net_eur"] = amounts.net if amounts and currency == "EUR" else None
+            rec["gross_eur"] = amounts.gross if amounts and currency == "EUR" else None
 
         rec["status_given"] = rules.invoice_status(r["status"])
         if rec["status_given"] == "Void":
@@ -174,7 +174,7 @@ def link_invoices(invoices: pd.DataFrame, jobs: pd.DataFrame, log: IssueLog) -> 
     invoices["job_ref"] = None
     invoices["link_method"] = None
     names_by_customer = jobs.groupby("customer_id")["customer"].agg(set).to_dict()
-    completed = jobs[jobs["status"] == "Completed"]
+    completed = jobs[(jobs["status"] == "Completed") & jobs["date"].notna()]
     by_app_id = jobs.set_index("job_id")["job_ref"].dropna().to_dict()
     taken: set[str] = set()
 
@@ -220,7 +220,7 @@ def link_invoices(invoices: pd.DataFrame, jobs: pd.DataFrame, log: IssueLog) -> 
                 SOURCE,
                 inv["row"],
                 inv["invoice_no"],
-                f"Linked to job {job['job_ref']} ({job['customer']}, {job['date']:%d/%m}) "
+                f"Linked to job {job['job_ref']} ({job['customer']}, {rules.day_text(job['date'], '%d/%m')}) "
                 "by customer, date and job type",
             )
 
@@ -271,7 +271,8 @@ def fill_job_types_from_invoices(jobs: pd.DataFrame, invoices: pd.DataFrame, log
                     job["source"],
                     job["row"],
                     job["job_ref"],
-                    f'Job for {job["customer"]} on {job["date"]:%d/%m} has no job type (notes: "{job["notes"]}")',
+                    f"Job for {job['customer']} on {rules.day_text(job['date'], '%d/%m')} has no job type "
+                    f'(notes: "{job["notes"]}")',
                 )
     return jobs
 
@@ -325,7 +326,7 @@ def flag_not_invoiced(jobs: pd.DataFrame, invoices: pd.DataFrame, log: IssueLog)
             job["source"],
             job["row"],
             job["job_ref"],
-            f"{job['job_type']} for {job['customer']} on {job['date']:%d/%m/%Y} "
+            f"{job['job_type']} for {job['customer']} on {rules.day_text(job['date'])} "
             f"was completed but never invoiced{guess}",
         )
     return jobs

@@ -101,10 +101,10 @@ def build_report(result: Result, month: str | None = None) -> Report:
     year, mon = map(int, month.split("-"))
     previous = _month_key(date(year, mon, 1) - timedelta(days=1))
 
-    jobs = result.jobs[result.jobs["status"] == "Completed"].copy()
+    jobs = result.jobs[(result.jobs["status"] == "Completed") & result.jobs["date"].notna()].copy()
     jobs["month"] = jobs["date"].map(_month_key)
     invoices = result.invoices.copy()
-    counted = invoices[(invoices["status"] != "Void") & ~invoices["held_for_review"]].copy()
+    counted = invoices[(invoices["status"] != "Void") & ~invoices["held_for_review"] & invoices["date"].notna()].copy()
     counted["month"] = counted["date"].map(_month_key)
     this_jobs = jobs[jobs["month"] == month]
     this_inv = counted[counted["month"] == month]
@@ -170,6 +170,8 @@ def build_report(result: Result, month: str | None = None) -> Report:
     unmatched = checks[checks["what"] == "Bank payments that match no invoice"]
 
     revenue = round(this_inv["net_eur"].sum(), 2)
+    period_revenue = revenue_by_customer.sum()
+    repeat_revenue = revenue_by_customer.reindex(list(repeaters), fill_value=0.0).sum()
     return Report(
         month=month,
         month_name=_month_name(month),
@@ -188,7 +190,7 @@ def build_report(result: Result, month: str | None = None) -> Report:
         returning_customers=len(served & before),
         repeat_customers=len(repeaters),
         customers_total=int(per_customer.size),
-        repeat_revenue_share=round(revenue_by_customer[list(repeaters)].sum() / revenue_by_customer.sum(), 4),
+        repeat_revenue_share=round(repeat_revenue / period_revenue, 4) if period_revenue else 0.0,
         top_repeat=top_repeat,
         unpaid=unpaid,
         unpaid_total=round(unpaid["owed_eur"].sum(), 2),

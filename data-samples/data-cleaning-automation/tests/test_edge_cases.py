@@ -1,0 +1,127 @@
+"""Inputs the committed data does not contain: unreadable dates, quiet months, payments with no likely invoice."""
+
+from __future__ import annotations
+
+import csv
+import dataclasses
+import shutil
+
+import pandas as pd
+import pytest
+
+from tidewell import config
+from tidewell.metrics import build_report
+from tidewell.pipeline import run, write_outputs
+from tidewell.report_excel import write_excel
+from tidewell.report_html import render
+
+
+def _edit_csv(path, key_col: str, key: str, changes: dict[str, str]) -> None:
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    hits = [r for r in rows if r[key_col] == key]
+    assert len(hits) == 1, (path.name, key)
+    hits[0].update(changes)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+@pytest.fixture(scope="module")
+def undated(raw_dir, truth, tmp_path_factory):
+    """The synthetic exports with a few dates nobody can read."""
+    raw = tmp_path_factory.mktemp("undated")
+    for name in config.RAW_FILES.values():
+        shutil.copy(raw_dir / name, raw / name)
+    # A completed job with no date and no job type, whose invoice does not quote its job ID.
+    _edit_csv(
+        raw / config.RAW_FILES["booking_app"],
+        "job_id",
+        "TW-2002",
+        {"scheduled_start": "TBC", "service_type": "", "notes": ""},
+    )
+    _edit_csv(raw / config.RAW_FILES["invoices"], "Invoice #", "INV-10172", {"Reference": ""})
+    # An unpaid euro invoice and a sterling invoice with no readable date.
+    _edit_csv(raw / config.RAW_FILES["invoices"], "Invoice #", "INV-10060", {"Date": "TBC"})
+    _edit_csv(raw / config.RAW_FILES["invoices"], "Invoice #", "INV-10109", {"Date": "TBC"})
+    # A payment quoting its invoice, and one that has to be matched on amount and name.
+    _edit_csv(raw / config.RAW_FILES["bank"], "Details", "CARD PAYMENT INV-10032", {"Date": "TBC"})
+    _edit_csv(raw / config.RAW_FILES["bank"], "Details", "TFR E DOYLE", {"Date": "TBC"})
+    return run(raw)
+
+
+def test_unreadable_dates_are_kept_and_flagged(undated):
+    job = undated.jobs.set_index("job_ref").loc["TW-2002"]
+    assert job["date"] is None
+    assert job["status"] == "Completed" and not job["invoiced"]
+    invoices = undated.invoices.set_index("invoice_no")
+    assert invoices.loc["INV-10060", "date"] is None and invoices.loc["INV-10060", "status"] == "Unpaid"
+    assert invoices.loc["INV-10032", "status"] == "Paid"
+
+    checks = undated.log.to_check()
+    assert (checks["what"] == "Dates that could not be read").sum() == 5
+    details = " ".join(checks["detail"])
+    assert "on an unreadable date was completed but never invoiced" in details
+    assert "on an unreadable date has no job type" in details
+    assert '("TFR E DOYLE") matches no invoice' in details
+
+
+def test_sterling_invoice_with_no_date_is_not_counted_as_euro(undated):
+    inv = undated.invoices.set_index("invoice_no").loc["INV-10109"]
+    assert inv["currency"] == "GBP"
+    assert pd.isna(inv["gross_eur"]) and pd.isna(inv["net_eur"])
+
+
+def test_reports_build_with_unreadable_dates(undated, tmp_path):
+    report = build_report(undated, "2026-11")
+    assert "INV-10060" in set(report.unpaid["invoice_no"])
+    undated_unpaid = report.unpaid[report.unpaid["invoice_no"] == "INV-10060"]
+    assert ">Unreadable<" in render(dataclasses.replace(report, unpaid=undated_unpaid), "report.xlsx")
+    write_excel(undated, report, tmp_path / "report.xlsx")
+    write_outputs(undated, tmp_path / "output")
+
+
+def test_repeat_customer_with_no_counted_invoice_counts_as_no_revenue(result):
+    full = build_report(result, "2026-11")
+    names = result.customers.set_index("name")["customer_id"]
+    customer = names[full.top_repeat.iloc[0]["name"]]
+    invoices = result.invoices.copy()
+    invoices.loc[invoices["customer_id"] == customer, "held_for_review"] = True
+    report = build_report(dataclasses.replace(result, invoices=invoices), "2026-11")
+
+    assert 0 < report.repeat_revenue_share < full.repeat_revenue_share
+    top = report.top_repeat.set_index("name")["revenue"]
+    assert top.get(full.top_repeat.iloc[0]["name"], 0) == 0
+
+
+def test_month_with_no_jobs_reports_zeros(result):
+    report = build_report(result, "2026-12")
+    assert report.jobs == 0 and report.customers_served == 0
+    assert "0 of 0 had used you before" in render(report, "report.xlsx")
+
+
+def _leak_sentence(report, details: list[str]) -> str:
+    unmatched = pd.DataFrame({"what": "Bank payments that match no invoice", "detail": details})
+    html = render(dataclasses.replace(report, unmatched_payments=unmatched), "report.xlsx")
+    start = html.index("bank payments match no invoice.</b>")
+    return html[start : html.index("</li>", start)]
+
+
+HINTED = "EUR 5.00 matches no invoice. Possibly INV-1 (same amount, still unpaid)."
+UNHINTED = "EUR 7.00 matches no invoice."
+
+
+@pytest.mark.parametrize(
+    ("details", "expected"),
+    [
+        ([HINTED] * 2, "Each has a likely invoice"),
+        (
+            [HINTED, UNHINTED],
+            "1 have a likely invoice listed; the other 1 need checking",
+        ),
+        ([UNHINTED] * 2, "None has an open invoice for the same amount"),
+    ],
+)
+def test_leak_text_only_claims_likely_invoices_that_exist(result, details, expected):
+    assert expected in _leak_sentence(build_report(result, "2026-11"), details)

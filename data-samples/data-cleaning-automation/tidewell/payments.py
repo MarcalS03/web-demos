@@ -75,13 +75,16 @@ def match_payments(bank: pd.DataFrame, invoices: pd.DataFrame, jobs: pd.DataFram
 
     # Pass 2: same amount, recent invoice, surname in the description.
     for i, p in bank[(bank["kind"] == "Customer payment") & bank["invoice_no"].isna()].iterrows():
-        open_inv = live[~live.index.isin(matched)]
-        window = open_inv[
-            (open_inv["currency"] == p["currency"])
-            & (open_inv["gross"].sub(p["amount"]).abs() < 0.005)
-            & (open_inv["date"] <= p["date"])
-            & (open_inv["date"] >= p["date"] - timedelta(days=90))
-        ]
+        open_inv = live[~live.index.isin(matched) & live["date"].notna()]
+        if p["date"] is None:
+            window = open_inv.iloc[0:0]
+        else:
+            window = open_inv[
+                (open_inv["currency"] == p["currency"])
+                & (open_inv["gross"].sub(p["amount"]).abs() < 0.005)
+                & (open_inv["date"] <= p["date"])
+                & (open_inv["date"] >= p["date"] - timedelta(days=90))
+            ]
         named = [
             n
             for n, inv in window.iterrows()
@@ -99,7 +102,7 @@ def match_payments(bank: pd.DataFrame, invoices: pd.DataFrame, jobs: pd.DataFram
                 SOURCE,
                 p["row"],
                 p["details"],
-                f'{p["currency"]} {p["amount"]:,.2f} on {p["date"]:%d/%m/%Y} ("{p["details"]}") '
+                f'{p["currency"]} {p["amount"]:,.2f} on {rules.day_text(p["date"])} ("{p["details"]}") '
                 f"matches no invoice.{hint}",
             )
 
@@ -125,7 +128,7 @@ def match_payments(bank: pd.DataFrame, invoices: pd.DataFrame, jobs: pd.DataFram
                     inv["row"],
                     number,
                     f"Shown as unpaid, but the bank received {p['currency']} {p['amount']:,.2f} "
-                    f"on {p['date']:%d/%m/%Y}",
+                    f"on {rules.day_text(p['date'])}",
                 )
             difference = round(p["amount"] - inv["gross"], 2)
             if difference and abs(difference) <= 0.02 and inv["gross_was_rebuilt"]:
@@ -149,7 +152,7 @@ def match_payments(bank: pd.DataFrame, invoices: pd.DataFrame, jobs: pd.DataFram
                     inv["row"],
                     number,
                     f"Invoice total {inv['currency']} {inv['gross']:,.2f}, but {p['currency']} {p['amount']:,.2f} "
-                    f"was paid on {p['date']:%d/%m/%Y}",
+                    f"was paid on {rules.day_text(p['date'])}",
                 )
         elif inv["status_given"] == "Paid":
             status.append("Paid")

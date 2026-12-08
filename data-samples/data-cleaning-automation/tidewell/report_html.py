@@ -213,7 +213,7 @@ def render(report: Report, excel_name: str) -> str:
             ),
             _kpi(
                 "Returning customers",
-                pct(report.returning_customers / report.customers_served),
+                pct(report.returning_customers / report.customers_served if report.customers_served else 0),
                 f"{report.returning_customers} of {report.customers_served} had used you before",
             ),
         ]
@@ -257,8 +257,8 @@ def render(report: Report, excel_name: str) -> str:
         [
             r.invoice_no,
             r.customer,
-            f"{r.date:%d %b}",
-            f"{int(r.days_overdue)} days" if r.days_overdue else "Not yet due",
+            f"{r.date:%d %b}" if r.date else "Unreadable",
+            f"{int(r.days_overdue)} days" if r.days_overdue > 0 else "Not yet due",
             eur(r.owed_eur, 2),
         ]
         for r in report.unpaid.head(8).itertuples()
@@ -283,10 +283,15 @@ def render(report: Report, excel_name: str) -> str:
             f"At typical prices that is {eur(report.not_invoiced_value)} incl. VAT not asked for{extra}.</li>"
         )
     if len(report.unmatched_payments):
-        leak_items.append(
-            f"<li><b>{len(report.unmatched_payments)} bank payments match no invoice.</b> "
-            "Each has a likely invoice listed, so nobody gets chased for a bill they have paid.</li>"
-        )
+        count = len(report.unmatched_payments)
+        hinted = int(report.unmatched_payments["detail"].str.contains("Possibly").sum())
+        if hinted == count:
+            hint = "Each has a likely invoice listed, so nobody gets chased for a bill they have paid."
+        elif hinted:
+            hint = f"{hinted} have a likely invoice listed; the other {count - hinted} need checking with the bank."
+        else:
+            hint = "None has an open invoice for the same amount, so each needs checking with the bank."
+        leak_items.append(f"<li><b>{count} bank payments match no invoice.</b> {hint}</li>")
     if len(report.held):
         h = report.held.iloc[0]
         leak_items.append(

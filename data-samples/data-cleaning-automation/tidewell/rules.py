@@ -222,11 +222,18 @@ def reconcile_amounts(net: float | None, vat: float | None, gross: float | None,
     return None
 
 
-def to_eur(amount: float, currency: str, on: date) -> float:
-    """Convert an amount to euro at the business's rate for that month."""
+def day_text(day: date | None, fmt: str = "%d/%m/%Y") -> str:
+    """A date for a message, or "an unreadable date" when it could not be read."""
+    return f"{day:{fmt}}" if day else "an unreadable date"
+
+
+def to_eur(amount: float, currency: str, on: date | None) -> float | None:
+    """Convert an amount to euro at the business's rate for that month (None if the date is unknown)."""
     if currency == "EUR":
         return amount
     if currency == "GBP":
+        if on is None:
+            return None
         return round(amount * config.EUR_PER_GBP[f"{on.year}-{on.month:02d}"], 2)
     raise ValueError(f"Unknown currency: {currency}")
 
