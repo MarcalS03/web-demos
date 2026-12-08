@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel sales dashboard: Saltmarsh Café &amp; Kitchen (sample) - Marcal Soteras</title>
+  <meta name="description" content="Data analysis sample: a year of messy café till exports cleaned in Python and turned into an Excel dashboard with KPIs, native charts and clear recommendations. Fictional business, synthetic data.">
+  <link rel="canonical" href="https://marcals03.github.io/web-demos/data-samples/excel-sales-dashboard/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel sales dashboard: from messy till exports to clear answers">
+  <meta property="og:description" content="A sample data analysis for a fictional Dundalk café: cleaning, KPIs, charts and what the owner should do.">
+  <meta property="og:url" content="https://marcals03.github.io/web-demos/data-samples/excel-sales-dashboard/">
+  <link rel="icon" href="../../hub/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="preview/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="preview/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="preview/preview.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the dashboard</a>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__back" href="../../#data">&larr; All samples</a>
+      <p class="top__tag">Data analysis sample · Excel</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="title">
+      <div class="intro__text">
+      <p class="eyebrow">Saltmarsh Café &amp; Kitchen · Dundalk</p>
+      <h1 id="title">A year of messy till exports, turned into <em>one clear dashboard</em></h1>
+      <p class="lede">The owner had twelve monthly CSV files from two different tills and one question: what sells, when are we busy, and are the Thursday to Saturday suppers worth it?
+        I cleaned the data in Python and built an Excel workbook with a one-page dashboard, the tables behind it and a full cleaning log.
+        This page mirrors the workbook's Dashboard sheet.</p>
+      <div class="intro__actions">
+        <a class="btn" href="saltmarsh-sales-dashboard-2025.xlsx" download>Download the Excel workbook <span>(.xlsx, 5 MB)</span></a>
+        <a class="btn btn--ghost" href="https://github.com/MarcalS03/web-demos/tree/main/data-samples/excel-sales-dashboard">See the Python code</a>
+      </div>
+      <p class="notice"><strong>Fictional business, synthetic data.</strong> Saltmarsh Café &amp; Kitchen is made up, and every receipt was generated with a fixed random seed for this portfolio sample. It is not client data.</p>
+      </div>
+      <aside class="inside" aria-labelledby="inside-title">
+        <h2 id="inside-title">Inside the workbook</h2>
+        <dl>
+          <div><dt>6</dt><dd>sheets: read me, dashboard, summary tables, clean data, raw data and a cleaning log</dd></div>
+          <div><dt>5</dt><dd>native Excel charts plus a heat map, on one printable page</dd></div>
+          <div><dt id="inside-rows">53k</dt><dd>sales lines cleaned from 12 exports and 2 different tills</dd></div>
+          <div><dt>5</dt><dd>clear actions for the owner, each backed by a number</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="dash wrap" aria-labelledby="dash-title">
+      <div class="dash__head">
+        <h2 id="dash-title">Saltmarsh Café &amp; Kitchen · Sales dashboard 2025</h2>
+        <p id="dash-sub"></p>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid grid--month">
+        <figure class="panel">
+          <figcaption>Net sales by month (bars) and change on the previous month (line)</figcaption>
+          <div class="chart" id="chart-month" role="img"></div>
+        </figure>
+        <figure class="panel">
+          <figcaption>Sales by menu</figcaption>
+          <div class="chart" id="chart-menu" role="img"></div>
+        </figure>
+      </div>
+
+      <div class="grid grid--three">
+        <figure class="panel">
+          <figcaption>Top 10 products by net sales</figcaption>
+          <div class="chart chart--tall" id="chart-products" role="img"></div>
+        </figure>
+        <figure class="panel">
+          <figcaption>Average sales per trading day, by weekday</figcaption>
+          <div class="chart chart--tall" id="chart-weekday" role="img"></div>
+        </figure>
+        <figure class="panel">
+          <figcaption>Orders by hour of the day</figcaption>
+          <div class="chart chart--tall" id="chart-hour" role="img"></div>
+        </figure>
+      </div>
+
+      <div class="grid grid--heat">
+        <figure class="panel">
+          <figcaption>When it's busy: average orders per hour <span>(darker = busier; a dot = closed)</span></figcaption>
+          <div class="heat-scroll"><table class="heat" id="heat"></table></div>
+        </figure>
+        <figure class="panel">
+          <figcaption>Daytime vs supper</figcaption>
+          <table class="split" id="split"></table>
+        </figure>
+      </div>
+
+      <section class="findings" aria-labelledby="findings-title">
+        <h3 id="findings-title">What the owner should do</h3>
+        <ol id="findings"></ol>
+      </section>
+      <p class="quality" id="quality"></p>
+    </section>
+
+    <section class="clean wrap" aria-labelledby="clean-title">
+      <p class="eyebrow">Behind the dashboard</p>
+      <h2 id="clean-title">Before: what the till exports really looked like</h2>
+      <p class="lede">Real lines from the raw files, one for each kind of problem the cleaning step had to fix.
+        The till changed on 1 July 2025, so the files come in two layouts with different column names, product names, number formats and dates.</p>
+      <div class="table-scroll"><table class="raw" id="raw"></table></div>
+      <p class="quality">Each till names its columns differently; they are shown here under common headings. Quotes mark text with stray spaces.</p>
+      <div class="grid grid--clean">
+        <div class="panel">
+          <h3>Cleaning log</h3>
+          <table class="log" id="log"></table>
+        </div>
+        <div class="panel">
+          <h3>How it was built</h3>
+          <ul class="steps">
+            <li><b>Generate.</b> A seeded Python script invents a believable year: seasons, weekdays, breakfast and lunch rushes, bank holidays and a menu that matches the café's website, then writes it out as messy till exports.</li>
+            <li><b>Clean.</b> pandas reads each file with its own layout and date format (never guessed), matches every product name to the menu, and removes blank, footer, test and duplicate rows. Unknown names stop the build.</li>
+            <li><b>Check.</b> The clean data must equal the generator's ground truth row for row, and every summary table must add up to the same total. An automated test suite runs on every change.</li>
+            <li><b>Build.</b> openpyxl writes the workbook with native Excel charts, a heat map from conditional formatting and a print-ready dashboard page.</li>
+          </ul>
+          <p class="tools"><span>Python</span><span>pandas</span><span>openpyxl</span><span>pytest</span><span>Excel</span><span>Plotly</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>A portfolio sample by Marcal Soteras, data analyst in Dundalk. <a href="../../#data">More data analysis samples</a> · <a href="../../restaurant/">The Saltmarsh website demo</a></p>
+      <p>Saltmarsh Café &amp; Kitchen is a fictional business and all figures on this page are synthetic.</p>
+    </div>
+  </footer>
+
+  <script src="preview/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js" integrity="sha384-wQ3lfCxuvLfhHGiSdHF5+e3NZ1zNwEMd8/nII+K7VKChF9llO/OwOcn/aVRkB7az" crossorigin="anonymous"></script>
+  <script src="preview/preview.js"></script>
+</body>
+</html>

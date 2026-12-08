@@ -1,0 +1,9 @@
+# Local virtual environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# build.py writes all twelve raw exports here; only two are kept in git as browsable samples.
+data/raw/*.csv
+!data/raw/saltmarsh-till-2025-03.csv
+!data/raw/saltmarsh-till-2025-09.csv

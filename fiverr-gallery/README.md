@@ -61,3 +61,21 @@ If chrome-devtools-axi cannot find Chrome, set `CHROME_DEVTOOLS_AXI_EXECUTABLE_P
 The script checks that every image comes out at exactly the expected size.
 
 To use a different screenshot, replace the file in `shots/` (keep the name and size) and run `render.sh`.
+
+## Data analysis gig
+
+Gallery images for the second gig, "I will analyze your data and build clear dashboards in Excel, Power BI or Python", live in `data/`.
+They reuse the website set's caption style (Manrope, accent word, eyebrow) so both gigs read as one seller's work.
+
+### Excel sales dashboard
+
+![Excel sales dashboard gallery image](data/excel-sales-dashboard.png)
+
+`data/excel-sales-dashboard.png` shows the dashboard from the sample's web preview, which mirrors the workbook's Dashboard sheet, in a plain browser window beside a "Before" card of real raw till lines, one per kind of problem the cleaning fixed.
+The card leaves out the price columns, so the only euro figures are the dashboard's own sales totals.
+
+| Path | What it is |
+| --- | --- |
+| `data/excel-sales-dashboard.html` | The composition, drawn at 1280x769. The raw lines and counts come from `data-samples/excel-sales-dashboard/preview/data.js`, so they always match the build. |
+| `data/render-excel-sales-dashboard.sh` | Serves the repository locally and screenshots the composition with headless Chrome (set `CHROME` if it is not on `PATH`). |
+| `data/shots/excel-sales-dashboard-preview.png` | The dashboard section of the sample's web preview at 1280px wide, taken in headless Chrome. It is the same image as `data-samples/excel-sales-dashboard/screenshots/dashboard-web-preview.png`. Re-take it if the build changes. |

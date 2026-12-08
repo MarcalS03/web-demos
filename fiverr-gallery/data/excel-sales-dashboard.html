@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex">
+<title>Fiverr gallery composition: Excel sales dashboard</title>
+<!--
+  Composes the 1280x769 Fiverr gallery image for the Excel sales dashboard sample:
+  the dashboard from the sample's web preview (a headless Chrome screenshot, not Excel) in a
+  plain browser window, and a card of real raw till lines beside it, under the same caption style as the website set.
+  render-excel-sales-dashboard.sh opens this page at 1280x769 and screenshots it.
+  The raw lines come from the sample's own preview data, so they always match the build.
+-->
+<style>
+  @font-face {
+    font-family: "Manrope";
+    src: url("../../hub/fonts/manrope-latin-var.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+
+  :root {
+    --bg: #f6f1e8; --tint: #dfe9e4; --ink: #1d2b2a; --soft: #46524f; --accent: #2f5d55;
+    --coral: #b4472f; --coral-tint: #fbe9e4; --shadow: rgba(29, 43, 42, 0.42);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 769px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wash { position: absolute; left: -110px; top: 330px; width: 1500px; height: 1500px; border-radius: 50%; background: var(--tint); }
+
+  /* ---------- Caption (same metrics as ../compose.html) ---------- */
+  .caption { position: absolute; left: 64px; right: 64px; top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+  .title { font-size: 66px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .title em { font-style: normal; color: var(--accent); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: currentColor; }
+
+  /* ---------- Browser window ---------- */
+  .sheet {
+    position: absolute; left: 64px; top: 146px; width: 880px; height: 584px;
+    border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 60px -24px var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    display: flex; flex-direction: column;
+  }
+  .sheet__bar { flex: none; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #f1f2f4; border-bottom: 1px solid #e2e4e8; }
+  .sheet__bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .sheet__bar i:nth-child(1) { background: #ec6a5e; }
+  .sheet__bar i:nth-child(2) { background: #f4bf4f; }
+  .sheet__bar i:nth-child(3) { background: #61c554; }
+  .sheet__address { margin-left: 14px; flex: 1; height: 20px; border-radius: 10px; background: #fff; border: 1px solid #e2e4e8; }
+  .sheet__view { flex: 1; overflow: hidden; background: #f6f1e8; }
+  .sheet__view img { display: block; width: 100%; }
+
+  /* ---------- Before card ---------- */
+  .arrow {
+    position: absolute; left: 920px; top: 404px; z-index: 2;
+    width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px -10px rgba(29, 43, 42, 0.6);
+  }
+  .arrow svg { width: 24px; height: 24px; }
+  .before {
+    position: absolute; left: 968px; top: 176px; width: 248px;
+    border-radius: 16px; overflow: hidden; background: #fff;
+    box-shadow: 0 36px 60px -22px var(--shadow), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+  .before header { background: var(--coral); color: #fff; padding: 12px 16px 11px; }
+  .before header b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .before header small { display: block; font-size: 12px; font-weight: 600; opacity: 0.92; }
+  .row { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 8px; padding: 7px 14px; border-bottom: 1px solid #eceff1; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 11.5px; line-height: 1.3; }
+  .row span { overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  .row em { grid-column: 1 / -1; font-family: "Manrope", sans-serif; font-style: normal; font-size: 11px; font-weight: 800; color: var(--coral); }
+  .row.blank { background: var(--coral-tint); }
+  .before footer { padding: 11px 16px 13px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+
+  <div class="caption">
+    <h1 class="title">Excel sales <em>dashboard</em></h1>
+    <p class="eyebrow">Messy till data, cleaned</p>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet__bar" aria-hidden="true"><i></i><i></i><i></i><span class="sheet__address"></span></div>
+    <div class="sheet__view"><img src="shots/excel-sales-dashboard-preview.png" alt=""></div>
+  </div>
+
+  <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></div>
+
+  <div class="before">
+    <header><b>Before</b><small>12 raw till exports, 2 tills</small></header>
+    <div id="rows"></div>
+    <footer id="stats"></footer>
+  </div>
+
+  <script src="../../data-samples/excel-sales-dashboard/preview/data.js"></script>
+  <script>
+    // Real raw lines, one per kind of problem. Prices are left out: Fiverr gallery images
+    // must not show prices, and the problems read clearly without them.
+    const D = window.SALES_DATA;
+    const wanted = ["Product name fixed", "Duplicate row", "Blank row", "Till test line", "Refund", "Re-saved date", "TOTAL footer"];
+    const label = { "Product name fixed": "messy name", "Duplicate row": "duplicate", "Blank row": "blank row",
+                    "Till test line": "test line", "Refund": "refund", "Re-saved date": "date format", "TOTAL footer": "footer row" };
+    const rows = document.getElementById("rows");
+    for (const issue of wanted) {
+      const r = D.cleaning.raw_sample.find((s) => s.issues.includes(issue));
+      if (!r) continue;
+      const [receipt, date, , item, qty] = r.cells;
+      const row = document.createElement("div");
+      row.className = "row" + (issue === "Blank row" ? " blank" : "");
+      const show = (t) => (/^\s|\s$|\s\s/.test(t) ? `"${t}"` : t);
+      const left = issue === "TOTAL footer" ? receipt : date;
+      const right = issue === "TOTAL footer" ? "" : (qty && qty.startsWith("-") ? `${show(item)} ${qty}` : show(item));
+      for (const text of [left || " ", right || " "]) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        row.append(span);
+      }
+      const em = document.createElement("em");
+      em.textContent = label[issue];
+      row.append(em);
+      rows.append(row);
+    }
+    const count = (prefix) => D.cleaning.log.find(([s]) => s.startsWith(prefix))[1].toLocaleString("en-IE");
+    document.getElementById("stats").textContent =
+      `${count("Raw rows read")} raw rows · ${count("Duplicate rows")} duplicates · ${count("Misspelt")} messy names fixed`;
+
+    Promise.all([document.fonts.load('800 66px "Manrope"'), ...[...document.images].map((img) => img.decode())])
+      .then(() => { document.body.dataset.ready = "true"; });
+  </script>
+</body>
+</html>
