@@ -52,6 +52,8 @@ class Report:
     top_repeat: pd.DataFrame  # name, jobs, revenue
     unpaid: pd.DataFrame  # one row per unpaid invoice, most overdue first
     unpaid_total: float
+    unpaid_unconverted_gbp: float  # unpaid sterling with no readable date, so no euro amount
+    unpaid_unconverted_count: int
     ageing: pd.DataFrame  # bucket, invoices, amount
     not_invoiced: pd.DataFrame
     not_invoiced_value: float
@@ -162,6 +164,7 @@ def build_report(result: Result, month: str | None = None) -> Report:
     unpaid["owed_eur"] = unpaid["gross_eur"]
     unpaid["bucket"] = unpaid["days_overdue"].map(_bucket)
     unpaid = unpaid.sort_values(["days_overdue", "owed_eur"], ascending=False).reset_index(drop=True)
+    unconverted = unpaid[(unpaid["currency"] == "GBP") & unpaid["date"].isna() & unpaid["gross"].notna()]
     buckets = ["Not yet due", "1-30 days overdue", "31-60 days overdue", "Over 60 days overdue"]
     ageing = pd.DataFrame({"bucket": buckets})
     ageing["invoices"] = ageing["bucket"].map(unpaid["bucket"].value_counts()).fillna(0).astype(int)
@@ -197,6 +200,8 @@ def build_report(result: Result, month: str | None = None) -> Report:
         top_repeat=top_repeat,
         unpaid=unpaid,
         unpaid_total=round(unpaid["owed_eur"].sum(), 2),
+        unpaid_unconverted_gbp=round(float(unconverted["gross"].sum()), 2),
+        unpaid_unconverted_count=len(unconverted),
         ageing=ageing,
         not_invoiced=not_invoiced,
         not_invoiced_value=round(float(not_invoiced["estimated_value_eur"].fillna(0).sum()), 2),
@@ -204,6 +209,14 @@ def build_report(result: Result, month: str | None = None) -> Report:
         unmatched_payments=unmatched,
         quality=data_quality(result),
     )
+
+
+def unconverted_note(report: Report) -> str:
+    """The unpaid sterling the euro total leaves out, e.g. "£250.00 on 1 invoice with no readable date"."""
+    if not report.unpaid_unconverted_count:
+        return ""
+    count = report.unpaid_unconverted_count
+    return f"£{report.unpaid_unconverted_gbp:,.2f} on {count} invoice{'s' if count != 1 else ''} with no readable date"
 
 
 def _bucket(days) -> str:

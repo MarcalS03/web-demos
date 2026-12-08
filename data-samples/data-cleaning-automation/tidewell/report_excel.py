@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from . import config
-from .metrics import Report
+from .metrics import Report, unconverted_note
 from .pipeline import Result, tidy_tables
 from .xlsx import make_reproducible
 
@@ -141,7 +141,11 @@ def summary_sheet(wb: Workbook, report: Report) -> None:
         f"€{report.revenue_previous:,.0f} in {report.previous_name.split()[0]}",
     )
     _kpi(ws, 3, "Average invoice", report.average_invoice, EUR_FORMAT, f"{report.invoices_issued} invoices issued")
-    _kpi(ws, 4, "Owed to you (incl. VAT)", report.unpaid_total, EUR_WHOLE, f"{len(report.unpaid)} unpaid invoices")
+    count = len(report.unpaid)
+    owed_note = f"{count} unpaid invoice{'s' if count != 1 else ''}"
+    if report.unpaid_unconverted_count:
+        owed_note += f", plus {unconverted_note(report)}"
+    _kpi(ws, 4, "Owed to you (incl. VAT)", report.unpaid_total, EUR_WHOLE, owed_note)
     _kpi(
         ws,
         5,
@@ -259,7 +263,13 @@ def unpaid_sheet(wb: Workbook, report: Report) -> None:
         ws,
         "Who still owes you",
         f"Unpaid invoices on {report.export_date:%d/%m/%Y}, most overdue first. "
-        f"Amounts include VAT. Payment terms: {config.PAYMENT_TERMS_DAYS} days.",
+        f"Amounts include VAT. Payment terms: {config.PAYMENT_TERMS_DAYS} days."
+        + (
+            f" The euro total does not include {unconverted_note(report)}, "
+            "as sterling cannot be converted without a date."
+            if report.unpaid_unconverted_count
+            else ""
+        ),
     )
     df = report.unpaid[
         [

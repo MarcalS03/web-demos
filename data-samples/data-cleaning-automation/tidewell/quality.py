@@ -42,6 +42,7 @@ REVIEW_LABELS = {
     "unknown_job_type": "Jobs whose type could not be worked out",
     "unlinked_invoice": "Invoices that match no job",
     "date_unreadable": "Dates that could not be read",
+    "gbp_undated": "Sterling invoices with no readable date: not in the euro total",
     "town_unknown": "Addresses with no town or Eircode",
 }
 

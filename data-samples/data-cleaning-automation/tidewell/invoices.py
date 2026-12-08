@@ -117,6 +117,14 @@ def clean_invoices(raw: pd.DataFrame, log: IssueLog) -> pd.DataFrame:
                 f"£{amounts.gross:,.2f} converted to €{rec['gross_eur']:,.2f} at {rate_fx} (Newry job)",
             )
         else:
+            if currency == "GBP" and amounts:
+                log.review(
+                    "gbp_undated",
+                    SOURCE,
+                    row,
+                    number,
+                    f"£{amounts.gross:,.2f} cannot be converted to euro without a date, not in euro totals",
+                )
             rec["net_eur"] = amounts.net if amounts and currency == "EUR" else None
             rec["gross_eur"] = amounts.gross if amounts and currency == "EUR" else None
 

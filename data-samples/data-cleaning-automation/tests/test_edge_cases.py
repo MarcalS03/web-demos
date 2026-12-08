@@ -97,6 +97,33 @@ def test_reports_build_with_unreadable_dates(undated, tmp_path):
     write_outputs(undated, tmp_path / "output")
 
 
+def test_undated_sterling_is_reported_beside_the_euro_total_and_flagged(undated, tmp_path):
+    report = build_report(undated, "2026-11")
+    gross = undated.invoices.set_index("invoice_no").loc["INV-10109", "gross"]
+    euro_only = report.unpaid.loc[report.unpaid["invoice_no"] != "INV-10109", "owed_eur"].sum()
+    assert report.unpaid_total == pytest.approx(euro_only, abs=0.01)
+    assert (report.unpaid_unconverted_count, report.unpaid_unconverted_gbp) == (1, pytest.approx(gross))
+    note = f"£{gross:,.2f} on 1 invoice with no readable date"
+
+    html = render(report, "report.xlsx")
+    assert f"overdue, plus {note}" in html
+    assert f"The euro total does not include {note}, as sterling cannot be converted without a date." in html
+
+    path = write_excel(undated, report, tmp_path / "report.xlsx")
+    summary = pd.read_excel(path, sheet_name="Summary", header=None)
+    assert summary.isin([f"{len(report.unpaid)} unpaid invoices, plus {note}"]).any().any()
+    unpaid = pd.read_excel(path, sheet_name="Unpaid invoices", header=None)
+    assert unpaid.iloc[:3, 0].astype(str).str.contains(f"The euro total does not include {note}").any()
+
+    label = "Sterling invoices with no readable date: not in the euro total"
+    checks = undated.log.to_check()
+    assert checks.loc[checks["what"] == label, "record"].tolist() == ["INV-10109"]
+    issues = pd.read_excel(path, sheet_name="Issues to check", header=3)
+    assert issues.loc[issues["What"] == label, "Record"].tolist() == ["INV-10109"]
+    review = report.quality["review_table"]
+    assert review.loc[review["what"] == label, "count"].tolist() == [1]
+
+
 def test_repeat_customer_with_no_counted_invoice_counts_as_no_revenue(result):
     full = build_report(result, "2026-11")
     names = result.customers.set_index("name")["customer_id"]

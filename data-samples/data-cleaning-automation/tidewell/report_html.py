@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 
 from . import config
-from .metrics import DATE_UNKNOWN, Report
+from .metrics import DATE_UNKNOWN, Report, unconverted_note
 
 NAVY = "#13315c"
 ACCENT = "#cc4a0a"
@@ -214,7 +214,8 @@ def render(report: Report, excel_name: str) -> str:
             _kpi(
                 "Owed to you",
                 eur_short(report.unpaid_total),
-                f"{len(report.unpaid)} unpaid invoices, {len(overdue)} overdue",
+                f"{plural(len(report.unpaid), 'unpaid invoice', 'unpaid invoices')}, {len(overdue)} overdue"
+                + (f", plus {unconverted_note(report)}" if report.unpaid_unconverted_count else ""),
                 "warn",
             ),
             _kpi(
@@ -262,7 +263,13 @@ def render(report: Report, excel_name: str) -> str:
     undated = int((report.unpaid["bucket"] == DATE_UNKNOWN).sum())
     undated_note = (
         f'<p class="muted">{plural(undated, "unpaid invoice has", "unpaid invoices have")} no readable date, '
-        "so the ages above leave them out.</p>"
+        "so the ages above leave them out."
+        + (
+            f" The euro total does not include {unconverted_note(report)}, as sterling cannot be converted without a date."
+            if report.unpaid_unconverted_count
+            else ""
+        )
+        + "</p>"
         if undated
         else ""
     )
