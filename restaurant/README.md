@@ -6,7 +6,7 @@ It is a portfolio demo that shows what a small food business can get: a menu, op
 > Saltmarsh is not a real business.
 > The address (12 Marsh Row), phone number (042 000 0000) and email (saltmarsh@example.com) are placeholders, and the booking form does not send anything.
 
-**Live demo:** <https://marcals03.github.io/web-demos/restaurant/>
+**Live demo:** <https://soterasdigital.com/restaurant/>
 
 ![Desktop hero of the Saltmarsh site](screenshots/01-hero-desktop.png)
 

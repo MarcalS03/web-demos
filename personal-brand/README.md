@@ -3,7 +3,7 @@
 A design-led website for **Fernlight Studio**, a fictional wedding, family and brand photographer based on the Cooley Peninsula in Co. Louth, Ireland.
 It is one of three demo sites in this repo that show what a small business can get from a freelance web developer.
 
-**Live demo:** https://marcals03.github.io/web-demos/personal-brand/
+**Live demo:** https://soterasdigital.com/personal-brand/
 
 > Fernlight Studio, Saorla Keane, her clients and their reviews are all made up.
 > The phone number (+353 42 000 0000) and email (hello@example.com) are placeholders, and the forms do not send anything.

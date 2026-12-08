@@ -3,7 +3,7 @@
 An interactive dashboard on official Irish retail figures, built with a reproducible Python pipeline.
 It is one of three data analysis samples in this portfolio, and the only one on real public data.
 
-**Live dashboard:** https://marcals03.github.io/web-demos/data-samples/public-data-dashboard/
+**Live dashboard:** https://soterasdigital.com/data-samples/public-data-dashboard/
 
 ![The dashboard on desktop](screenshots/desktop.png)
 

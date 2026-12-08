@@ -5,7 +5,7 @@ It is the freelance web development and data analysis business of Marcal Soteras
 This repository is its website, with every demo site and data sample it links to.
 Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for free on GitHub Pages.
 
-**Live site:** https://marcals03.github.io/web-demos/
+**Live site:** https://soterasdigital.com/
 
 ![The Soteras Digital site at 1280x769](hub/screenshots/desktop-1280x769.png)
 
@@ -27,6 +27,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | Path | What it is |
 | --- | --- |
 | `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and contact. |
+| `privacy.html` | Privacy notice: what details are held for one-off outreach emails, where they came from and how to object. Linked from the site footer. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, demo site cards and data samples. |
 | `hub/img/` | Logo (`logo.svg`), favicon, the 1200x630 share image (`og-image.png`) and the card thumbnails. |
@@ -42,7 +43,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `fiverr-gallery/` | Fiverr gig gallery images: the three website gig images with the page and script that render them, and the data gig images in `data/`. |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
 
-Each demo site and data sample lives in its own folder with its own `index.html`, so it is served at `https://marcals03.github.io/web-demos/<folder>/`.
+Each demo site and data sample lives in its own folder with its own `index.html`, so it is served at `https://soterasdigital.com/<folder>/`.
 
 ## Preview locally
 
@@ -61,8 +62,8 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the page.
-  `email` is the one place for the work email.
-  A value stays empty until a real one exists, and its buttons then point to the contact section (an empty email also makes the email button read "Email me").
+  `email` is the one place for the work email, used by the contact section and the privacy notice (`privacy.html` also repeats it in its static markup so it shows without JavaScript; keep the two in sync).
+  An empty value makes its buttons point to the contact section (an empty email also makes the email button read "Email me").
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
 - `samples` holds one entry per data analysis sample: name, summary, data source note, tools, live link, case study link and thumbnail.
@@ -75,8 +76,8 @@ Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of 
 
 ## Custom domain
 
-Every link inside the site is relative, so the same files work at the current GitHub Pages address and at the root of a custom domain.
-When the site moves to its own domain, update the absolute addresses in the `<head>` of `index.html` (canonical link, Open Graph tags and JSON-LD) to the new one.
+The site is served at https://soterasdigital.com/, set as the custom domain in the repository's GitHub Pages settings; the old GitHub Pages address redirects there.
+Every link inside the site is relative, while the canonical links, Open Graph tags and JSON-LD in each page's `<head>` use absolute https://soterasdigital.com/ addresses.
 
 ## Deployment
 
