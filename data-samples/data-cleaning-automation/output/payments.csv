@@ -1,0 +1,356 @@
+date,details,amount,currency,kind,invoice_no,match_method,source_row
+2026-06-01,CARD PAYMENT INV-10022,120.00,EUR,Customer payment,INV-10022,Invoice number in description,2
+2026-06-02,TFR N CONNOLLY INV10027,120.00,EUR,Customer payment,INV-10027,Invoice number in description,3
+2026-06-03,CARD PAYMENT INV-10032,120.00,EUR,Customer payment,INV-10032,Invoice number in description,4
+2026-06-04,CARD PAYMENT INV-10036,140.00,EUR,Customer payment,INV-10036,Invoice number in description,5
+2026-06-07,SEPA CREDIT J MCCANN REF INV 10025,140.00,EUR,Customer payment,INV-10025,Invoice number in description,6
+2026-06-08,TFR D MOORE INV10035,120.00,EUR,Customer payment,INV-10035,Invoice number in description,7
+2026-06-09,CARD PAYMENT INV-10033,305.00,EUR,Customer payment,INV-10033,Invoice number in description,8
+2026-06-09,SEPA CREDIT M MACKIN REF INV 10041,120.00,EUR,Customer payment,INV-10041,Invoice number in description,9
+2026-06-09,SEPA CREDIT J MCARDLE REF INV 10042,95.00,EUR,Customer payment,INV-10042,Invoice number in description,10
+2026-06-10,TFR B SMYTH INV10024,1010.00,EUR,Customer payment,INV-10024,Invoice number in description,11
+2026-06-10,CARD PAYMENT INV-10029,435.00,EUR,Customer payment,INV-10029,Invoice number in description,12
+2026-06-10,BOI N MCKENNA,120.00,EUR,Customer payment,INV-10045,Amount and name,13
+2026-06-12,TFR S MULLIGAN,540.00,EUR,Customer payment,INV-10034,Amount and name,14
+2026-06-12,CARD PAYMENT INV-10047,120.00,EUR,Customer payment,INV-10047,Invoice number in description,15
+2026-06-12,TFR S MULLIGAN INV10048,185.00,EUR,Customer payment,INV-10048,Invoice number in description,16
+2026-06-12,MOORE 10050,120.00,EUR,Customer payment,INV-10050,Invoice number in description,17
+2026-06-12,TFR E DOYLE,120.00,EUR,Customer payment,INV-10052,Amount and name,18
+2026-06-12,HUGHES 10053,140.00,EUR,Customer payment,INV-10053,Invoice number in description,19
+2026-06-13,CARD PAYMENT INV-10028,1250.00,EUR,Customer payment,INV-10028,Invoice number in description,20
+2026-06-13,MACKIN PLUMBING,2500.00,EUR,Customer payment,INV-10038,Amount and name,21
+2026-06-14,MCARDLE PLUMBING,190.00,EUR,Customer payment,INV-10021,Amount and name,22
+2026-06-14,HARBOUR 10023,3650.00,EUR,Customer payment,INV-10023,Invoice number in description,23
+2026-06-15,MCCANN 10054,120.00,EUR,Customer payment,INV-10054,Invoice number in description,24
+2026-06-16,TFR L BYRNE INV10039,120.00,EUR,Customer payment,INV-10039,Invoice number in description,25
+2026-06-16,HANRATTY PLUMBING,275.00,EUR,Customer payment,INV-10058,Amount and name,26
+2026-06-18,CARD PAYMENT INV-10046,105.00,EUR,Customer payment,INV-10046,Invoice number in description,27
+2026-06-19,SEPA CREDIT F CARROLL REF INV 10043,3450.00,EUR,Customer payment,INV-10043,Invoice number in description,28
+2026-06-19,MATTHEWS 10056,265.00,EUR,Customer payment,INV-10056,Invoice number in description,29
+2026-06-19,CARD PAYMENT INV-10062,120.00,EUR,Customer payment,INV-10062,Invoice number in description,30
+2026-06-20,CARD PAYMENT INV-10063,95.00,EUR,Customer payment,INV-10063,Invoice number in description,31
+2026-06-21,SEPA CREDIT H HARBOUR REF INV 10049,280.00,EUR,Customer payment,INV-10049,Invoice number in description,32
+2026-06-22,CARD PAYMENT INV-10040,470.00,EUR,Customer payment,INV-10040,Invoice number in description,33
+2026-06-22,SEPA CREDIT R DUFFY REF INV 10055,105.00,EUR,Customer payment,INV-10055,Invoice number in description,34
+2026-06-22,SEPA CREDIT F KAVANAGH REF INV 10057,3450.00,EUR,Customer payment,INV-10057,Invoice number in description,35
+2026-06-23,SEPA CREDIT F HANRATTY REF INV 10030,405.00,EUR,Customer payment,INV-10030,Invoice number in description,36
+2026-06-23,TFR C DUFFY INV10059,1125.00,EUR,Customer payment,INV-10059,Invoice number in description,37
+2026-06-27,CARD PAYMENT INV-10071,140.00,EUR,Customer payment,INV-10071,Invoice number in description,38
+2026-06-29,TFR M DUFFY INV10070,2450.00,EUR,Customer payment,INV-10070,Invoice number in description,39
+2026-06-30,TFR J MURPHY,105.00,GBP,Customer payment,INV-10037,Amount and name,40
+2026-06-30,MCMAHON 10073,185.00,EUR,Customer payment,INV-10073,Invoice number in description,41
+2026-07-03,SEPA CREDIT H HARBOUR REF INV 10077,120.00,EUR,Customer payment,INV-10077,Invoice number in description,42
+2026-07-04,SEPA CREDIT B WALSH REF INV 10068,120.00,EUR,Customer payment,INV-10068,Invoice number in description,43
+2026-07-05,MCARDLE PLUMBING,540.00,EUR,Customer payment,INV-10064,Amount and name,44
+2026-07-06,CALLAN 10031,90.00,EUR,Customer payment,INV-10031,Invoice number in description,45
+2026-07-07,SEPA CREDIT D DUNNE REF INV 10076,395.00,EUR,Customer payment,INV-10076,Invoice number in description,46
+2026-07-08,CARD PAYMENT INV-10081,140.00,EUR,Customer payment,INV-10081,Invoice number in description,47
+2026-07-08,CARD PAYMENT INV-10085,120.00,EUR,Customer payment,INV-10085,Invoice number in description,48
+2026-07-09,TFR P HUGHES,2550.00,EUR,Customer payment,INV-10051,Amount and name,49
+2026-07-09,BYRNE 10067,120.00,EUR,Customer payment,INV-10067,Invoice number in description,50
+2026-07-09,SEPA CREDIT D CLARKE REF INV 10089,120.00,EUR,Customer payment,INV-10089,Invoice number in description,51
+2026-07-10,BOI B WOODS,5250.00,EUR,Customer payment,INV-10060,Amount and name,52
+2026-07-10,CARD PAYMENT INV-10069,450.00,EUR,Customer payment,INV-10069,Invoice number in description,53
+2026-07-10,SEPA CREDIT Á WOODS REF INV 10072,250.00,EUR,Customer payment,INV-10072,Invoice number in description,54
+2026-07-10,SEPA CREDIT D DUNNE REF INV 10079,1300.00,EUR,Customer payment,INV-10079,Invoice number in description,55
+2026-07-10,FARRELL 10083,95.00,EUR,Customer payment,INV-10083,Invoice number in description,56
+2026-07-10,TFR P MURPHY INV10090,95.00,EUR,Customer payment,INV-10090,Invoice number in description,57
+2026-07-11,CARD PAYMENT INV-10091,95.00,EUR,Customer payment,INV-10091,Invoice number in description,58
+2026-07-12,SEPA CREDIT F MOORE REF INV 10074,120.00,EUR,Customer payment,INV-10074,Invoice number in description,59
+2026-07-12,TFR C SMYTH INV10080,330.00,EUR,Customer payment,INV-10080,Invoice number in description,60
+2026-07-14,REVENUE COMMISSIONERS REFUND,1850.00,EUR,Not a customer payment,,,61
+2026-07-14,TFR C SMYTH INV10094,120.00,EUR,Customer payment,INV-10094,Invoice number in description,62
+2026-07-14,TFR N OBRIEN INV10095,185.00,EUR,Customer payment,INV-10095,Invoice number in description,63
+2026-07-14,CARD PAYMENT INV-10096,120.00,EUR,Customer payment,INV-10096,Invoice number in description,64
+2026-07-15,SEPA CREDIT A MACKIN REF INV 10075,290.00,EUR,Customer payment,INV-10075,Invoice number in description,65
+2026-07-15,BOI A DUFFY,120.00,EUR,Customer payment,INV-10099,Amount and name,66
+2026-07-15,CARD PAYMENT INV-10100,120.00,EUR,Customer payment,INV-10100,Invoice number in description,67
+2026-07-15,SEPA CREDIT M HUGHES REF INV 10101,120.00,EUR,Customer payment,INV-10101,Invoice number in description,68
+2026-07-16,CARD PAYMENT INV-10102,120.00,EUR,Customer payment,INV-10102,Invoice number in description,69
+2026-07-17,TFR D SHERIDAN INV10065,7400.00,EUR,Customer payment,INV-10065,Invoice number in description,70
+2026-07-18,FARRELL 10105,140.00,EUR,Customer payment,INV-10105,Invoice number in description,71
+2026-07-19,MCGUINNESS 10084,1850.00,EUR,Customer payment,INV-10084,Invoice number in description,72
+2026-07-19,HARBOUR 10103,2900.00,EUR,Customer payment,INV-10103,Invoice number in description,73
+2026-07-20,CARD PAYMENT INV-10092,120.00,EUR,Customer payment,INV-10092,Invoice number in description,74
+2026-07-21,TFR A MCCANN INV10088,380.00,EUR,Customer payment,INV-10088,Invoice number in description,75
+2026-07-22,DUNNE PLUMBING,7350.00,EUR,Customer payment,INV-10082,Amount and name,76
+2026-07-24,DUFFY 10026,300.00,EUR,Customer payment,INV-10026,Invoice number in description,77
+2026-07-24,SEPA CREDIT G HUGHES REF INV 10093,270.00,EUR,Customer payment,INV-10093,Invoice number in description,78
+2026-07-24,CARD PAYMENT INV-10110,120.00,EUR,Customer payment,INV-10110,Invoice number in description,79
+2026-07-25,TFR O KAVANAGH INV10061,95.00,EUR,Customer payment,INV-10061,Invoice number in description,80
+2026-07-25,MOORE 10107,185.00,EUR,Customer payment,INV-10107,Invoice number in description,81
+2026-07-27,TFR Á DUNNE INV10114,120.00,EUR,Customer payment,INV-10114,Invoice number in description,82
+2026-07-28,TFR H HARBOUR INV10086,120.00,EUR,Customer payment,INV-10086,Invoice number in description,83
+2026-07-28,BOI E MACKIN,4350.00,EUR,Customer payment,INV-10097,Amount and name,84
+2026-07-29,COOLEY PLUMBING,95.00,EUR,Customer payment,INV-10104,Amount and name,85
+2026-07-29,TFR T DUFFY,170.00,GBP,Customer payment,INV-10109,Amount and name,86
+2026-07-29,CARD PAYMENT INV-10113,910.00,EUR,Customer payment,INV-10113,Invoice number in description,87
+2026-07-29,TFR C ONEILL INV10119,230.00,EUR,Customer payment,INV-10119,Invoice number in description,88
+2026-07-30,TFR O DALY INV10112,1850.00,EUR,Customer payment,INV-10112,Invoice number in description,89
+2026-07-30,CARD PAYMENT INV-10121,230.00,EUR,Customer payment,INV-10121,Invoice number in description,90
+2026-07-31,SEPA CREDIT A MCCANN REF INV 10123,120.00,EUR,Customer payment,INV-10123,Invoice number in description,91
+2026-08-02,CARROLL 10118,320.00,EUR,Customer payment,INV-10118,Invoice number in description,92
+2026-08-02,SALTMARSH PLUMBING,140.00,EUR,Customer payment,INV-10124,Amount and name,93
+2026-08-03,FINNEGAN 10108,195.00,EUR,Customer payment,INV-10108,Invoice number in description,94
+2026-08-03,MCARDLE 10125,120.00,EUR,Customer payment,INV-10125,Invoice number in description,95
+2026-08-04,TFR P BRENNAN INV10126,120.00,EUR,Customer payment,INV-10126,Invoice number in description,96
+2026-08-05,TFR J KELLY,160.00,GBP,Customer payment,INV-10128,Amount and name,97
+2026-08-06,TFR P MURPHY INV10130,140.00,EUR,Customer payment,INV-10130,Invoice number in description,98
+2026-08-07,CARD PAYMENT INV-10111,540.00,EUR,Customer payment,INV-10111,Invoice number in description,99
+2026-08-08,CARD PAYMENT INV-10133,230.00,EUR,Customer payment,INV-10133,Invoice number in description,100
+2026-08-09,TFR C FARRELL INV10127,85.00,EUR,Customer payment,INV-10127,Invoice number in description,101
+2026-08-10,HARBOUR 10115,110.00,EUR,Customer payment,INV-10115,Invoice number in description,102
+2026-08-10,TFR S HUGHES INV10136,120.00,EUR,Customer payment,INV-10136,Invoice number in description,103
+2026-08-11,TFR N MCARDLE INV10117,925.00,EUR,Customer payment,INV-10117,Invoice number in description,104
+2026-08-11,CALLAN 10140,120.00,EUR,Customer payment,INV-10140,Invoice number in description,105
+2026-08-12,MATTHEWS 10120,1200.00,EUR,Customer payment,INV-10120,Invoice number in description,106
+2026-08-12,MATTHEWS 10132,315.00,EUR,Customer payment,INV-10132,Invoice number in description,107
+2026-08-13,MATTHEWS 10066,90.00,EUR,Customer payment,INV-10066,Invoice number in description,108
+2026-08-13,CARD PAYMENT INV-10116,715.00,EUR,Customer payment,INV-10116,Invoice number in description,109
+2026-08-13,SEPA CREDIT T TONER REF INV 10143,120.00,EUR,Customer payment,INV-10143,Invoice number in description,110
+2026-08-14,TFR M MCKENNA INV10142,305.00,EUR,Customer payment,INV-10142,Invoice number in description,111
+2026-08-15,TFR M DUFFY,95.00,EUR,Customer payment,INV-10134,Amount and name,112
+2026-08-15,CARD PAYMENT INV-10145,140.00,EUR,Customer payment,INV-10145,Invoice number in description,113
+2026-08-17,CARD PAYMENT INV-10137,120.00,EUR,Customer payment,INV-10137,Invoice number in description,114
+2026-08-17,CARD PAYMENT INV-10146,95.00,EUR,Customer payment,INV-10146,Invoice number in description,115
+2026-08-18,TFR C MATTHEWS INV10141,1000.00,EUR,Customer payment,INV-10141,Invoice number in description,116
+2026-08-18,CONNOLLY 10144,2900.00,EUR,Customer payment,INV-10144,Invoice number in description,117
+2026-08-19,CARD PAYMENT INV-10129,185.00,EUR,Customer payment,INV-10129,Invoice number in description,118
+2026-08-19,MCCANN 10138,3400.00,EUR,Customer payment,INV-10138,Invoice number in description,119
+2026-08-20,CARD PAYMENT INV-10087,560.00,EUR,Customer payment,INV-10087,Invoice number in description,120
+2026-08-20,TFR F SHERIDAN INV10153,230.00,EUR,Customer payment,INV-10153,Invoice number in description,121
+2026-08-21,SEPA CREDIT S SALTMARSH REF INV 10135,4900.00,EUR,Customer payment,INV-10135,Invoice number in description,122
+2026-08-21,SEPA CREDIT S DOYLE REF INV 10151,2650.00,EUR,Customer payment,INV-10151,Invoice number in description,123
+2026-08-21,SHERIDAN 10152,120.00,EUR,Customer payment,INV-10152,Invoice number in description,124
+2026-08-23,TFR S DOYLE,185.00,EUR,Customer payment,INV-10139,Amount and name,125
+2026-08-23,TONER 10154,135.00,EUR,Customer payment,INV-10154,Invoice number in description,126
+2026-08-23,TFR R MCMAHON INV10155,3000.00,EUR,Customer payment,INV-10155,Invoice number in description,127
+2026-08-23,CARD PAYMENT INV-10156,95.00,EUR,Customer payment,INV-10156,Invoice number in description,128
+2026-08-24,SEPA CREDIT G MATTHEWS REF INV 10147,120.00,EUR,Customer payment,INV-10147,Invoice number in description,129
+2026-08-26,CARD PAYMENT INV-10158,120.00,EUR,Customer payment,INV-10158,Invoice number in description,130
+2026-08-27,TFR N DALY INV10162,120.00,EUR,Customer payment,INV-10162,Invoice number in description,131
+2026-08-27,TFR N MCARDLE INV10165,120.00,EUR,Customer payment,INV-10165,Invoice number in description,132
+2026-08-28,SEPA CREDIT G MOORE REF INV 10148,4150.00,EUR,Customer payment,INV-10148,Invoice number in description,133
+2026-08-29,SEPA CREDIT C KELLY REF INV 10167,185.00,EUR,Customer payment,INV-10167,Invoice number in description,134
+2026-08-31,TFR T ONEILL INV10078,300.00,EUR,Customer payment,INV-10078,Invoice number in description,135
+2026-08-31,TFR M DUFFY INV10098,185.00,EUR,Customer payment,INV-10098,Invoice number in description,136
+2026-08-31,SHERIDAN 10150,140.00,EUR,Customer payment,INV-10150,Invoice number in description,137
+2026-08-31,CALLAN 10157,3750.00,EUR,Customer payment,INV-10157,Invoice number in description,138
+2026-08-31,SEPA CREDIT S CARROLL REF INV 10168,140.00,EUR,Customer payment,INV-10168,Invoice number in description,139
+2026-09-03,CARD PAYMENT INV-10173,120.00,EUR,Customer payment,INV-10173,Invoice number in description,140
+2026-09-04,SEPA CREDIT P HANRATTY REF INV 10179,120.00,EUR,Customer payment,INV-10179,Invoice number in description,141
+2026-09-05,SEPA CREDIT E WALSH REF INV 10166,2950.00,EUR,Customer payment,INV-10166,Invoice number in description,142
+2026-09-05,SEPA CREDIT S CARROLL REF INV 10183,230.00,EUR,Customer payment,INV-10183,Invoice number in description,143
+2026-09-06,SEPA CREDIT C DOYLE REF INV 10177,105.00,EUR,Customer payment,INV-10177,Invoice number in description,144
+2026-09-07,TFR A BYRNE INV10106,175.00,EUR,Customer payment,INV-10106,Invoice number in description,145
+2026-09-07,BOI E KELLY,95.00,EUR,Customer payment,INV-10164,Amount and name,146
+2026-09-07,TFR D WALSH INV10185,120.00,EUR,Customer payment,INV-10185,Invoice number in description,147
+2026-09-08,HUGHES 10172,120.00,EUR,Customer payment,INV-10172,Invoice number in description,148
+2026-09-08,CLARKE 10174,1000.00,EUR,Customer payment,INV-10174,Invoice number in description,149
+2026-09-08,GALLAGHER 10186,185.00,EUR,Customer payment,INV-10186,Invoice number in description,150
+2026-09-09,TFR C OBRIEN INV10190,120.00,EUR,Customer payment,INV-10190,Invoice number in description,151
+2026-09-10,TFR E SMYTH INV10176,120.00,EUR,Customer payment,INV-10176,Invoice number in description,152
+2026-09-10,SEPA CREDIT F CONNOLLY REF INV 10182,120.00,EUR,Customer payment,INV-10182,Invoice number in description,153
+2026-09-10,SEPA CREDIT S LENNON REF INV 10191,120.00,EUR,Customer payment,INV-10191,Invoice number in description,154
+2026-09-10,SEPA CREDIT H HARBOUR REF INV 10192,120.00,EUR,Customer payment,INV-10192,Invoice number in description,155
+2026-09-10,CARD PAYMENT INV-10193,120.00,EUR,Customer payment,INV-10193,Invoice number in description,156
+2026-09-10,DALY 10388,470.00,EUR,Customer payment,INV-10388,Invoice number in description,157
+2026-09-11,TFR E OBRIEN,120.00,EUR,Customer payment,INV-10187,Amount and name,158
+2026-09-11,TFR D DUFFY,80.00,GBP,Customer payment,INV-10194,Amount and name,159
+2026-09-12,COOLEY 10175,140.00,EUR,Customer payment,INV-10175,Invoice number in description,160
+2026-09-12,CALLAN 10200,95.00,EUR,Customer payment,INV-10200,Invoice number in description,161
+2026-09-14,ONEILL 10197,120.00,EUR,Customer payment,INV-10197,Invoice number in description,162
+2026-09-14,CARD PAYMENT INV-10199,185.00,EUR,Customer payment,INV-10199,Invoice number in description,163
+2026-09-15,SEPA CREDIT P QUINN REF INV 10171,415.00,EUR,Customer payment,INV-10171,Invoice number in description,164
+2026-09-15,BOI S MCGUINNESS,210.00,EUR,Customer payment,INV-10198,Amount and name,165
+2026-09-15,HANRATTY 10205,120.00,EUR,Customer payment,INV-10205,Invoice number in description,166
+2026-09-16,SEPA CREDIT M MCARDLE REF INV 10201,205.00,EUR,Customer payment,INV-10201,Invoice number in description,167
+2026-09-16,BYRNE 10206,140.00,EUR,Customer payment,INV-10206,Invoice number in description,168
+2026-09-16,SEPA CREDIT E CALLAN REF INV 10207,120.00,EUR,Customer payment,INV-10207,Invoice number in description,169
+2026-09-16,TFR N KELLY INV10208,120.00,EUR,Customer payment,INV-10208,Invoice number in description,170
+2026-09-17,SEPA CREDIT F HUGHES REF INV 10210,120.00,EUR,Customer payment,INV-10210,Invoice number in description,171
+2026-09-17,TFR A MCKENNA INV10213,120.00,EUR,Customer payment,INV-10213,Invoice number in description,172
+2026-09-18,CONNOLLY PLUMBING,1150.00,EUR,Customer payment,INV-10131,Amount and name,173
+2026-09-18,SEPA CREDIT O DUFFY REF INV 10189,120.00,EUR,Customer payment,INV-10189,Invoice number in description,174
+2026-09-18,CARD PAYMENT INV-10215,120.00,EUR,Customer payment,INV-10215,Invoice number in description,175
+2026-09-18,TFR B WOODS,120.00,EUR,Customer payment,INV-10216,Amount and name,176
+2026-09-19,TFR C COOLEY INV10188,1000.00,EUR,Customer payment,INV-10188,Invoice number in description,177
+2026-09-19,MATTHEWS 10209,85.00,EUR,Customer payment,INV-10209,Invoice number in description,178
+2026-09-21,MATTHEWS 10218,120.00,EUR,Customer payment,INV-10218,Invoice number in description,179
+2026-09-22,BOI Á KELLY,120.00,EUR,Customer payment,INV-10220,Amount and name,180
+2026-09-23,WALSH PLUMBING,185.00,EUR,Customer payment,INV-10223,Amount and name,181
+2026-09-24,GALLAGHER 10202,3250.00,EUR,Customer payment,INV-10202,Invoice number in description,182
+2026-09-24,CARD PAYMENT INV-10228,120.00,EUR,Customer payment,INV-10228,Invoice number in description,183
+2026-09-25,TFR H HARBOUR INV10159,2800.00,EUR,Customer payment,INV-10159,Invoice number in description,184
+2026-09-25,SEPA CREDIT C BYRNE REF INV 10178,2600.00,EUR,Customer payment,INV-10178,Invoice number in description,185
+2026-09-25,SEPA CREDIT F KAVANAGH REF INV 10389,2450.00,EUR,Customer payment,INV-10389,Invoice number in description,186
+2026-09-26,TFR O MATTHEWS INV10169,105.00,EUR,Customer payment,INV-10169,Invoice number in description,187
+2026-09-27,TFR M ONEILL INV10214,190.00,EUR,Customer payment,INV-10214,Invoice number in description,188
+2026-09-27,DUFFY PLUMBING,120.00,EUR,Customer payment,INV-10230,Amount and name,189
+2026-09-28,TFR A BOYLE INV10231,85.00,EUR,Customer payment,INV-10231,Invoice number in description,190
+2026-09-28,TFR S MURPHY INV10232,230.00,EUR,Customer payment,INV-10232,Invoice number in description,191
+2026-09-28,SEPA CREDIT C WOODS REF INV 10234,120.00,EUR,Customer payment,INV-10234,Invoice number in description,192
+2026-09-29,TFR S LENNON INV10219,120.00,EUR,Customer payment,INV-10219,Invoice number in description,193
+2026-09-29,BYRNE 10224,4050.00,EUR,Customer payment,INV-10224,Invoice number in description,194
+2026-09-29,TFR M DUFFY INV10237,120.00,EUR,Customer payment,INV-10237,Invoice number in description,195
+2026-09-30,CREDIT INTEREST,2.17,EUR,Not a customer payment,,,196
+2026-09-30,TFR F MCGUINNESS INV10212,215.00,EUR,Customer payment,INV-10212,Invoice number in description,197
+2026-09-30,HANRATTY 10221,150.00,EUR,Customer payment,INV-10221,Invoice number in description,198
+2026-09-30,HUGHES 10239,120.00,EUR,Customer payment,INV-10239,Invoice number in description,199
+2026-10-01,TFR C HUGHES INV10161,250.00,EUR,Customer payment,INV-10161,Invoice number in description,200
+2026-10-01,SEPA CREDIT P LENNON REF INV 10217,535.00,EUR,Customer payment,INV-10217,Invoice number in description,201
+2026-10-01,TFR D HUGHES INV10226,185.00,EUR,Customer payment,INV-10226,Invoice number in description,202
+2026-10-01,CALLAN 10240,120.00,EUR,Customer payment,INV-10240,Invoice number in description,203
+2026-10-01,CARD PAYMENT INV-10242,120.00,EUR,Customer payment,INV-10242,Invoice number in description,204
+2026-10-02,TRANSFER FROM SAVINGS 4471,3000.00,EUR,Not a customer payment,,,205
+2026-10-02,SEPA CREDIT P MURPHY REF INV 10236,1000.00,EUR,Customer payment,INV-10236,Invoice number in description,206
+2026-10-02,TFR C HUGHES INV10244,120.00,EUR,Customer payment,INV-10244,Invoice number in description,207
+2026-10-02,FARRELL 10245,120.00,EUR,Customer payment,INV-10245,Invoice number in description,208
+2026-10-03,SEPA CREDIT L MCMAHON REF INV 10227,200.00,EUR,Customer payment,INV-10227,Invoice number in description,209
+2026-10-03,BOI H HARBOUR,120.00,EUR,Customer payment,INV-10235,Amount and name,210
+2026-10-05,CARD PAYMENT INV-10225,295.00,EUR,Customer payment,INV-10225,Invoice number in description,211
+2026-10-05,TFR P DUFFY INV10238,115.00,EUR,Customer payment,INV-10238,Invoice number in description,212
+2026-10-05,OBRIEN 10248,120.00,EUR,Customer payment,INV-10248,Invoice number in description,213
+2026-10-05,TFR C COOLEY INV10249,120.00,EUR,Customer payment,INV-10249,Invoice number in description,214
+2026-10-07,CARD PAYMENT INV-10250,120.00,EUR,Customer payment,INV-10250,Invoice number in description,215
+2026-10-08,TFR P BRENNAN INV10204,120.00,EUR,Customer payment,INV-10204,Invoice number in description,216
+2026-10-08,SEPA CREDIT B MCGUINNESS REF INV 10229,120.00,EUR,Customer payment,INV-10229,Invoice number in description,217
+2026-10-09,BOI A MACKIN,510.00,EUR,Customer payment,INV-10243,Amount and name,218
+2026-10-09,SEPA CREDIT E DUFFY REF INV 10255,120.00,EUR,Customer payment,INV-10255,Invoice number in description,219
+2026-10-10,TFR R SMYTH INV10203,275.00,EUR,Customer payment,INV-10203,Invoice number in description,220
+2026-10-11,CARD PAYMENT INV-10247,335.00,EUR,Customer payment,INV-10247,Invoice number in description,221
+2026-10-11,DOYLE 10251,910.00,EUR,Customer payment,INV-10251,Invoice number in description,222
+2026-10-12,CARD PAYMENT INV-10259,140.00,EUR,Customer payment,INV-10259,Invoice number in description,223
+2026-10-13,CARD PAYMENT INV-10257,120.00,EUR,Customer payment,INV-10257,Invoice number in description,224
+2026-10-13,WALSH 10262,120.00,EUR,Customer payment,INV-10262,Invoice number in description,225
+2026-10-14,CARD PAYMENT INV-10181,2650.00,EUR,Customer payment,INV-10181,Invoice number in description,226
+2026-10-14,SHERIDAN PLUMBING,120.00,EUR,Customer payment,INV-10264,Amount and name,227
+2026-10-14,TFR D MCKENNA INV10265,95.00,EUR,Customer payment,INV-10265,Invoice number in description,228
+2026-10-16,SEPA CREDIT M MURPHY REF INV 10267,120.00,EUR,Customer payment,INV-10267,Invoice number in description,229
+2026-10-16,CARD PAYMENT INV-10269,120.00,EUR,Customer payment,INV-10269,Invoice number in description,230
+2026-10-17,CARD PAYMENT INV-10252,350.00,EUR,Customer payment,INV-10252,Invoice number in description,231
+2026-10-19,TFR C MCMAHON INV10271,275.00,EUR,Customer payment,INV-10271,Invoice number in description,232
+2026-10-20,SEPA CREDIT C KELLY REF INV 10258,170.00,EUR,Customer payment,INV-10258,Invoice number in description,233
+2026-10-20,SEPA CREDIT A MCCANN REF INV 10266,3950.00,EUR,Customer payment,INV-10266,Invoice number in description,234
+2026-10-20,TFR S OBRIEN INV10278,120.00,EUR,Customer payment,INV-10278,Invoice number in description,235
+2026-10-20,DALY 10279,120.00,EUR,Customer payment,INV-10279,Invoice number in description,236
+2026-10-20,SEPA CREDIT B ONEILL REF INV 10281,120.00,EUR,Customer payment,INV-10281,Invoice number in description,237
+2026-10-20,TFR P MURPHY INV10282,120.00,EUR,Customer payment,INV-10282,Invoice number in description,238
+2026-10-21,TFR T MULLIGAN INV10268,670.00,EUR,Customer payment,INV-10268,Invoice number in description,239
+2026-10-23,CARD PAYMENT INV-10256,95.00,EUR,Customer payment,INV-10256,Invoice number in description,240
+2026-10-23,TFR F MCARDLE INV10286,120.00,EUR,Customer payment,INV-10286,Invoice number in description,241
+2026-10-24,CARD PAYMENT INV-10160,155.00,EUR,Customer payment,INV-10160,Invoice number in description,242
+2026-10-24,KAVANAGH 10170,2750.00,EUR,Customer payment,INV-10170,Invoice number in description,243
+2026-10-24,TFR C MULLIGAN INV10233,90.00,EUR,Customer payment,INV-10233,Invoice number in description,244
+2026-10-24,SALTMARSH 10261,290.00,EUR,Customer payment,INV-10261,Invoice number in description,245
+2026-10-25,TFR P CALLAN,245.00,EUR,Customer payment,INV-10222,Amount and name,246
+2026-10-26,SHERIDAN 10284,110.00,EUR,Customer payment,INV-10284,Invoice number in description,247
+2026-10-27,CARD PAYMENT INV-10254,645.00,EUR,Customer payment,INV-10254,Invoice number in description,248
+2026-10-27,CARD PAYMENT INV-10289,120.00,EUR,Customer payment,INV-10289,Invoice number in description,249
+2026-10-27,RAFFERTY 10291,120.00,EUR,Customer payment,INV-10291,Invoice number in description,250
+2026-10-28,BOI P ONEILL,95.00,EUR,Customer payment,INV-10292,Amount and name,251
+2026-10-29,TFR M CONNOLLY,915.00,EUR,Customer payment,INV-10293,Amount and name,252
+2026-10-29,CARD PAYMENT INV-10295,105.00,GBP,Customer payment,INV-10295,Invoice number in description,253
+2026-10-30,CARD PAYMENT INV-10275,120.00,EUR,Customer payment,INV-10275,Invoice number in description,254
+2026-10-30,SEPA CREDIT C ONEILL REF INV 10287,365.00,EUR,Customer payment,INV-10287,Invoice number in description,255
+2026-10-31,CARD PAYMENT INV-10184,120.00,EUR,Customer payment,INV-10184,Invoice number in description,256
+2026-10-31,SEPA CREDIT A BOYLE REF INV 10274,2450.00,EUR,Customer payment,INV-10274,Invoice number in description,257
+2026-10-31,SEPA CREDIT O FARRELL REF INV 10280,3800.00,EUR,Customer payment,INV-10280,Invoice number in description,258
+2026-10-31,SEPA CREDIT E MCKENNA REF INV 10298,140.00,EUR,Customer payment,INV-10298,Invoice number in description,259
+2026-10-31,TFR J TONER INV10301,140.00,EUR,Customer payment,INV-10301,Invoice number in description,260
+2026-11-01,TFR F KAVANAGH INV10288,185.00,EUR,Customer payment,INV-10288,Invoice number in description,261
+2026-11-02,OBRIEN 10196,555.00,EUR,Customer payment,INV-10196,Invoice number in description,262
+2026-11-02,MCKENNA 10302,365.00,EUR,Customer payment,INV-10302,Invoice number in description,263
+2026-11-02,TFR F ONEILL INV10306,105.00,GBP,Customer payment,INV-10306,Invoice number in description,264
+2026-11-02,TFR M CALLAN INV10307,120.00,EUR,Customer payment,INV-10307,Invoice number in description,265
+2026-11-03,OBRIEN 10294,120.00,EUR,Customer payment,INV-10294,Invoice number in description,266
+2026-11-03,TFR P MURPHY INV10308,95.00,EUR,Customer payment,INV-10308,Invoice number in description,267
+2026-11-04,RYAN 10310,120.00,EUR,Customer payment,INV-10310,Invoice number in description,268
+2026-11-04,BOI D DOYLE,120.00,EUR,Customer payment,INV-10313,Amount and name,269
+2026-11-05,MCARDLE 10272,4100.00,EUR,Customer payment,INV-10272,Invoice number in description,270
+2026-11-05,TFR E DALY INV10277,230.00,EUR,Customer payment,INV-10277,Invoice number in description,271
+2026-11-05,FINNEGAN 10285,95.00,EUR,Customer payment,INV-10285,Invoice number in description,272
+2026-11-05,SEPA CREDIT B KAVANAGH REF INV 10315,120.00,EUR,Customer payment,INV-10315,Invoice number in description,273
+2026-11-05,TFR S BRENNAN,120.00,EUR,Customer payment,INV-10316,Amount and name,274
+2026-11-06,PAYMENT THANK YOU,205.00,EUR,Customer payment,,,275
+2026-11-06,DUFFY 10320,120.00,EUR,Customer payment,INV-10320,Invoice number in description,276
+2026-11-06,TFR N CALLAN INV10321,120.00,EUR,Customer payment,INV-10321,Invoice number in description,277
+2026-11-07,TFR C BOYLE INV10290,1075.00,EUR,Customer payment,INV-10290,Invoice number in description,278
+2026-11-07,RAFFERTY 10296,540.00,EUR,Customer payment,INV-10296,Invoice number in description,279
+2026-11-07,SEPA CREDIT N MATTHEWS REF INV 10297,2500.00,EUR,Customer payment,INV-10297,Invoice number in description,280
+2026-11-07,SEPA CREDIT C QUINN REF INV 10300,2450.00,EUR,Customer payment,INV-10300,Invoice number in description,281
+2026-11-07,SEPA CREDIT E SMYTH REF INV 10305,295.00,EUR,Customer payment,INV-10305,Invoice number in description,282
+2026-11-07,SEPA CREDIT O DUFFY REF INV 10322,95.00,EUR,Customer payment,INV-10322,Invoice number in description,283
+2026-11-09,SEPA CREDIT L MCARDLE REF INV 10253,95.00,EUR,Customer payment,INV-10253,Invoice number in description,284
+2026-11-09,TFR H HARBOUR INV10263,635.00,EUR,Customer payment,INV-10263,Invoice number in description,285
+2026-11-09,CARD PAYMENT INV-10323,120.00,EUR,Customer payment,INV-10323,Invoice number in description,286
+2026-11-09,CARD PAYMENT INV-10327,120.00,EUR,Customer payment,INV-10327,Invoice number in description,287
+2026-11-10,DOYLE 10309,130.00,EUR,Customer payment,INV-10309,Invoice number in description,288
+2026-11-10,TFR D FARRELL INV10329,120.00,EUR,Customer payment,INV-10329,Invoice number in description,289
+2026-11-12,RYAN PLUMBING,140.00,EUR,Customer payment,INV-10336,Amount and name,290
+2026-11-12,FARRELL 10337,120.00,EUR,Customer payment,INV-10337,Invoice number in description,291
+2026-11-12,HARBOUR 10340,95.00,EUR,Customer payment,INV-10340,Invoice number in description,292
+2026-11-13,SEPA CREDIT S FARRELL REF INV 10299,240.00,GBP,Customer payment,INV-10299,Invoice number in description,293
+2026-11-13,REILLY PLUMBING,325.00,EUR,Customer payment,INV-10319,Amount and name,294
+2026-11-13,SEPA CREDIT G KELLY REF INV 10341,120.00,EUR,Customer payment,INV-10341,Invoice number in description,295
+2026-11-14,SEPA CREDIT T RAFFERTY REF INV 10312,4500.00,EUR,Customer payment,INV-10312,Invoice number in description,296
+2026-11-14,TFR N KELLY INV10325,105.00,GBP,Customer payment,INV-10325,Invoice number in description,297
+2026-11-14,TFR C KAVANAGH INV10339,120.00,EUR,Customer payment,INV-10339,Invoice number in description,298
+2026-11-14,CARD PAYMENT INV-10344,230.00,EUR,Customer payment,INV-10344,Invoice number in description,299
+2026-11-14,SEPA CREDIT D DUNNE REF INV 10345,140.00,EUR,Customer payment,INV-10345,Invoice number in description,300
+2026-11-15,DALY 10331,655.00,EUR,Customer payment,INV-10331,Invoice number in description,301
+2026-11-16,CARD PAYMENT INV-10324,175.00,GBP,Customer payment,INV-10324,Invoice number in description,302
+2026-11-16,TFR G KELLY INV10326,3400.00,EUR,Customer payment,INV-10326,Invoice number in description,303
+2026-11-17,CARD PAYMENT INV-10334,470.00,EUR,Customer payment,INV-10334,Invoice number in description,304
+2026-11-17,SEPA CREDIT C LENNON REF INV 10349,95.00,EUR,Customer payment,INV-10349,Invoice number in description,305
+2026-11-17,ONEILL 10350,185.00,EUR,Customer payment,INV-10350,Invoice number in description,306
+2026-11-18,SEPA CREDIT E BYRNE REF INV 10318,3150.00,EUR,Customer payment,INV-10318,Invoice number in description,307
+2026-11-18,CARD PAYMENT INV-10352,320.00,EUR,Customer payment,INV-10352,Invoice number in description,308
+2026-11-18,MCARDLE 10353,140.00,EUR,Customer payment,INV-10353,Invoice number in description,309
+2026-11-18,TFR P MULLIGAN INV10355,140.00,EUR,Customer payment,INV-10355,Invoice number in description,310
+2026-11-18,LENNON PLUMBING,95.00,EUR,Customer payment,INV-10356,Amount and name,311
+2026-11-19,TFR F DUFFY INV10335,2550.00,EUR,Customer payment,INV-10335,Invoice number in description,312
+2026-11-19,CARD PAYMENT INV-10361,140.00,EUR,Customer payment,INV-10361,Invoice number in description,313
+2026-11-20,SEPA CREDIT S DALY REF INV 10311,185.00,EUR,Customer payment,INV-10311,Invoice number in description,314
+2026-11-20,TFR D HANRATTY,310.00,EUR,Customer payment,INV-10333,Amount and name,315
+2026-11-20,TFR N DUFFY INV10338,2500.00,EUR,Customer payment,INV-10338,Invoice number in description,316
+2026-11-21,SEPA CREDIT S FARRELL REF INV 10314,135.00,EUR,Customer payment,INV-10314,Invoice number in description,317
+2026-11-21,SEPA CREDIT E FARRELL REF INV 10347,110.00,EUR,Customer payment,INV-10347,Invoice number in description,318
+2026-11-21,FINNEGAN PLUMBING,185.00,EUR,Customer payment,INV-10363,Amount and name,319
+2026-11-21,CARD PAYMENT INV-10368,230.00,EUR,Customer payment,INV-10368,Invoice number in description,320
+2026-11-22,BRENNAN 10328,395.00,EUR,Customer payment,INV-10328,Invoice number in description,321
+2026-11-22,LODGEMENT,260.00,EUR,Customer payment,,,322
+2026-11-23,CARD PAYMENT INV-10270,3350.00,EUR,Customer payment,INV-10270,Invoice number in description,323
+2026-11-23,TFR F QUINN INV10330,85.00,EUR,Customer payment,INV-10330,Invoice number in description,324
+2026-11-23,HARBOUR 10332,340.00,EUR,Customer payment,INV-10332,Invoice number in description,325
+2026-11-23,TFR M WALSH INV10342,195.00,EUR,Customer payment,INV-10342,Invoice number in description,326
+2026-11-23,CARD PAYMENT INV-10371,140.00,EUR,Customer payment,INV-10371,Invoice number in description,327
+2026-11-23,TFR S MURPHY INV10372,120.00,EUR,Customer payment,INV-10372,Invoice number in description,328
+2026-11-24,BOI C MCMAHON,230.00,EUR,Customer payment,INV-10357,Amount and name,329
+2026-11-24,TFR T FARRELL INV10364,245.00,EUR,Customer payment,INV-10364,Invoice number in description,330
+2026-11-24,TFR P RYAN INV10373,275.00,EUR,Customer payment,INV-10373,Invoice number in description,331
+2026-11-24,TFR C CLARKE INV10376,120.00,EUR,Customer payment,INV-10376,Invoice number in description,332
+2026-11-25,TFR C FARRELL,360.00,EUR,Customer payment,INV-10317,Amount and name,333
+2026-11-25,SEPA CREDIT H HARBOUR REF INV 10377,120.00,EUR,Customer payment,INV-10377,Invoice number in description,334
+2026-11-25,TFR F GALLAGHER INV10379,120.00,EUR,Customer payment,INV-10379,Invoice number in description,335
+2026-11-25,TFR S KELLY INV10380,120.00,EUR,Customer payment,INV-10380,Invoice number in description,336
+2026-11-26,CARD PAYMENT INV-10346,3050.00,EUR,Customer payment,INV-10346,Invoice number in description,337
+2026-11-27,SHERIDAN 10343,190.00,EUR,Customer payment,INV-10343,Invoice number in description,338
+2026-11-27,TFR P KAVANAGH INV10369,320.00,EUR,Customer payment,INV-10369,Invoice number in description,339
+2026-11-27,CLARKE 10374,345.00,EUR,Customer payment,INV-10374,Invoice number in description,340
+2026-11-27,MURPHY 10383,120.00,EUR,Customer payment,INV-10383,Invoice number in description,341
+2026-11-28,CLARKE 10348,90.00,EUR,Customer payment,INV-10348,Invoice number in description,342
+2026-11-28,SEPA CREDIT S MCARDLE REF INV 10358,210.00,EUR,Customer payment,INV-10358,Invoice number in description,343
+2026-11-28,TFR S KAVANAGH INV10360,275.00,EUR,Customer payment,INV-10360,Invoice number in description,344
+2026-11-29,TFR M FINNEGAN INV10351,85.00,EUR,Customer payment,INV-10351,Invoice number in description,345
+2026-11-30,MCGUINNESS 10384,185.00,EUR,Customer payment,INV-10384,Invoice number in description,346
+2026-11-30,MURPHY PLUMBING,120.00,EUR,Customer payment,INV-10385,Amount and name,347
+2026-12-02,TFR H HARBOUR INV10354,1600.00,EUR,Customer payment,INV-10354,Invoice number in description,348
+2026-12-03,HANRATTY 10260,265.00,EUR,Customer payment,INV-10260,Invoice number in description,349
+2026-12-03,CARD PAYMENT INV-10375,4200.00,EUR,Customer payment,INV-10375,Invoice number in description,350
+2026-12-03,QUINN 10378,120.00,EUR,Customer payment,INV-10378,Invoice number in description,351
+2026-12-04,KELLY 10386,730.00,EUR,Customer payment,INV-10386,Invoice number in description,352
+2026-12-06,TFR D RAFFERTY,95.00,EUR,Customer payment,INV-10365,Amount and name,353
+2026-12-06,BOI D MOORE,355.00,EUR,Customer payment,INV-10381,Amount and name,354
+2026-12-07,CARD PAYMENT INV-10273,2700.00,EUR,Customer payment,INV-10273,Invoice number in description,355
+2026-12-07,MCCANN 10370,340.00,EUR,Customer payment,INV-10370,Invoice number in description,356
