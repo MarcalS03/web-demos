@@ -1,0 +1,16 @@
+# Tool settings only: this sample is run as a script (python clean.py), not installed as a package.
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# Plain if/else blocks read more clearly than long one-line conditional expressions.
+ignore = ["SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# The page template and its CSS are long lines of HTML and CSS by nature.
+"tidewell/report_html.py" = ["E501"]
