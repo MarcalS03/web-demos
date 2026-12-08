@@ -79,6 +79,28 @@ window.HUB_CONTENT = {
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/public-data-dashboard',
       thumbnail: 'hub/img/public-data-dashboard.webp',
       tools: ['Python', 'pandas', 'Plotly.js', 'JavaScript']
+    },
+    {
+      category: 'Web scraping',
+      name: 'Competitor price and stock monitor',
+      summary: 'A polite Python scraper that collects a 1,000-product catalogue into Excel and flags every price and stock change since the last run.',
+      source: 'Public practice site, simulated last run',
+      href: 'data-samples/web-scraping/',
+      liveLabel: 'View the summary',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/web-scraping',
+      thumbnail: 'hub/img/web-scraping.webp',
+      tools: ['Python', 'requests', 'BeautifulSoup', 'openpyxl']
+    },
+    {
+      category: 'Spreadsheet automation',
+      name: 'Tidewell job tracker',
+      summary: 'A job sheet that does its own sums: Excel formulas price each job and chase unpaid invoices, and an Apps Script menu emails the weekly report.',
+      source: 'Fictional business, sample data',
+      href: 'data-samples/spreadsheet-automation/',
+      liveLabel: 'View the preview',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/spreadsheet-automation',
+      thumbnail: 'hub/img/spreadsheet-automation.webp',
+      tools: ['Excel', 'Google Sheets', 'Apps Script', 'Python']
     }
   ]
 };
