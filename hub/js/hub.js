@@ -159,8 +159,7 @@
   var contact = content.contact || {};
   document.querySelectorAll('[data-contact]').forEach(function (link) {
     var key = link.getAttribute('data-contact');
-    var fallback = link.getAttribute('data-contact-fallback');
-    var value = contact[key] || (fallback && contact[fallback]);
+    var value = contact[key];
     if (!value) return;
     link.href = key === 'email' ? 'mailto:' + value : value;
     if (key === 'email') {

@@ -63,14 +63,13 @@ Open `hub/js/content.js` and edit the data there:
 - `contact` holds the Fiverr, Upwork and email links used across the page.
   `email` is the one place for the work email.
   A value stays empty until a real one exists, and its buttons then point to the contact section (an empty email also makes the email button read "Email me").
-  `fiverrWeb` and `fiverrData` are the website and data gig links behind the two "Order on Fiverr" buttons in Services; while they are empty, those buttons use the Fiverr profile link.
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
 - `samples` holds one entry per data analysis sample: name, summary, data source note, tools, live link, case study link and thumbnail.
   A card shows a drawn placeholder while its thumbnail is empty.
 
 The demo and sample counts in the hero panel follow the number of entries in `demos` and `samples`.
-Service prices live in the Services section of `index.html` and in the JSON-LD block in its `<head>`; change both together.
+Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
 

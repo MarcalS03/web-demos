@@ -9,16 +9,12 @@
  * Fields marked PLACEHOLDER still need real values.
  * Thumbnails live in hub/img/; see "Updating the site" in README.md for their size and format.
  * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
- * The two "Order on Fiverr" buttons in Services use fiverrWeb and fiverrData, and fall back to the
- * Fiverr profile while those are empty.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  * A sample card shows a drawn placeholder until its thumbnail is filled in.
  */
 window.HUB_CONTENT = {
   contact: {
     fiverr: 'https://www.fiverr.com/mzinoo',
-    fiverrWeb: '', // PLACEHOLDER: link to the website gig; empty uses the Fiverr profile above
-    fiverrData: '', // PLACEHOLDER: link to the data analysis gig; empty uses the Fiverr profile above
     upwork: 'https://www.upwork.com/freelancers/~018e4a704d86bf5fe7',
     email: '' // PLACEHOLDER: the Soteras Digital work email once it exists (not a personal one)
   },
