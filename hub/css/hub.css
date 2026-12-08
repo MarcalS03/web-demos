@@ -516,6 +516,13 @@ svg {
   fill: var(--teal);
 }
 
+.panel-caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 /* Sections */
 
 .section {
