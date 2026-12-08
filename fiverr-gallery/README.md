@@ -31,6 +31,7 @@ The browser address bar is left blank, and no image shows a phone number, email,
 | `compose.html` | The composition page. `compose.html?site=restaurant` (or `trades`, `personal-brand`) draws one image at 1280x769. Captions and colours are in the `SITES` object at the bottom. |
 | `render.sh` | Serves the repository locally, opens each composition in headless Chrome and saves the three PNGs. |
 | `shots/` | The source screenshots the compositions use, one desktop (1280x769) and one phone (390x844 at 2x) per site. |
+| `data/` | Gallery images for the data analysis gig. Each one is rendered by its sample's own tools, for example `data-samples/public-data-dashboard/tools/render.sh`. |
 
 ### Where the source screenshots come from
 
