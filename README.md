@@ -17,6 +17,7 @@ The landing page is a single hub that links every demo, so one URL can go on Fiv
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `personal-brand/` | Demo website for a made-up personal brand. |
+| `fiverr-gallery/` | The three Fiverr gig gallery images and the page and script that render them. |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
 
 Each demo site lives in its own folder with its own `index.html`, so it is served at `https://marcals03.github.io/web-demos/<folder>/`.
