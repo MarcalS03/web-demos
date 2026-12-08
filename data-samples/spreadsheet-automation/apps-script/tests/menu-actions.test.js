@@ -188,6 +188,18 @@ test('the email body escapes customer names and formats euro', () => {
   assert.equal(gs.euro(1234567), '€1,234,567.00');
 });
 
+test('hours on site are rounded for the email, not shown with float noise', () => {
+  const gs = loadGs();
+  const jobs = [1.1, 2.2].map((hours, i) => ({
+    jobNo: 'TW-' + i, date: day('2026-12-01'), customer: 'A', town: 'Dundalk', engineer: fixture.engineers[0],
+    jobType: 'Boiler service', hours, materials: 0, status: 'Done', invoiced: null, paid: null,
+  }));
+  const s = gs.summariseWeek(jobs, day('2026-11-30'), day('2026-12-07'), fixture.prices, fixture.settings, fixture.engineers);
+  assert.equal(s.kpis.hours, 3.3);
+  assert.equal(s.byEngineer[0].hours, 3.3);
+  assert.match(gs.reportEmailHtml(s), /Hours on site<\/td><td[^>]*><b>3\.3<\/b>/);
+});
+
 test('every file is listed in the setup guide', () => {
   const readme = fs.readFileSync(path.join(__dirname, '..', '..', 'README.md'), 'utf8');
   for (const f of ['Config.gs', 'Tidy.gs', 'Summary.gs', 'Report.gs', 'Menu.gs', 'appsscript.json']) {

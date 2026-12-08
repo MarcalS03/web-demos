@@ -153,7 +153,7 @@ function summariseWeek(jobs, week, today, prices, settings, engineers) {
   const done = priced.filter(function (p) { return sameDay(p.week, week) && p.job.status === 'Done'; });
   const unpaid = priced.filter(function (p) { return p.daysOverdue !== null; });
   const sum = function (list, key) { return round2(list.reduce(function (t, p) { return t + p[key]; }, 0)); };
-  const hours = function (list) { return list.reduce(function (t, p) { return t + (p.job.hours || 0); }, 0); };
+  const hours = function (list) { return round2(list.reduce(function (t, p) { return t + (p.job.hours || 0); }, 0)); };
   const inWeek = function (d) { return d && d >= week && d <= weekEnd; };
 
   const byEngineer = engineers.map(function (name) {

@@ -51,14 +51,13 @@ const TIDEWELL = {
 
   // Shorthand the office types, mapped to the real list entries. Matching ignores case,
   // accents and punctuation, so "Leak", "LEAK!" and "leák" all hit the same entry.
+  // The first keyword found wins, so specific words come before the generic "service" and
+  // "install": "shower install" is a bathroom job and "rad service" a radiator job.
   jobTypeKeywords: [
     ['emergency', 'Emergency call-out'],
     ['call out', 'Emergency call-out'],
     ['callout', 'Emergency call-out'],
-    ['bs', 'Boiler service'],
-    ['service', 'Boiler service'],
     ['new boiler', 'New boiler installation'],
-    ['install', 'New boiler installation'],
     ['leak', 'Leak & burst pipe repair'],
     ['burst', 'Leak & burst pipe repair'],
     ['bathroom', 'Bathroom & shower fitting'],
@@ -67,6 +66,9 @@ const TIDEWELL = {
     ['trv', 'Radiators & heating controls'],
     ['thermostat', 'Radiators & heating controls'],
     ['controls', 'Radiators & heating controls'],
+    ['bs', 'Boiler service'],
+    ['service', 'Boiler service'],
+    ['install', 'New boiler installation'],
   ],
   statusWords: {
     booked: 'Booked',

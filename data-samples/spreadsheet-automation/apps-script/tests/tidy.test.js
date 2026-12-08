@@ -144,6 +144,13 @@ test('job types and statuses from shorthand', () => {
   assert.equal(j('call-out, no hot water'), 'Emergency call-out');
   assert.equal(j('install combi'), 'New boiler installation');
   assert.equal(j('Gas safety cert'), null);
+  assert.equal(j('shower install'), 'Bathroom & shower fitting');
+  assert.equal(j('bathroom install'), 'Bathroom & shower fitting');
+  assert.equal(j('rad service'), 'Radiators & heating controls');
+  assert.equal(j('radiator service'), 'Radiators & heating controls');
+  assert.equal(j('trv install'), 'Radiators & heating controls');
+  assert.equal(j('heating controls service'), 'Radiators & heating controls');
+  assert.equal(j('new boiler install'), 'New boiler installation');
   assert.equal(gs.matchStatus('canceled', LISTS.statuses), 'Cancelled');
   assert.equal(gs.matchStatus('maybe', LISTS.statuses), null);
 });
