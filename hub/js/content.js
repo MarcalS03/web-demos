@@ -3,12 +3,13 @@
  *
  * - contact: links used by every "Fiverr", "Upwork" and "Email" button on the page.
  * - demos:   one entry per demo website card, in display order.
- * - samples: data analysis samples; leave an entry as a placeholder to show a "coming soon" card.
+ * - samples: one entry per data analysis sample card, in display order.
  *
  * Fields marked PLACEHOLDER still need real values.
  * Thumbnails live in hub/img/; see "Updating the hub" in README.md for their size and format.
  * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
+ * A sample card shows a drawn placeholder until its thumbnail is filled in.
  */
 window.HUB_CONTENT = {
   contact: {
@@ -46,18 +47,38 @@ window.HUB_CONTENT = {
 
   samples: [
     {
-      placeholder: true,
-      title: '', // PLACEHOLDER: e.g. 'Café sales: what sells, and when'
-      summary: '', // PLACEHOLDER: one or two lines on the question and the finding
-      href: '', // PLACEHOLDER: e.g. 'data/cafe-sales/'
-      tools: [] // e.g. ['Python', 'pandas', 'SQL']
+      category: 'Excel dashboard',
+      name: 'Saltmarsh Café sales dashboard',
+      summary: 'A year of messy till exports from a small café, cleaned in Python and turned into a one-page Excel dashboard.',
+      source: 'Fictional business, sample data',
+      href: 'data-samples/excel-sales-dashboard/',
+      liveLabel: 'View the dashboard',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/excel-sales-dashboard',
+      thumbnail: 'hub/img/excel-sales-dashboard.webp',
+      tools: ['Excel', 'Python', 'pandas', 'openpyxl']
     },
     {
-      placeholder: true,
-      title: '',
-      summary: '',
-      href: '',
-      tools: []
+      category: 'Data cleaning & automation',
+      name: 'Tidewell monthly report, automated',
+      summary: 'Four exports that never agree, merged and cleaned with one command: 36% of rows usable before, 99% after.',
+      source: 'Fictional business, sample data',
+      href: 'data-samples/data-cleaning-automation/report/',
+      liveLabel: 'View the report',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/data-cleaning-automation',
+      thumbnail: 'hub/img/data-cleaning-automation.webp',
+      tools: ['Python', 'pandas', 'openpyxl', 'pytest']
+    },
+    {
+      category: 'Interactive dashboard',
+      name: 'Irish retail: selling more, or charging more?',
+      summary: 'Official CSO retail figures for 13 kinds of business, showing real growth once price rises are taken out.',
+      source: 'Real public data from the CSO',
+      real: true,
+      href: 'data-samples/public-data-dashboard/',
+      liveLabel: 'View the dashboard',
+      caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/public-data-dashboard',
+      thumbnail: 'hub/img/public-data-dashboard.webp',
+      tools: ['Python', 'pandas', 'Plotly.js', 'JavaScript']
     }
   ]
 };

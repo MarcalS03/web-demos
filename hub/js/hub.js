@@ -32,10 +32,8 @@
     return thumb;
   }
 
-  function renderDemo(demo, index) {
-    var card = el('article', 'card demo-card');
-    card.dataset.variant = String(index % 3);
-
+  // A screenshot in a small browser frame, shared by the demo and sample cards.
+  function browserFrame(thumbnail, alt) {
     var frame = el('div', 'browser');
     var bar = el('div', 'browser__bar');
     bar.setAttribute('aria-hidden', 'true');
@@ -44,19 +42,41 @@
     bar.appendChild(el('i'));
     frame.appendChild(bar);
 
-    if (demo.thumbnail) {
+    if (thumbnail) {
       var img = el('img', 'thumb');
-      img.src = demo.thumbnail;
-      img.alt = 'Home page of the ' + (demo.name || demo.category) + ' demo website';
-      img.width = 1280;
-      img.height = 800;
+      img.src = thumbnail;
+      img.alt = alt;
+      img.width = 960;
+      img.height = 600;
       img.loading = 'lazy';
       img.decoding = 'async';
       frame.appendChild(img);
     } else {
       frame.appendChild(placeholderThumb('Screenshot coming soon'));
     }
-    card.appendChild(frame);
+    return frame;
+  }
+
+  function tagList(items, label) {
+    var tags = el('ul', 'tags');
+    tags.setAttribute('aria-label', label);
+    items.forEach(function (item) { tags.appendChild(el('li', 'tag', item)); });
+    return tags;
+  }
+
+  function cardLink(text, href, title, className) {
+    var link = el('a', 'card__link' + (className ? ' ' + className : ''), text);
+    link.href = href;
+    link.appendChild(el('span', 'sr-only', ': ' + title));
+    link.appendChild(el('span', 'arrow', '→')).setAttribute('aria-hidden', 'true');
+    return link;
+  }
+
+  function renderDemo(demo, index) {
+    var card = el('article', 'card demo-card');
+    card.dataset.variant = String(index % 3);
+    card.appendChild(browserFrame(demo.thumbnail,
+      'Home page of the ' + (demo.name || demo.category) + ' demo website'));
 
     var body = el('div', 'card__body');
     var title = demo.name || demo.category;
@@ -64,54 +84,34 @@
     body.appendChild(el('h3', 'card__title', title));
     body.appendChild(el('p', 'card__text' + (demo.tagline ? '' : ' card__text--pending'),
       demo.tagline || 'Business name and tagline coming soon.'));
-
-    if (demo.highlights && demo.highlights.length) {
-      var tags = el('ul', 'tags');
-      tags.setAttribute('aria-label', 'Includes');
-      demo.highlights.forEach(function (item) { tags.appendChild(el('li', 'tag', item)); });
-      body.appendChild(tags);
-    }
-
-    var link = el('a', 'card__link', 'View demo');
-    link.href = demo.href;
-    link.appendChild(el('span', 'sr-only', ': ' + title));
-    link.appendChild(el('span', 'arrow', '→')).setAttribute('aria-hidden', 'true');
-    body.appendChild(link);
+    if (demo.highlights && demo.highlights.length) body.appendChild(tagList(demo.highlights, 'Includes'));
+    body.appendChild(cardLink('View demo', demo.href, title));
 
     card.appendChild(body);
     return card;
   }
 
   function renderSample(sample, index) {
-    var ready = !sample.placeholder && sample.title && sample.href;
-    var card = el('article', 'card sample-card' + (ready ? '' : ' sample-card--soon'));
-
-    var icon = el('div', 'sample-card__icon');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>';
-    card.appendChild(icon);
+    var card = el('article', 'card demo-card sample-card');
+    card.dataset.variant = String(index % 3);
+    card.appendChild(browserFrame(sample.thumbnail, 'The ' + sample.name + ' data analysis sample'));
 
     var body = el('div', 'card__body');
-    body.appendChild(el('p', 'card__kicker', 'Data analysis sample ' + (index + 1)));
-    if (ready) {
-      body.appendChild(el('h3', 'card__title', sample.title));
-      if (sample.summary) body.appendChild(el('p', 'card__text', sample.summary));
-      if (sample.tools && sample.tools.length) {
-        var tags = el('ul', 'tags');
-        tags.setAttribute('aria-label', 'Tools used');
-        sample.tools.forEach(function (tool) { tags.appendChild(el('li', 'tag', tool)); });
-        body.appendChild(tags);
-      }
-      var link = el('a', 'card__link', 'Read the analysis');
-      link.href = sample.href;
-      link.appendChild(el('span', 'arrow', '→')).setAttribute('aria-hidden', 'true');
-      body.appendChild(link);
-    } else {
-      body.appendChild(el('h3', 'card__title', 'Coming soon'));
-      body.appendChild(el('p', 'card__text',
-        'A worked example from raw data to clear findings, with the dataset, the code and a short written summary.'));
-      body.appendChild(el('span', 'status-pill', 'In progress'));
+    body.appendChild(el('p', 'card__kicker', sample.category));
+    body.appendChild(el('h3', 'card__title', sample.name));
+    body.appendChild(el('p', 'card__text', sample.summary));
+    if (sample.source) {
+      body.appendChild(el('p', 'source-note' + (sample.real ? ' source-note--real' : ''), sample.source));
     }
+    if (sample.tools && sample.tools.length) body.appendChild(tagList(sample.tools, 'Tools used'));
+
+    var links = el('div', 'card__links');
+    links.appendChild(cardLink(sample.liveLabel || 'View it live', sample.href, sample.name));
+    if (sample.caseStudy) {
+      links.appendChild(cardLink('Read the case study', sample.caseStudy, sample.name, 'card__link--secondary'));
+    }
+    body.appendChild(links);
+
     card.appendChild(body);
     return card;
   }
