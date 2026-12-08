@@ -123,7 +123,7 @@ generate.py  ->  12 messy CSV exports  ->  clean.py  ->  clean table + cleaning 
 The main one: the cleaned table must equal the generator's ground truth, row for row.
 The others reconcile every summary table to the same net sales and order counts.
 
-The test suite in [`tests/`](tests/) (pytest, 47 tests) covers:
+The test suite in [`tests/`](tests/) (pytest, 48 tests) covers:
 
 - the cleaner against the ground truth, and each rule on small hand-written files (day-first dates, re-saved dates, a file mixing formats, refunds, duplicates, unknown products, bad totals);
 - the summary tables reconciling to the KPIs;
@@ -142,7 +142,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python build.py        # writes data/raw/*.csv, the .xlsx and preview/data.js (about 25 seconds)
-python -m pytest -q    # 47 tests
+python -m pytest -q    # 48 tests
 ```
 
 The data is seeded and the workbook has fixed timestamps, so every build gives the same numbers and a byte-identical file.
