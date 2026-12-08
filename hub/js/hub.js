@@ -1,9 +1,32 @@
 /*
- * Renders the hub's demo and sample cards from hub/js/content.js and wires the contact links.
- * Content lives in content.js; this file only turns it into markup.
+ * Renders the site's demo and sample cards from hub/js/content.js, wires the contact links
+ * and runs the small-screen menu. Content lives in content.js; this file only turns it into markup.
  */
 (function () {
   'use strict';
+
+  // Small-screen menu. The toggle stays hidden without JavaScript, when the links show inline.
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav-toggle');
+  if (header && toggle) {
+    var setOpen = function (open) {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    header.querySelectorAll('.nav a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
 
   var content = window.HUB_CONTENT;
   if (!content) return;
@@ -126,10 +149,18 @@
     sampleGrid.replaceChildren.apply(sampleGrid, content.samples.map(renderSample));
   }
 
+  // Keep the hero panel's counts in step with the cards.
+  var counts = { demos: content.demos, samples: content.samples };
+  document.querySelectorAll('[data-count]').forEach(function (node) {
+    var list = counts[node.getAttribute('data-count')];
+    if (list) node.textContent = String(list.length);
+  });
+
   var contact = content.contact || {};
   document.querySelectorAll('[data-contact]').forEach(function (link) {
     var key = link.getAttribute('data-contact');
-    var value = contact[key];
+    var fallback = link.getAttribute('data-contact-fallback');
+    var value = contact[key] || (fallback && contact[fallback]);
     if (!value) return;
     link.href = key === 'email' ? 'mailto:' + value : value;
     if (key === 'email') {

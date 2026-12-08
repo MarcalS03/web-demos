@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marcal Soteras - Websites and data analysis for small businesses</title>
-  <meta name="description" content="Freelance web developer and data analyst in Dundalk, Ireland. Fast, mobile-friendly websites and clear data analysis for small businesses, with live demo sites to explore.">
+  <title>Soteras Digital - Websites and data analysis for small businesses</title>
+  <meta name="description" content="Soteras Digital builds fast, mobile-friendly websites for small businesses and turns messy spreadsheets into clear reports and dashboards. Based in Ireland, working remotely. Websites from €80, data work from €45.">
   <link rel="canonical" href="https://marcals03.github.io/web-demos/">
   <meta name="theme-color" content="#F7F9FC">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Marcal Soteras">
-  <meta property="og:title" content="Websites that work. Data that makes sense.">
-  <meta property="og:description" content="Freelance web developer and data analyst helping small businesses get online and understand their numbers. See the demo sites and data samples.">
+  <meta property="og:site_name" content="Soteras Digital">
+  <meta property="og:title" content="Soteras Digital - Websites and data reports for small businesses">
+  <meta property="og:description" content="Fast, mobile-friendly websites and clear data reports for small businesses, at fixed starting prices. Based in Ireland, working remotely.">
   <meta property="og:url" content="https://marcals03.github.io/web-demos/">
   <meta property="og:image" content="https://marcals03.github.io/web-demos/hub/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Marcal Soteras: websites that work, data that makes sense.">
+  <meta property="og:image:alt" content="Soteras Digital: websites and data reports for small businesses.">
   <meta property="og:locale" content="en_IE">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -24,22 +24,71 @@
   <link rel="preload" href="hub/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="hub/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="hub/css/hub.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Soteras Digital",
+    "url": "https://marcals03.github.io/web-demos/",
+    "logo": "https://marcals03.github.io/web-demos/hub/img/logo.svg",
+    "image": "https://marcals03.github.io/web-demos/hub/img/og-image.png",
+    "description": "Websites and data analysis for small businesses: fast, mobile-friendly sites and clear reports, dashboards and spreadsheet automation.",
+    "founder": {
+      "@type": "Person",
+      "name": "Marcal Soteras",
+      "jobTitle": "Web developer and data analyst",
+      "knowsLanguage": ["en", "es", "ca"]
+    },
+    "address": { "@type": "PostalAddress", "addressCountry": "IE" },
+    "areaServed": [
+      { "@type": "Country", "name": "Ireland" },
+      { "@type": "Place", "name": "Worldwide (remote)" }
+    ],
+    "knowsLanguage": ["en", "es", "ca"],
+    "sameAs": [
+      "https://www.fiverr.com/mzinoo",
+      "https://www.upwork.com/freelancers/~018e4a704d86bf5fe7",
+      "https://github.com/MarcalS03"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        { "@type": "Offer", "name": "One-page website", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 80, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Website, up to 5 pages", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 150, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Website, up to 8 pages", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 250, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Data clean-up and summary", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 45, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Dashboard and insights", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 120, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Full analysis and automation", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 240, "priceCurrency": "EUR" } }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="brand" href="./">
-        <span class="brand__mark" aria-hidden="true">M</span>
-        <span class="brand__name">Marcal Soteras</span>
+      <a class="brand" href="./" aria-label="Soteras Digital, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <path d="M11 5H6v22h5M21 5h5v22h-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="4" fill="#B4501E"/>
+        </svg>
+        <span class="brand__word">Soteras <span>Digital</span></span>
       </a>
-      <nav aria-label="Main">
-        <ul class="nav">
-          <li class="nav__item"><a href="#demos">Web demos</a></li>
-          <li class="nav__item"><a href="#data">Data analysis</a></li>
+      <nav class="site-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" hidden>
+          <span class="sr-only">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+        </button>
+        <ul class="nav" id="nav-menu">
+          <li class="nav__item"><a href="#services">Services</a></li>
+          <li class="nav__item"><a href="#work">Work</a></li>
           <li class="nav__item"><a href="#how">How I work</a></li>
-          <li><a class="btn btn--dark btn--sm" href="#contact">Get in touch</a></li>
+          <li class="nav__item"><a href="#about">About</a></li>
+          <li class="nav__cta"><a class="btn btn--dark btn--sm" href="#contact">Get in touch</a></li>
         </ul>
       </nav>
     </div>
@@ -49,52 +98,90 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <p class="pill"><span class="pill__badge">Available</span> Freelance · Dundalk, Ireland</p>
-          <h1 id="hero-title">Websites that work. <span class="accent">Data that makes sense.</span></h1>
-          <p class="lede">I'm a web developer and data analyst helping small businesses get online and understand their numbers. Browse the demo sites and data samples, then pick the package that fits.</p>
+          <p class="pill">Ireland · Remote</p>
+          <h1 id="hero-title">Websites and data reports <span class="accent">for small businesses.</span></h1>
+          <p class="lede">Soteras Digital builds fast, mobile-friendly websites and turns messy spreadsheets into clear reports and dashboards. Fixed prices, remote by email, and you own everything.</p>
           <div class="actions">
-            <a class="btn btn--primary" href="#demos">See the web demos</a>
-            <a class="btn btn--light" data-contact="fiverr" href="#contact">Hire me on Fiverr</a>
-            <a class="btn btn--light" data-contact="upwork" href="#contact">Upwork</a>
+            <a class="btn btn--primary" href="#services">See services &amp; prices</a>
+            <a class="btn btn--light" href="#work">View the work</a>
           </div>
-          <dl class="offer">
-            <div><dt>Web development</dt><dd>Fast, mobile-first sites</dd></div>
-            <div><dt>Data analysis</dt><dd>Clear reports &amp; dashboards</dd></div>
-          </dl>
+          <ul class="trust">
+            <li>From €80 for a website</li>
+            <li>From €45 for data work</li>
+            <li>Remote, email-first</li>
+          </ul>
         </div>
 
-        <div class="hero__panel" aria-hidden="true">
-          <div class="browser">
-            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">marcals03.github.io/web-demos</span></div>
-            <div class="mock">
-              <span class="mock__nav"></span>
-              <span class="mock__title"></span>
-              <span class="mock__title mock__title--short"></span>
-              <span class="mock__btn"></span>
-              <span class="mock__cols"><span></span><span></span><span></span></span>
-            </div>
-          </div>
-          <div class="panel-row">
-            <div class="mini">
-              <span class="mini__label">Demo websites</span>
-              <span class="mini__value">3</span>
-              <span class="mini__note">Café · Trades · Brand</span>
-            </div>
-            <div class="mini">
-              <span class="mini__label">Data samples</span>
-              <span class="mini__value">3</span>
-              <span class="mini__note">Excel · Cleaning · Dashboard</span>
-            </div>
-          </div>
+        <div class="hero__panel">
+          <div class="panel__head" aria-hidden="true"><span>Services</span><span>Starting prices</span></div>
+          <a class="svc" href="#services">
+            <span class="svc__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+            </span>
+            <span class="svc__text"><strong>Small-business website</strong><span>One page to 8 pages, hosting set up</span></span>
+            <span class="price"><small>from</small> €80</span>
+          </a>
+          <a class="svc svc--data" href="#services">
+            <span class="svc__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            </span>
+            <span class="svc__text"><strong>Data analysis &amp; reports</strong><span>Clean-up, dashboards, automation</span></span>
+            <span class="price"><small>from</small> €45</span>
+          </a>
+          <dl class="stats">
+            <div><dt>demo websites</dt><dd data-count="demos">3</dd></div>
+            <div><dt>data samples</dt><dd data-count="samples">5</dd></div>
+            <div><dt>yours to keep</dt><dd>100%</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="demos" class="section" aria-labelledby="demos-title">
+    <section id="services" class="section section--tint" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Web development</p>
-          <h2 id="demos-title">Web demos</h2>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Two services, clear starting prices</h2>
+          <p class="section__lede">Every price is a starting price in euro for a typical job. You get a fixed quote before any work begins, and nothing is charged until you agree it.</p>
+        </div>
+
+        <div class="grid grid--2 tracks">
+          <article class="card track" aria-labelledby="track-web">
+            <h3 id="track-web" class="track__title"><span class="track__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>Websites</h3>
+            <p class="track__intro">Fast, mobile-first sites that tell customers who you are, what you offer and how to reach you. Hosting set-up included.</p>
+            <ul class="tiers">
+              <li class="tier"><div><strong>One-page website</strong><span>Your business, services and contact details on one fast page.</span></div><p class="tier__price"><small>from</small> €80</p></li>
+              <li class="tier"><div><strong>Up to 5 pages</strong><span>Menu or services, gallery, about and contact pages.</span></div><p class="tier__price"><small>from</small> €150</p></li>
+              <li class="tier"><div><strong>Up to 8 pages</strong><span>A bigger site with extra sections and basic SEO.</span></div><p class="tier__price"><small>from</small> €250</p></li>
+            </ul>
+            <div class="track__links">
+              <a class="btn btn--primary btn--sm" data-contact="fiverrWeb" data-contact-fallback="fiverr" href="#contact">Order on Fiverr</a>
+              <a class="btn btn--light btn--sm" href="#contact">Ask a question</a>
+            </div>
+          </article>
+
+          <article class="card track track--data" aria-labelledby="track-data">
+            <h3 id="track-data" class="track__title"><span class="track__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Data analysis</h3>
+            <p class="track__intro">Spreadsheets, exports and survey results turned into clear answers, with the files to repeat the work.</p>
+            <ul class="tiers">
+              <li class="tier"><div><strong>Clean-up &amp; summary</strong><span>One dataset tidied, with a short summary of what it says.</span></div><p class="tier__price"><small>from</small> €45</p></li>
+              <li class="tier"><div><strong>Dashboard &amp; insights</strong><span>An Excel or web dashboard plus the key findings in plain words.</span></div><p class="tier__price"><small>from</small> €120</p></li>
+              <li class="tier"><div><strong>Full analysis &amp; automation</strong><span>A deeper analysis and a script that rebuilds the report for you.</span></div><p class="tier__price"><small>from</small> €240</p></li>
+            </ul>
+            <div class="track__links">
+              <a class="btn btn--teal btn--sm" data-contact="fiverrData" data-contact-fallback="fiverr" href="#contact">Order on Fiverr</a>
+              <a class="btn btn--light btn--sm" href="#contact">Ask a question</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Work · Websites</p>
+          <h2 id="work-title">Demo websites</h2>
           <p class="section__lede">Three example websites for made-up local businesses. Each one is a complete, mobile-friendly site you can click through, the same kind of site I can build for you.</p>
         </div>
         <!-- Cards are rendered from hub/js/content.js. The list below is the no-JavaScript fallback. -->
@@ -111,9 +198,9 @@
     <section id="data" class="section section--tint" aria-labelledby="data-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Data analysis</p>
+          <p class="eyebrow">Work · Data analysis</p>
           <h2 id="data-title">Data analysis samples</h2>
-          <p class="section__lede">Three practical analyses: cleaning messy data, finding what matters and presenting it so a busy owner can act on it. Two use made-up businesses with generated data; one uses real public figures.</p>
+          <p class="section__lede">Five practical pieces of data work that clean, collect or present data so a busy owner can act on it. Three use made-up businesses with generated data, one scrapes a public practice shop and one uses real public figures.</p>
         </div>
         <!-- Cards are rendered from hub/js/content.js. The list below is the no-JavaScript fallback. -->
         <div id="sample-grid" class="grid grid--3">
@@ -121,6 +208,8 @@
             <li><a href="data-samples/excel-sales-dashboard/">Saltmarsh Café sales dashboard (Excel dashboard, sample data)</a></li>
             <li><a href="data-samples/data-cleaning-automation/report/">Tidewell monthly report, automated (data cleaning and automation, sample data)</a></li>
             <li><a href="data-samples/public-data-dashboard/">Irish retail: selling more, or charging more? (interactive dashboard, real CSO data)</a></li>
+            <li><a href="data-samples/web-scraping/">Competitor price and stock monitor (web scraping, public practice site)</a></li>
+            <li><a href="data-samples/spreadsheet-automation/">Tidewell job tracker (spreadsheet automation, sample data)</a></li>
           </ul>
         </div>
       </div>
@@ -130,38 +219,32 @@
       <div class="wrap">
         <div class="section__head">
           <p class="eyebrow">How I work</p>
-          <h2 id="how-title">Simple packages, clear steps</h2>
-          <p class="section__lede">Pick a package on Fiverr or Upwork, or message me first if you're not sure what you need.</p>
+          <h2 id="how-title">Remote, simple and fixed-price</h2>
+          <p class="section__lede">Pick a package on Fiverr or Upwork, or get in touch first if you're not sure what you need.</p>
         </div>
 
-        <div class="grid grid--2 packages">
-          <article class="card package">
-            <div class="package__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg>
-            </div>
-            <h3>Small-business website</h3>
-            <p>A fast, good-looking site that tells customers who you are, what you offer and how to reach you.</p>
-            <ul class="checks">
-              <li>Mobile-first design that works on every screen</li>
-              <li>One page or several: menu, services, gallery, contact</li>
-              <li>Basic SEO, so local customers can find you</li>
-              <li>Free hosting set-up and a simple handover</li>
-            </ul>
-          </article>
-          <article class="card package">
-            <div class="package__icon package__icon--teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
-            </div>
-            <h3>Data analysis &amp; reporting</h3>
-            <p>Turn spreadsheets, sales exports or survey results into answers you can use.</p>
-            <ul class="checks">
-              <li>Data cleaning and tidy, reusable spreadsheets</li>
-              <li>Charts and dashboards that are easy to read</li>
-              <li>A short written summary of what the numbers mean</li>
-              <li>The code or workbook, so the work can be repeated</li>
-            </ul>
-          </article>
-        </div>
+        <ul class="grid grid--4 principles">
+          <li class="card principle">
+            <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <h3>Remote, email-first</h3>
+            <p>Everything is agreed by email, so you always have it in writing. Calls only if you ask for one.</p>
+          </li>
+          <li class="card principle">
+            <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg></span>
+            <h3>A free homepage mockup</h3>
+            <p>Local business in Ireland? I'll mock up your new homepage for free, so you can see it before you decide.</p>
+          </li>
+          <li class="card principle">
+            <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+            <h3>Fixed price, up front</h3>
+            <p>Scope, price and delivery date agreed before I start. No hourly billing, no surprises.</p>
+          </li>
+          <li class="card principle">
+            <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg></span>
+            <h3>You own everything</h3>
+            <p>Your domain, hosting, code, files and data stay in your name. Nothing is locked to me.</p>
+          </li>
+        </ul>
 
         <ol class="steps">
           <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Tell me what you need</h3><p>A quick message about your business and your goal.</p></li>
@@ -172,11 +255,28 @@
       </div>
     </section>
 
+    <section id="about" class="section section--tint" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about__copy">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hi, I'm Marcal Soteras</h2>
+          <p>Soteras Digital is my one-person studio for websites and data work. I'm a web developer and data analyst based in Ireland, and I build the kind of things you see on this page: fast, simple websites for local businesses and practical data work that saves owners time every week.</p>
+          <p>You deal with me from the first email to the handover, and I explain what I've built in plain words, not jargon.</p>
+        </div>
+        <dl class="card facts">
+          <div><dt>Education</dt><dd>BSc (Hons) in Computing, Data Analytics &amp; Big Data, First Class Honours</dd></div>
+          <div><dt>Languages</dt><dd>English, Spanish and Catalan</dd></div>
+          <div><dt>Based in</dt><dd>Ireland, working remotely</dd></div>
+          <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Python, pandas, Excel and Google Sheets</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
         <div>
           <h2 id="contact-title">Have a project in mind?</h2>
-          <p>Message me on Fiverr or Upwork, or send an email. I work in English, Spanish and Catalan.</p>
+          <p>Tell me about your business and what you need, and I'll reply with a fixed quote. Message me on Fiverr or Upwork, or send an email. I work in English, Spanish and Catalan.</p>
         </div>
         <div class="actions">
           <a class="btn btn--primary" data-contact="fiverr" href="#contact">Hire me on Fiverr</a>
@@ -189,7 +289,7 @@
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
-      <p>© 2026 Marcal Soteras · Dundalk, Ireland</p>
+      <p>© 2026 Soteras Digital · Marcal Soteras · Ireland</p>
       <p>Built with plain HTML, CSS and JavaScript · <a href="https://github.com/MarcalS03/web-demos">Source on GitHub</a></p>
     </div>
   </footer>
