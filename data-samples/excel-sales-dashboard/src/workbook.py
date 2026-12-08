@@ -279,8 +279,10 @@ def build_dashboard(ws, summary_ws, s: Summary, pos: dict, findings: list[dict],
     t = ws["B2"]
     t.value = "Saltmarsh Café & Kitchen  ·  Sales dashboard 2025"
     t.font, t.alignment = font(20, True, "FFFFFF", HEAD_FONT), Alignment(indent=1, vertical="center")
-    first = dt.date.fromisoformat(k["first_day"]).strftime("%-d %b")
-    last = dt.date.fromisoformat(k["last_day"]).strftime("%-d %b %Y")
+    first_day = dt.date.fromisoformat(k["first_day"])
+    last_day = dt.date.fromisoformat(k["last_day"])
+    first = f"{first_day.day} {first_day:%b}"
+    last = f"{last_day.day} {last_day:%b %Y}"
     sub = ws["B3"]
     sub.value = (f"Fictional business, synthetic data  ·  {first} - {last}  ·  {k['trading_days']} trading days  ·  "
                  f"cleaned from 12 till exports ({counts['Raw rows read']:,} raw rows)")
