@@ -191,3 +191,13 @@ UNHINTED = "EUR 7.00 matches no invoice."
 )
 def test_leak_text_only_claims_likely_invoices_that_exist(result, details, expected):
     assert expected in _leak_sentence(build_report(result, "2026-11"), details)
+
+
+def test_unlinked_sterling_invoice_with_no_date_shows_its_sterling_amount(undated):
+    checks = undated.log.to_check()
+    detail = checks.loc[checks["record"] == "INV-10109", "detail"]
+    unlinked = [d for d in detail if "no matching job found" in d]
+    assert unlinked, "INV-10109 should be flagged as matching no job"
+    assert "nan" not in unlinked[0]
+    gross = undated.invoices.set_index("invoice_no").loc["INV-10109", "gross"]
+    assert f"£{gross:,.2f}" in unlinked[0]

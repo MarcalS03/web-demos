@@ -245,12 +245,17 @@ def attach_customers_to_unlinked(invoices: pd.DataFrame, customers: pd.DataFrame
         matches = customers[customers["name"].map(lambda n, c=inv["contact"]: bool(c) and names_compatible(c, n))]
         if len(matches) == 1:
             invoices.at[i, "customer_id"] = matches["customer_id"].iat[0]
+        # An undated sterling invoice has no euro amount, so show it in sterling.
+        if inv["currency"] == "GBP" and pd.isna(inv["gross_eur"]) and pd.notna(inv["gross"]):
+            amount = f"£{inv['gross']:,.2f}"
+        else:
+            amount = f"€{inv['gross_eur'] or 0:,.2f}"
         log.review(
             "unlinked_invoice",
             SOURCE,
             inv["row"],
             inv["invoice_no"],
-            f"{inv['contact'] or 'No contact'}, {inv['description']}, €{inv['gross_eur'] or 0:,.2f}: "
+            f"{inv['contact'] or 'No contact'}, {inv['description']}, {amount}: "
             "no matching job found",
         )
     return invoices
