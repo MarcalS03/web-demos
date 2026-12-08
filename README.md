@@ -38,8 +38,9 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the page.
+  These values are intentionally empty until real ones exist, so every contact button points to the contact section and the email button reads "Email me".
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
-  Entries marked `placeholder: true` show a "name coming soon" style until real details are added.
+  A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
 - `samples` holds the data analysis samples.
   An empty slot shows a "coming soon" card.
 

@@ -6,18 +6,18 @@
  * - samples: data analysis samples; leave an entry as a placeholder to show a "coming soon" card.
  *
  * Fields marked PLACEHOLDER still need real values.
- * Set `placeholder: false` on a demo once its name, tagline and thumbnail are filled in.
+ * Contact values stay empty until real ones exist; empty buttons fall back to the #contact section.
+ * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  */
 window.HUB_CONTENT = {
   contact: {
-    fiverr: 'https://www.fiverr.com/', // PLACEHOLDER: your Fiverr profile URL
-    upwork: 'https://www.upwork.com/', // PLACEHOLDER: your Upwork profile URL
-    email: 'hello@example.com' // PLACEHOLDER: a public work email (not your personal one)
+    fiverr: '', // PLACEHOLDER: fill in later with your Fiverr profile URL
+    upwork: '', // PLACEHOLDER: fill in later with your Upwork profile URL
+    email: '' // PLACEHOLDER: fill in later with a public work email (not your personal one)
   },
 
   demos: [
     {
-      placeholder: true,
       category: 'Restaurant & café',
       name: '', // PLACEHOLDER: business name, e.g. 'The Corner Café'
       tagline: '', // PLACEHOLDER: one short line about the site
@@ -26,7 +26,6 @@ window.HUB_CONTENT = {
       highlights: ['Menu', 'Opening hours', 'Bookings']
     },
     {
-      placeholder: true,
       category: 'Trades & services',
       name: '', // PLACEHOLDER
       tagline: '', // PLACEHOLDER
@@ -35,7 +34,6 @@ window.HUB_CONTENT = {
       highlights: ['Services', 'Reviews', 'Quote request']
     },
     {
-      placeholder: true,
       category: 'Personal brand',
       name: '', // PLACEHOLDER
       tagline: '', // PLACEHOLDER
