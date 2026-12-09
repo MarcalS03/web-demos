@@ -61,7 +61,7 @@
   .kpi b { display: block; font: 800 34px "Plus Jakarta Sans"; color: var(--navy); letter-spacing: -0.01em; margin-top: 2px; }
   .kpi.bad { border-top-color: var(--bad); } .kpi.bad b { color: var(--bad); }
   .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; }
-  h3 { font: 700 16px "Plus Jakarta Sans"; color: var(--navy); margin-bottom: 6px; }
+  h2 { font: 700 16px "Plus Jakarta Sans"; color: var(--navy); margin-bottom: 6px; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; }
   th { text-align: left; font: 700 11.5px "Inter"; letter-spacing: 0.05em; color: var(--muted); border-bottom: 2px solid var(--navy); padding: 5px 6px; }
   td { padding: 5px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
@@ -109,9 +109,9 @@
       <div class="pick">Week starting <span class="dd" id="week"></span><small id="asof"></small></div>
       <div class="kpis" id="kpis"></div>
       <div class="split">
-        <div><h3>By engineer</h3><table id="engineers"></table>
-          <h3 style="margin-top:14px">Overdue invoices</h3><table id="ageing"></table></div>
-        <div><h3>Work done, last 8 weeks</h3><div class="chart" id="chart"></div><div class="chart-x" id="chart-x"></div></div>
+        <div><h2>By engineer</h2><table id="engineers"></table>
+          <h2 style="margin-top:14px">Overdue invoices</h2><table id="ageing"></table></div>
+        <div><h2>Work done, last 8 weeks</h2><div class="chart" id="chart"></div><div class="chart-x" id="chart-x"></div></div>
       </div>
     </div>
     <div class="tabs"><span>Start here</span><span class="on">Weekly report</span><span>Jobs</span><span>Price list</span><span>Settings</span></div>

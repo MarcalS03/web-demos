@@ -45,7 +45,11 @@
   /* ---------- Photo viewer ---------- */
   var lightbox = document.getElementById('lightbox');
   if (gallery && lightbox && typeof lightbox.showModal === 'function') {
-    var lbImg = lightbox.querySelector('.lightbox__figure img');
+    // The viewer's <img> is created here rather than in the markup, because an <img>
+    // needs a src and the viewer has no photo to show until one is opened.
+    var lbImg = document.createElement('img');
+    lbImg.alt = '';
+    lightbox.querySelector('.lightbox__figure').appendChild(lbImg);
     var lbCaption = lightbox.querySelector('.lightbox__caption');
     var lbCount = lightbox.querySelector('.lightbox__count');
     var current = 0;
