@@ -1,0 +1,11 @@
+{
+  "name": "soteras-digital-site",
+  "private": true,
+  "description": "Development checks for the Soteras Digital static site. The site itself needs no build step.",
+  "scripts": {
+    "check:html": "html-validate ."
+  },
+  "devDependencies": {
+    "html-validate": "11.21.1"
+  }
+}

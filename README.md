@@ -42,6 +42,8 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `data-samples/spreadsheet-automation/` | A job tracker for the made-up Tidewell plumber: Excel formulas plus a Google Sheets Apps Script menu (synthetic data). |
 | `fiverr-gallery/` | Fiverr gig gallery images: the three website gig images with the page and script that render them, and the data gig images in `data/`. |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
+| `.github/workflows/checks.yml` | Validates the HTML and checks links on every pull request (see [Checks](#checks)). |
+| `package.json`, `.htmlvalidate.mjs`, `.htmlvalidateignore`, `lychee.toml` | Settings for those checks. The site itself has no build step. |
 
 Each demo site and data sample lives in its own folder with its own `index.html`, so it is served at `https://soterasdigital.com/<folder>/`.
 
@@ -83,6 +85,27 @@ Every link inside the site is relative, while the canonical links, Open Graph ta
 
 The `Deploy to GitHub Pages` workflow publishes the repository root whenever `main` changes.
 It needs a one-time setting in the repository: **Settings > Pages > Build and deployment > Source = GitHub Actions**.
+
+## Checks
+
+The `Site checks` workflow runs on every pull request and every push to `main`, and fails if either check finds a problem:
+
+- **HTML validation** runs [html-validate](https://html-validate.org/) on every `.html` file against the HTML standard, plus whole-page checks such as heading order.
+  Its settings are in `.htmlvalidate.mjs`, and `.htmlvalidateignore` lists the files it skips.
+- **Internal links** runs [lychee](https://lychee.cli.rs/) offline over every `.html` file, so every link, image, script and `#fragment` that points inside the site must resolve to a real file and id.
+  Its settings are in `lychee.toml`.
+
+Both skip the saved third-party pages in `data-samples/web-scraping/tests/fixtures/`, which are test data rather than pages of this site.
+External links are checked weekly (Mondays) and on demand from the Actions tab, never on a pull request, so a slow or bot-blocking outside site cannot fail one.
+
+To run the same checks locally from the repository root, with Node.js 22.22 or 24.8 or later and [lychee](https://lychee.cli.rs/guides/getting-started/) installed:
+
+```bash
+npm ci                     # installs html-validate, the only dependency
+npm run check:html         # HTML validation
+lychee --offline --config lychee.toml './**/*.html'   # internal links
+lychee --config lychee.toml './**/*.html'             # internal and external links
+```
 
 ## Screenshots
 

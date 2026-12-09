@@ -1,0 +1,23 @@
+# lychee link checker settings for the site checks (see "Checks" in README.md).
+# Pull requests run lychee with --offline (this site's own files only);
+# a weekly scheduled run also checks external links.
+
+# Check #fragment links against the ids in the target page.
+include_fragments = "anchor-only"
+
+# A link to a folder, such as "./#work", means that folder's index.html.
+index_files = ["index.html"]
+
+# Saved third-party pages the web-scraping sample's tests parse, not pages of this site.
+exclude_path = ["data-samples/web-scraping/tests/fixtures", "node_modules"]
+
+# External runs only: ride out slow or briefly failing hosts instead of failing the check.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+# Some hosts answer automated requests with 429 Too Many Requests; that still means the page exists.
+accept = ["200..=299", "429"]
+
+# OpenStreetMap's "#map=zoom/lat/lon" is read by the map's script, not an element id,
+# so drop it and check only that the map page itself loads.
+remap = ['^(https://www\.openstreetmap\.org/[^#]*)#map=.*$ $1']
