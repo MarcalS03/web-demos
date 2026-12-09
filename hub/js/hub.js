@@ -87,9 +87,17 @@
     return tags;
   }
 
+  // Links that leave the site open in a new tab so visitors keep their place here.
+  function openOffsiteInNewTab(link) {
+    if (!/^https?:$/.test(link.protocol) || link.hostname === location.hostname) return;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+
   function cardLink(text, href, title, className) {
     var link = el('a', 'card__link' + (className ? ' ' + className : ''), text);
     link.href = href;
+    openOffsiteInNewTab(link);
     link.appendChild(el('span', 'sr-only', ': ' + title));
     link.appendChild(el('span', 'arrow', '→')).setAttribute('aria-hidden', 'true');
     return link;
@@ -162,6 +170,7 @@
     var value = contact[key];
     if (!value) return;
     link.href = key === 'email' ? 'mailto:' + value : value;
+    openOffsiteInNewTab(link);
     if (key === 'email') {
       var label = link.querySelector('[data-contact-label]');
       if (label) label.textContent = value;

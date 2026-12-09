@@ -28,9 +28,10 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | --- | --- |
 | `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and contact. |
 | `privacy.html` | Privacy notice: what details are held for one-off outreach emails, where they came from and how to object. Linked from the site footer. |
+| `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, demo site cards and data samples. |
-| `hub/img/` | Logo (`logo.svg`), favicon, the 1200x630 share image (`og-image.png`) and the card thumbnails. |
+| `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `personal-brand/` | Demo website for a made-up personal brand. |

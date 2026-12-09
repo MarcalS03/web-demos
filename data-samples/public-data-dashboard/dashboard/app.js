@@ -164,6 +164,8 @@
     source.append('Source: CSO Retail Sales Index (RSM08) and online sales share (RSM07), updated ' + updated + '. ');
     var licence = document.createElement('a');
     licence.href = D.source.licence_url;
+    licence.target = '_blank';
+    licence.rel = 'noopener noreferrer';
     licence.textContent = 'CC BY 4.0';
     source.append(licence);
 
@@ -173,6 +175,8 @@
     D.source.tables.forEach(function (t, i) {
       var link = document.createElement('a');
       link.href = t.page;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       link.textContent = t.code + ' ' + t.title;
       about.append(link);
       about.append(i < D.source.tables.length - 1 ? ' and ' : '');
@@ -180,6 +184,8 @@
     about.append(', CSO update of ' + updated + '. Licensed under ');
     var lic = document.createElement('a');
     lic.href = D.source.licence_url;
+    lic.target = '_blank';
+    lic.rel = 'noopener noreferrer';
     lic.textContent = D.source.licence;
     about.append(lic, '. The figures here are rebased and summarised by this analysis.');
 
