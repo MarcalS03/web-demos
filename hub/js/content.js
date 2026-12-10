@@ -2,13 +2,16 @@
  * Soteras Digital site content - the one file to edit when details change.
  *
  * - contact: links used by every "Fiverr", "Upwork" and "Email" button on the page.
- *            This is the single place for the work email; privacy.html also writes it
- *            into its static markup so the address shows without JavaScript.
+ *            This is the main place for the work email. privacy.html also writes it into its
+ *            static markup so the address shows without JavaScript, and the service-card
+ *            "Order on Fiverr" and "Ask a question" buttons in index.html carry static copies
+ *            of the Fiverr link and email - keep all of them in step when these change.
  * - demos:   one entry per demo website card, in display order.
  * - samples: one entry per data analysis sample card, in display order.
  *
  * Thumbnails live in hub/img/; see "Updating the site" in README.md for their size and format.
- * An empty contact value makes its buttons fall back to the #contact section.
+ * An empty contact value makes the contact section's buttons fall back to the #contact section;
+ * the service-card buttons keep their static index.html links, so edit those too.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  * A sample card shows a drawn placeholder until its thumbnail is filled in.
  */
@@ -55,8 +58,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/excel-sales-dashboard/',
       liveLabel: 'View the dashboard',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/excel-sales-dashboard',
-      thumbnail: 'hub/img/excel-sales-dashboard.webp',
-      tools: ['Excel', 'Python', 'pandas', 'openpyxl']
+      thumbnail: 'hub/img/excel-sales-dashboard.webp'
     },
     {
       category: 'Data cleaning & automation',
@@ -66,8 +68,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/data-cleaning-automation/report/',
       liveLabel: 'View the report',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/data-cleaning-automation',
-      thumbnail: 'hub/img/data-cleaning-automation.webp',
-      tools: ['Python', 'pandas', 'openpyxl', 'pytest']
+      thumbnail: 'hub/img/data-cleaning-automation.webp'
     },
     {
       category: 'Interactive dashboard',
@@ -78,8 +79,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/public-data-dashboard/',
       liveLabel: 'View the dashboard',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/public-data-dashboard',
-      thumbnail: 'hub/img/public-data-dashboard.webp',
-      tools: ['Python', 'pandas', 'Plotly.js', 'JavaScript']
+      thumbnail: 'hub/img/public-data-dashboard.webp'
     },
     {
       category: 'Web scraping',
@@ -89,8 +89,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/web-scraping/',
       liveLabel: 'View the summary',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/web-scraping',
-      thumbnail: 'hub/img/web-scraping.webp',
-      tools: ['Python', 'requests', 'BeautifulSoup', 'openpyxl']
+      thumbnail: 'hub/img/web-scraping.webp'
     },
     {
       category: 'Spreadsheet automation',
@@ -100,8 +99,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/spreadsheet-automation/',
       liveLabel: 'View the preview',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/spreadsheet-automation',
-      thumbnail: 'hub/img/spreadsheet-automation.webp',
-      tools: ['Excel', 'Google Sheets', 'Apps Script', 'Python']
+      thumbnail: 'hub/img/spreadsheet-automation.webp'
     }
   ]
 };
