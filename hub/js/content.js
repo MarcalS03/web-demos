@@ -2,13 +2,16 @@
  * Soteras Digital site content - the one file to edit when details change.
  *
  * - contact: links used by every "Fiverr", "Upwork" and "Email" button on the page.
- *            This is the single place for the work email; privacy.html also writes it
- *            into its static markup so the address shows without JavaScript.
+ *            This is the main place for the work email. privacy.html also writes it into its
+ *            static markup so the address shows without JavaScript, and the service-card
+ *            "Order on Fiverr" and "Ask a question" buttons in index.html carry static copies
+ *            of the Fiverr link and email - keep all of them in step when these change.
  * - demos:   one entry per demo website card, in display order.
  * - samples: one entry per data analysis sample card, in display order.
  *
  * Thumbnails live in hub/img/; see "Updating the site" in README.md for their size and format.
- * An empty contact value makes its buttons fall back to the #contact section.
+ * An empty contact value makes the contact section's buttons fall back to the #contact section;
+ * the service-card buttons keep their static index.html links, so edit those too.
  * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
  * A sample card shows a drawn placeholder until its thumbnail is filled in.
  */

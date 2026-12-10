@@ -65,8 +65,9 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the page.
-  `email` is the one place for the work email, used by the contact section and the privacy notice (`privacy.html` also repeats it in its static markup so it shows without JavaScript; keep the two in sync).
-  An empty value makes its buttons point to the contact section (an empty email also makes the email button read "Email me").
+  `email` is the one place for the work email, used by the contact section and the privacy notice (`privacy.html` also repeats it in its static markup so it shows without JavaScript).
+  The service-card "Order on Fiverr" and "Ask a question" buttons in `index.html` also carry static copies of the Fiverr link and the email; keep all of these in sync when they change.
+  An empty value makes the contact section's buttons point to the contact section, while the service-card buttons keep their static links (an empty email also makes the email button read "Email me").
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
 - `samples` holds one entry per data analysis sample: name, summary, data source note, live link, case study link and thumbnail.
