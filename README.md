@@ -69,7 +69,7 @@ Open `hub/js/content.js` and edit the data there:
   An empty value makes its buttons point to the contact section (an empty email also makes the email button read "Email me").
 - `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
   A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
-- `samples` holds one entry per data analysis sample: name, summary, data source note, tools, live link, case study link and thumbnail.
+- `samples` holds one entry per data analysis sample: name, summary, data source note, live link, case study link and thumbnail.
   A card shows a drawn placeholder while its thumbnail is empty.
 
 The demo and sample counts in the hero panel follow the number of entries in `demos` and `samples`.

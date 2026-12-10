@@ -55,8 +55,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/excel-sales-dashboard/',
       liveLabel: 'View the dashboard',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/excel-sales-dashboard',
-      thumbnail: 'hub/img/excel-sales-dashboard.webp',
-      tools: ['Excel', 'Python', 'pandas', 'openpyxl']
+      thumbnail: 'hub/img/excel-sales-dashboard.webp'
     },
     {
       category: 'Data cleaning & automation',
@@ -66,8 +65,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/data-cleaning-automation/report/',
       liveLabel: 'View the report',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/data-cleaning-automation',
-      thumbnail: 'hub/img/data-cleaning-automation.webp',
-      tools: ['Python', 'pandas', 'openpyxl', 'pytest']
+      thumbnail: 'hub/img/data-cleaning-automation.webp'
     },
     {
       category: 'Interactive dashboard',
@@ -78,8 +76,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/public-data-dashboard/',
       liveLabel: 'View the dashboard',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/public-data-dashboard',
-      thumbnail: 'hub/img/public-data-dashboard.webp',
-      tools: ['Python', 'pandas', 'Plotly.js', 'JavaScript']
+      thumbnail: 'hub/img/public-data-dashboard.webp'
     },
     {
       category: 'Web scraping',
@@ -89,8 +86,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/web-scraping/',
       liveLabel: 'View the summary',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/web-scraping',
-      thumbnail: 'hub/img/web-scraping.webp',
-      tools: ['Python', 'requests', 'BeautifulSoup', 'openpyxl']
+      thumbnail: 'hub/img/web-scraping.webp'
     },
     {
       category: 'Spreadsheet automation',
@@ -100,8 +96,7 @@ window.HUB_CONTENT = {
       href: 'data-samples/spreadsheet-automation/',
       liveLabel: 'View the preview',
       caseStudy: 'https://github.com/MarcalS03/web-demos/tree/main/data-samples/spreadsheet-automation',
-      thumbnail: 'hub/img/spreadsheet-automation.webp',
-      tools: ['Excel', 'Google Sheets', 'Apps Script', 'Python']
+      thumbnail: 'hub/img/spreadsheet-automation.webp'
     }
   ]
 };

@@ -134,7 +134,6 @@
     if (sample.source) {
       body.appendChild(el('p', 'source-note' + (sample.real ? ' source-note--real' : ''), sample.source));
     }
-    if (sample.tools && sample.tools.length) body.appendChild(tagList(sample.tools, 'Tools used'));
 
     var links = el('div', 'card__links');
     links.appendChild(cardLink(sample.liveLabel || 'View it live', sample.href, sample.name));
