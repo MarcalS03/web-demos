@@ -723,24 +723,6 @@ svg {
   transform: translateX(3px);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tag {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: #233F99;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
 /* Demo cards */
 
 .demo-card {
