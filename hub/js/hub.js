@@ -80,11 +80,15 @@
     return frame;
   }
 
-  // Links that leave the site, email links included, open in a new tab so visitors keep their place here.
-  function openOffsiteInNewTab(link) {
-    var offsite = link.protocol === 'mailto:' ||
-      (/^https?:$/.test(link.protocol) && link.hostname !== location.hostname);
-    if (!offsite) return;
+  // Every link that leaves the current page opens in a new tab, so the
+  // homepage stays open behind demos, samples and other pages. Only in-page
+  // anchors (#contact, #work) keep navigating in place.
+  function openInNewTabIfLeavingPage(link) {
+    var samePage = /^https?:$/.test(link.protocol) &&
+      link.origin === location.origin &&
+      link.pathname === location.pathname &&
+      link.search === location.search;
+    if (samePage) return;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
   }
@@ -92,7 +96,7 @@
   function cardLink(text, href, title, className) {
     var link = el('a', 'card__link' + (className ? ' ' + className : ''), text);
     link.href = href;
-    openOffsiteInNewTab(link);
+    openInNewTabIfLeavingPage(link);
     link.appendChild(el('span', 'sr-only', ': ' + title));
     link.appendChild(el('span', 'arrow', '→')).setAttribute('aria-hidden', 'true');
     return link;
@@ -163,7 +167,7 @@
     var value = contact[key];
     if (!value) return;
     link.href = key === 'email' ? 'mailto:' + value : value;
-    openOffsiteInNewTab(link);
+    openInNewTabIfLeavingPage(link);
     if (key === 'email') {
       var label = link.querySelector('[data-contact-label]');
       if (label) label.textContent = value;
