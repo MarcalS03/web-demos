@@ -80,7 +80,6 @@
     return frame;
   }
 
-  // Links that leave the site, email links included, open in a new tab so visitors keep their place here.
   // Every link that leaves the current page opens in a new tab, so the
   // homepage stays open behind demos, samples and other pages. Only in-page
   // anchors (#contact, #work) keep navigating in place.
