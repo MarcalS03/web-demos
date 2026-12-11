@@ -530,33 +530,6 @@ svg {
   letter-spacing: 0;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 12px 0 0;
-}
-
-.stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.stats dt {
-  color: var(--muted);
-  font-size: 0.78125rem;
-}
-
-.stats dd {
-  margin: 0;
-  font: 800 1.375rem/1.2 var(--font-head);
-}
-
 /* Browser frame around card screenshots */
 
 .browser {
@@ -1364,9 +1337,5 @@ svg {
   .svc {
     gap: 12px;
     padding: 14px 12px;
-  }
-
-  .stats {
-    gap: 8px;
   }
 }
