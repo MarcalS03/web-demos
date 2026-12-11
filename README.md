@@ -74,7 +74,6 @@ Open `hub/js/content.js` and edit the data there:
 - `samples` holds one entry per data analysis sample: name, summary, data source note, live link, case study link and thumbnail.
   A card shows a drawn placeholder while its thumbnail is empty.
 
-The demo and sample counts in the hero panel follow the number of entries in `demos` and `samples`.
 Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.

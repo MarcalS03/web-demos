@@ -154,13 +154,6 @@
     sampleGrid.replaceChildren.apply(sampleGrid, content.samples.map(renderSample));
   }
 
-  // Keep the hero panel's counts in step with the cards.
-  var counts = { demos: content.demos, samples: content.samples };
-  document.querySelectorAll('[data-count]').forEach(function (node) {
-    var list = counts[node.getAttribute('data-count')];
-    if (list) node.textContent = String(list.length);
-  });
-
   var contact = content.contact || {};
   document.querySelectorAll('[data-contact]').forEach(function (link) {
     var key = link.getAttribute('data-contact');
