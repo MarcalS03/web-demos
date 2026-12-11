@@ -13,7 +13,7 @@ Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for
 
 | Service | Packages, starting prices in euro |
 | --- | --- |
-| Websites | One-page site from €80, up to 5 pages from €150, up to 8 pages from €250, all with hosting set-up. |
+| Websites | One-page site from €150, up to 5 pages from €250, up to 8 pages from €350, all with hosting set-up. |
 | Data analysis | Clean-up and summary from €45, dashboard and insights from €120, full analysis and automation from €240. |
 
 Every price is a starting price for a typical job, with a fixed quote agreed before any work begins.
@@ -28,6 +28,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | --- | --- |
 | `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and contact. |
 | `privacy.html` | Privacy notice: what details are held for one-off outreach emails, where they came from and how to object. Linked from the site footer. |
+| `robots.txt`, `sitemap.xml` | Crawler rules and the list of public pages for search engines. Add a new public page to `sitemap.xml`; leave out pages marked `noindex`. |
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, demo site cards and data samples. |
