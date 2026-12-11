@@ -28,24 +28,21 @@ window.HUB_CONTENT = {
       name: 'Saltmarsh Café & Kitchen',
       tagline: 'Local plates & proper coffee, a stroll from the bay.',
       href: 'restaurant/',
-      thumbnail: 'hub/img/restaurant.webp',
-      highlights: ['Tabbed menu', 'Hours & map', 'Table booking', 'Photo gallery']
+      thumbnail: 'hub/img/restaurant.webp'
     },
     {
       category: 'Trades & services',
       name: 'Tidewell Plumbing & Heating',
       tagline: 'Leaks fixed. Boilers serviced. No surprises on the bill.',
       href: 'trades/',
-      thumbnail: 'hub/img/trades.webp',
-      highlights: ['Price list', 'Reviews', 'Area map', 'Quote form']
+      thumbnail: 'hub/img/trades.webp'
     },
     {
       category: 'Personal brand',
       name: 'Fernlight Studio',
       tagline: 'Honest pictures of the days you’ll want to keep, by photographer Saorla Keane.',
       href: 'personal-brand/',
-      thumbnail: 'hub/img/personal-brand.webp',
-      highlights: ['Portfolio', 'Packages', 'Journal', 'Enquiry form']
+      thumbnail: 'hub/img/personal-brand.webp'
     }
   ],
 

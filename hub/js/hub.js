@@ -80,13 +80,6 @@
     return frame;
   }
 
-  function tagList(items, label) {
-    var tags = el('ul', 'tags');
-    tags.setAttribute('aria-label', label);
-    items.forEach(function (item) { tags.appendChild(el('li', 'tag', item)); });
-    return tags;
-  }
-
   // Links that leave the site, email links included, open in a new tab so visitors keep their place here.
   function openOffsiteInNewTab(link) {
     var offsite = link.protocol === 'mailto:' ||
@@ -117,7 +110,6 @@
     body.appendChild(el('h3', 'card__title', title));
     body.appendChild(el('p', 'card__text' + (demo.tagline ? '' : ' card__text--pending'),
       demo.tagline || 'Business name and tagline coming soon.'));
-    if (demo.highlights && demo.highlights.length) body.appendChild(tagList(demo.highlights, 'Includes'));
     body.appendChild(cardLink('View demo', demo.href, title));
 
     card.appendChild(body);
