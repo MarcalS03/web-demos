@@ -87,9 +87,11 @@
     return tags;
   }
 
-  // Links that leave the site open in a new tab so visitors keep their place here.
+  // Links that leave the site, email links included, open in a new tab so visitors keep their place here.
   function openOffsiteInNewTab(link) {
-    if (!/^https?:$/.test(link.protocol) || link.hostname === location.hostname) return;
+    var offsite = link.protocol === 'mailto:' ||
+      (/^https?:$/.test(link.protocol) && link.hostname !== location.hostname);
+    if (!offsite) return;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
   }
