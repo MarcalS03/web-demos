@@ -3,9 +3,9 @@
  *
  * - contact:  links used by every "Fiverr", "Upwork" and "Email" link on the site.
  *             This is the main place for the work email.
- * - booking:  where the free-mockup form on /book/ sends its answers. Leave endpoint empty
- *             until the form's Worker is live (worker/README.md); until then the form opens
- *             the visitor's email app with their answers filled in.
+ * - booking:  where the free-mockup form on /book/ sends its answers: the booking Worker
+ *             (worker/README.md). With endpoint empty, the form opens the visitor's email
+ *             app with their answers filled in instead.
  * - websites: the Websites carousel, one entry per project, in the order they show.
  *             Put a real client project first. kind is 'client' for a client's live site
  *             (link: "Visit the site") or 'demo' for a demo site (labelled "Demo site").
@@ -41,7 +41,7 @@ window.HUB_CONTENT = {
   },
 
   booking: {
-    endpoint: ''
+    endpoint: 'https://forms.soterasdigital.com/book'
   },
 
   websites: [
