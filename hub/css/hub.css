@@ -58,7 +58,8 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-head);
   line-height: 1.15;
   margin: 0;
@@ -530,7 +531,7 @@ svg {
   letter-spacing: 0;
 }
 
-/* Browser frame around card screenshots */
+/* Browser frame around project screenshots */
 
 .browser {
   overflow: hidden;
@@ -609,24 +610,7 @@ svg {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* A three-column grid on six tracks, so a last row of two cards shares the full width. */
-@media (min-width: 961px) {
-  .grid--3 {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .grid--3 > * {
-    grid-column: span 2;
-  }
-
-  .grid--3 > :nth-child(3n + 1):nth-last-child(2),
-  .grid--3 > :nth-child(3n + 1):nth-last-child(2) + * {
-    grid-column: span 3;
-  }
-}
-
 .fallback-list {
-  grid-column: 1 / -1;
   margin: 0;
   color: var(--muted);
 }
@@ -669,10 +653,6 @@ svg {
   font-size: 0.9375rem;
 }
 
-.card__text--pending {
-  font-style: italic;
-}
-
 .card__link {
   display: inline-flex;
   align-items: center;
@@ -696,22 +676,7 @@ svg {
   transform: translateX(3px);
 }
 
-/* Demo cards */
-
-.demo-card {
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.demo-card:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
-}
-
-.demo-card .browser {
-  margin: 14px 14px 0;
-}
+/* Project screenshots, or a drawn mini website until a screenshot exists */
 
 .thumb {
   width: 100%;
@@ -729,14 +694,6 @@ svg {
   padding: 16px 20px 0;
   overflow: hidden;
   background: linear-gradient(160deg, #E4EBFB, #F3F6FC 75%);
-}
-
-.demo-card[data-variant="1"] .thumb--placeholder {
-  background: linear-gradient(160deg, #DDF0EB, #F2F8F6 75%);
-}
-
-.demo-card[data-variant="2"] .thumb--placeholder {
-  background: linear-gradient(160deg, #ECE6F8, #F6F3FB 75%);
 }
 
 .thumb__page {
@@ -765,14 +722,6 @@ svg {
   margin-top: 4px;
   border-radius: 5px !important;
   background: var(--blue-soft);
-}
-
-.demo-card[data-variant="1"] .thumb__hero {
-  background: var(--teal-soft);
-}
-
-.demo-card[data-variant="2"] .thumb__hero {
-  background: #EDE7F9;
 }
 
 .thumb__line {
@@ -811,7 +760,7 @@ svg {
   letter-spacing: 0.02em;
 }
 
-/* Sample cards */
+/* Project details */
 
 .source-note {
   display: inline-flex;
@@ -856,6 +805,196 @@ svg {
 
 .card__link--secondary {
   color: var(--ink);
+}
+
+/* Work: a carousel of websites, then one of data projects */
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 72px;
+}
+
+.carousel {
+  min-width: 0;
+}
+
+.carousel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.carousel__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.carousel__title .track__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.carousel--data .track__icon {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.carousel__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.carousel__btn:hover {
+  border-color: #C5CEDC;
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  margin: 0 2px;
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #CBD3E0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel__dot[aria-current="true"]::before {
+  width: 18px;
+  background: var(--blue);
+}
+
+.carousel--data .carousel__dot[aria-current="true"]::before {
+  background: var(--teal);
+}
+
+/* Every slide sits in one scrolling row, so the row is as tall as the tallest
+   project and the page below never jumps as visitors move through them. */
+.carousel__track {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Positioned, so the hidden link labels inside (.sr-only) stay within the scrolling row. */
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.slide__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.slide__card .browser {
+  margin: 14px 0 14px 14px;
+}
+
+.slide__card .card__body {
+  padding: 22px 28px;
+}
+
+.slide__card .card__links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-top: 14px;
+}
+
+/* A testimonial sits under its own project. Without one, nothing is there. */
+.quote {
+  margin: 14px 0 0;
+  padding: 20px 22px;
+  background: var(--blue-soft);
+  border-radius: var(--radius);
+}
+
+.carousel--data .quote {
+  background: var(--teal-soft);
+}
+
+.quote__mark {
+  width: 26px;
+  height: 20px;
+  color: var(--blue);
+}
+
+.carousel--data .quote__mark {
+  color: var(--teal);
+}
+
+.quote blockquote {
+  margin: 10px 0 0;
+}
+
+.quote figcaption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+.quote figcaption strong {
+  display: block;
+  font: 700 0.9375rem/1.3 var(--font-head);
+}
+
+.quote figcaption span {
+  color: var(--muted);
 }
 
 /* Services */
@@ -943,38 +1082,6 @@ svg {
   font-size: 0.9375rem;
 }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin: 48px 0 0;
-  padding: 28px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.step__num {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 12px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  font: 700 0.875rem/1 var(--font-head);
-}
-
-.step h3 {
-  font-size: 1.0625rem;
-}
-
-.step p {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
 /* About */
 
 .about {
@@ -1020,32 +1127,66 @@ svg {
   font: 700 1.0625rem/1.4 var(--font-head);
 }
 
-/* Contact */
+/* Contact: the free-mockup band that closes the homepage */
 
 .contact {
-  padding: 72px 0;
+  padding: 88px 0;
   background: var(--ink);
   color: #fff;
 }
 
 .contact__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem);
+  gap: 28px;
 }
 
 .contact h2 {
-  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .contact p {
-  max-width: 32rem;
-  margin-top: 10px;
   color: #C4CDDB;
+}
+
+.contact__intro p {
+  max-width: 32rem;
+  margin-top: 14px;
+  font-size: 1.0625rem;
+}
+
+.contact__alts {
+  display: grid;
+  gap: 22px;
+}
+
+.contact__alt {
+  display: grid;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid #22324B;
+}
+
+.contact__alt p {
+  font-size: 0.9375rem;
+}
+
+.contact__alt strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font: 700 1rem/1.3 var(--font-head);
+}
+
+.contact__alt a:not(.btn) {
+  color: #fff;
+  text-underline-offset: 3px;
+}
+
+.contact__alt .btn {
+  justify-self: start;
 }
 
 .contact .btn--primary {
@@ -1462,23 +1603,12 @@ svg {
     max-width: 560px;
   }
 
-  .grid--3 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .demo-card {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .demo-card .browser {
-    flex: none;
-    width: 46%;
-    margin: 14px 0 14px 14px;
+  .work {
+    gap: 56px;
   }
 
   .about {
@@ -1488,10 +1618,6 @@ svg {
 
   .facts {
     max-width: 560px;
-  }
-
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1591,19 +1717,34 @@ svg {
   }
 
   .grid--4,
-  .grid--3,
   .grid--2 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .demo-card {
+  .carousel__title .track__icon {
+    display: none;
+  }
+
+  .carousel__dot {
+    width: 18px;
+  }
+
+  .slide__card {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
   }
 
-  .demo-card .browser {
-    width: auto;
+  .slide__card .browser {
     margin: 14px 14px 0;
+  }
+
+  .slide__card .card__body {
+    padding: 16px 18px 20px;
+  }
+
+  .quote {
+    padding: 18px;
   }
 
   .track {
@@ -1634,20 +1775,20 @@ svg {
     padding: 22px;
   }
 
-  .steps {
-    gap: 22px 16px;
-  }
-
   .site-footer__inner {
     flex-direction: column;
   }
 
-  .contact .actions {
-    width: 100%;
+  .contact {
+    padding: 64px 0;
   }
 
   .contact .btn {
     flex: 1 1 100%;
+  }
+
+  .contact__alt .btn {
+    justify-self: stretch;
   }
 
   .book-page {

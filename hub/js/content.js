@@ -1,19 +1,37 @@
 /*
  * Soteras Digital site content - the one file to edit when details change.
  *
- * - contact: links used by every "Fiverr", "Upwork" and "Email" button on the page.
- *            This is the main place for the work email. privacy.html also writes it into its
- *            static markup so the address shows without JavaScript, and the service-card
- *            "Order on Fiverr" and "Ask a question" buttons in index.html carry static copies
- *            of the Fiverr link and email - keep all of them in step when these change.
- * - demos:   one entry per demo website card, in display order.
- * - samples: one entry per data analysis sample card, in display order.
+ * - contact:  links used by every "Fiverr", "Upwork" and "Email" link on the site.
+ *             This is the main place for the work email.
+ * - booking:  where the free-mockup form on /book/ sends its answers. Leave endpoint empty
+ *             until the form's Worker is live (worker/README.md); until then the form opens
+ *             the visitor's email app with their answers filled in.
+ * - websites: the Websites carousel, one entry per project, in the order they show.
+ *             Put a real client project first. kind is 'client' for a client's live site
+ *             (link: "Visit the site") or 'demo' for a demo site (labelled "Demo site").
+ * - data:     the Data analysis carousel, one entry per project, in the order they show.
+ *
+ * Any project can carry a testimonial, shown under its card and moving with it:
+ *   testimonial: { quote: 'What they said.', name: 'Their name', role: 'Owner, Their business' }
+ * Leave it out, or leave the quote empty, and nothing shows under that project.
+ *
+ * A first client project looks like this (paste it at the top of websites):
+ *   {
+ *     kind: 'client',
+ *     category: 'Hair salon',
+ *     name: 'Business name',
+ *     tagline: 'One line about the business.',
+ *     href: 'https://their-site.ie/',
+ *     thumbnail: 'hub/img/their-site.webp',
+ *     testimonial: { quote: '...', name: '...', role: 'Owner, Business name' }
+ *   },
  *
  * Thumbnails live in hub/img/; see "Updating the site" in README.md for their size and format.
- * An empty contact value makes the contact section's buttons fall back to the #contact section;
- * the service-card buttons keep their static index.html links, so edit those too.
- * A demo card shows its "coming soon" look until its name, tagline and thumbnail are filled in.
- * A sample card shows a drawn placeholder until its thumbnail is filled in.
+ * A project without a thumbnail shows a drawn "Screenshot coming soon" placeholder,
+ * and one without an href shows no link.
+ * Every contact link also has a static copy of its address in the HTML (index.html,
+ * book/index.html, privacy.html), shown without JavaScript and kept if a value here is empty,
+ * so edit those too when an address changes.
  */
 window.HUB_CONTENT = {
   contact: {
@@ -22,8 +40,13 @@ window.HUB_CONTENT = {
     email: 'hello@soterasdigital.com'
   },
 
-  demos: [
+  booking: {
+    endpoint: ''
+  },
+
+  websites: [
     {
+      kind: 'demo',
       category: 'Restaurant & café',
       name: 'Saltmarsh Café & Kitchen',
       tagline: 'Local plates & proper coffee, a stroll from the bay.',
@@ -31,6 +54,7 @@ window.HUB_CONTENT = {
       thumbnail: 'hub/img/restaurant.webp'
     },
     {
+      kind: 'demo',
       category: 'Trades & services',
       name: 'Tidewell Plumbing & Heating',
       tagline: 'Leaks fixed. Boilers serviced. No surprises on the bill.',
@@ -38,6 +62,7 @@ window.HUB_CONTENT = {
       thumbnail: 'hub/img/trades.webp'
     },
     {
+      kind: 'demo',
       category: 'Personal brand',
       name: 'Fernlight Studio',
       tagline: 'Honest pictures of the days you’ll want to keep, by photographer Saorla Keane.',
@@ -46,7 +71,7 @@ window.HUB_CONTENT = {
     }
   ],
 
-  samples: [
+  data: [
     {
       category: 'Excel dashboard',
       name: 'Saltmarsh Café sales dashboard',
