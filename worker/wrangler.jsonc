@@ -1,0 +1,23 @@
+// Cloudflare settings for the free-mockup form's Worker. See README.md before deploying.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "soteras-booking",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Served only on its own subdomain: the form posts to https://forms.soterasdigital.com/book.
+  "workers_dev": false,
+  "routes": [{ "pattern": "forms.soterasdigital.com", "custom_domain": true }],
+
+  "vars": {
+    // The only site allowed to send answers.
+    "ALLOWED_ORIGIN": "https://soterasdigital.com",
+    // The sender, on the subdomain where Cloudflare Email Routing is turned on.
+    "FROM_ADDRESS": "website@forms.soterasdigital.com",
+    // Where the briefs go. Also the binding's only allowed destination, below.
+    "TO_ADDRESS": "hello@soterasdigital.com"
+  },
+
+  // Lets the Worker send email, and only to this verified address.
+  "send_email": [{ "name": "BRIEF_EMAIL", "destination_address": "hello@soterasdigital.com" }]
+}
