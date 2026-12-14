@@ -90,7 +90,7 @@
           <li class="nav__item"><a href="#work">Work</a></li>
           <li class="nav__item"><a href="#how">How I work</a></li>
           <li class="nav__item"><a href="#about">About</a></li>
-          <li class="nav__cta"><a class="btn btn--dark btn--sm" href="#contact">Get in touch</a></li>
+          <li class="nav__cta"><a class="btn btn--dark btn--sm" href="book/" target="_blank" rel="noopener">Get a free mockup</a></li>
         </ul>
       </nav>
     </div>
@@ -104,8 +104,8 @@
           <h1 id="hero-title">Websites and data reports <span class="accent">for small businesses.</span></h1>
           <p class="lede">Soteras Digital builds fast, mobile-friendly websites and turns messy spreadsheets into clear reports and dashboards. Fixed prices, remote by email, and you own everything.</p>
           <div class="actions">
-            <a class="btn btn--primary" href="#services">See services &amp; prices</a>
-            <a class="btn btn--light" href="#work">View the work</a>
+            <a class="btn btn--primary" href="book/" target="_blank" rel="noopener">Get a free mockup</a>
+            <a class="btn btn--light" href="#services">See services &amp; prices</a>
           </div>
           <ul class="trust">
             <li>From €150 for a website</li>
@@ -152,8 +152,8 @@
               <li class="tier"><div><strong>Up to 8 pages</strong><span>A bigger site with extra sections and basic SEO.</span></div><p class="tier__price"><small>from</small> €350</p></li>
             </ul>
             <div class="track__links">
-              <a class="btn btn--primary btn--sm" data-contact="fiverr" href="https://www.fiverr.com/mzinoo" target="_blank" rel="noopener noreferrer">Order on Fiverr</a>
-              <a class="btn btn--light btn--sm" data-contact="email" href="mailto:hello@soterasdigital.com" target="_blank" rel="noopener noreferrer">Ask a question</a>
+              <a class="btn btn--primary btn--sm" href="book/" target="_blank" rel="noopener">Get a free mockup</a>
+              <a class="btn btn--light btn--sm" data-contact="fiverr" href="https://www.fiverr.com/mzinoo" target="_blank" rel="noopener noreferrer">Order on Fiverr</a>
             </div>
           </article>
 
@@ -177,42 +177,40 @@
     <section id="work" class="section" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Work · Websites</p>
-          <h2 id="work-title">Demo websites</h2>
-          <p class="section__lede">Three example websites for made-up local businesses. Each one is a complete, mobile-friendly site you can click through, the same kind of site I can build for you.</p>
+          <p class="eyebrow">Work</p>
+          <h2 id="work-title">Work you can click through</h2>
+          <p class="section__lede">Websites and data projects, one at a time. Use the arrows for the next one; each opens in a new tab.</p>
         </div>
-        <!-- Cards are rendered from hub/js/content.js. The list below is the no-JavaScript fallback. -->
-        <div id="demo-grid" class="grid grid--3">
-          <ul class="fallback-list">
-            <li><a href="restaurant/" target="_blank" rel="noopener noreferrer">Saltmarsh Café &amp; Kitchen (restaurant &amp; café demo)</a></li>
-            <li><a href="trades/" target="_blank" rel="noopener noreferrer">Tidewell Plumbing &amp; Heating (trades &amp; services demo)</a></li>
-            <li><a href="personal-brand/" target="_blank" rel="noopener noreferrer">Fernlight Studio (personal brand demo)</a></li>
-          </ul>
+        <!-- Both carousels are rendered from hub/js/content.js. Each list is the no-JavaScript fallback. -->
+        <div class="work">
+          <div id="websites" class="carousel">
+            <div class="carousel__head">
+              <h3 id="websites-title" class="carousel__title"><span class="track__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>Websites</h3>
+            </div>
+            <ul class="fallback-list">
+              <li><a href="restaurant/" target="_blank" rel="noopener noreferrer">Saltmarsh Café &amp; Kitchen (restaurant &amp; café demo)</a></li>
+              <li><a href="trades/" target="_blank" rel="noopener noreferrer">Tidewell Plumbing &amp; Heating (trades &amp; services demo)</a></li>
+              <li><a href="personal-brand/" target="_blank" rel="noopener noreferrer">Fernlight Studio (personal brand demo)</a></li>
+            </ul>
+          </div>
+
+          <div id="data" class="carousel carousel--data">
+            <div class="carousel__head">
+              <h3 id="data-title" class="carousel__title"><span class="track__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Data analysis</h3>
+            </div>
+            <ul class="fallback-list">
+              <li><a href="data-samples/excel-sales-dashboard/" target="_blank" rel="noopener noreferrer">Saltmarsh Café sales dashboard (Excel dashboard, sample data)</a></li>
+              <li><a href="data-samples/data-cleaning-automation/report/" target="_blank" rel="noopener noreferrer">Tidewell monthly report, automated (data cleaning and automation, sample data)</a></li>
+              <li><a href="data-samples/public-data-dashboard/" target="_blank" rel="noopener noreferrer">Irish retail: selling more, or charging more? (interactive dashboard, real CSO data)</a></li>
+              <li><a href="data-samples/web-scraping/" target="_blank" rel="noopener noreferrer">Competitor price and stock monitor (web scraping, public practice site)</a></li>
+              <li><a href="data-samples/spreadsheet-automation/" target="_blank" rel="noopener noreferrer">Tidewell job tracker (spreadsheet automation, sample data)</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="data" class="section section--tint" aria-labelledby="data-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Work · Data analysis</p>
-          <h2 id="data-title">Data analysis samples</h2>
-          <p class="section__lede">Five practical pieces of data work that clean, collect or present data so a busy owner can act on it. Three use made-up businesses with generated data, one scrapes a public practice shop and one uses real public figures.</p>
-        </div>
-        <!-- Cards are rendered from hub/js/content.js. The list below is the no-JavaScript fallback. -->
-        <div id="sample-grid" class="grid grid--3">
-          <ul class="fallback-list">
-            <li><a href="data-samples/excel-sales-dashboard/" target="_blank" rel="noopener noreferrer">Saltmarsh Café sales dashboard (Excel dashboard, sample data)</a></li>
-            <li><a href="data-samples/data-cleaning-automation/report/" target="_blank" rel="noopener noreferrer">Tidewell monthly report, automated (data cleaning and automation, sample data)</a></li>
-            <li><a href="data-samples/public-data-dashboard/" target="_blank" rel="noopener noreferrer">Irish retail: selling more, or charging more? (interactive dashboard, real CSO data)</a></li>
-            <li><a href="data-samples/web-scraping/" target="_blank" rel="noopener noreferrer">Competitor price and stock monitor (web scraping, public practice site)</a></li>
-            <li><a href="data-samples/spreadsheet-automation/" target="_blank" rel="noopener noreferrer">Tidewell job tracker (spreadsheet automation, sample data)</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="how" class="section" aria-labelledby="how-title">
+    <section id="how" class="section section--tint" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section__head">
           <p class="eyebrow">How I work</p>
@@ -242,17 +240,10 @@
             <p>Your domain, hosting, code, files and data stay in your name. Nothing is locked to me.</p>
           </li>
         </ul>
-
-        <ol class="steps">
-          <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Tell me what you need</h3><p>A quick message about your business and your goal.</p></li>
-          <li class="step"><span class="step__num" aria-hidden="true">2</span><h3>Agree the plan</h3><p>Scope, price and delivery date, fixed up front.</p></li>
-          <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Review the first draft</h3><p>You see real work early and ask for changes.</p></li>
-          <li class="step"><span class="step__num" aria-hidden="true">4</span><h3>Launch and hand over</h3><p>Everything delivered, explained and yours to keep.</p></li>
-        </ol>
       </div>
     </section>
 
-    <section id="about" class="section section--tint" aria-labelledby="about-title">
+    <section id="about" class="section" aria-labelledby="about-title">
       <div class="wrap about">
         <div class="about__copy">
           <p class="eyebrow">About</p>
@@ -271,14 +262,21 @@
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
-        <div>
-          <h2 id="contact-title">Have a project in mind?</h2>
-          <p>Tell me about your business and what you need, and I'll reply with a fixed quote. Message me on Fiverr or Upwork, or send an email. I work in English, Spanish and Catalan.</p>
+        <div class="contact__intro">
+          <h2 id="contact-title">Get a free homepage mockup</h2>
+          <p>Local business in Ireland? Answer a few quick questions and I'll mock up your new homepage for free, so you can see it before you decide. It takes about 5 minutes, and I reply within 2 working days.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--primary" data-contact="fiverr" href="#contact">Hire me on Fiverr</a>
-          <a class="btn btn--outline" data-contact="upwork" href="#contact">Hire me on Upwork</a>
-          <a class="btn btn--outline" data-contact="email" href="#contact"><span data-contact-label>Email me</span></a>
+          <a class="btn btn--primary" href="book/" target="_blank" rel="noopener">Get a free mockup</a>
+        </div>
+        <div class="contact__alts">
+          <div class="contact__alt">
+            <p><strong>Prefer email?</strong>Get the same questions as an email you fill in, and attach your logo or photos.</p>
+            <a class="btn btn--outline" data-book-email href="mailto:hello@soterasdigital.com?subject=Free%20mockup%20request" target="_blank" rel="noopener noreferrer">Book by email</a>
+          </div>
+          <div class="contact__alt">
+            <p><strong>Data work, or something else?</strong>Email <a data-contact="email" href="mailto:hello@soterasdigital.com" target="_blank" rel="noopener noreferrer"><span data-contact-label>hello@soterasdigital.com</span></a>, or hire me on <a data-contact="fiverr" href="https://www.fiverr.com/mzinoo" target="_blank" rel="noopener noreferrer">Fiverr</a> or <a data-contact="upwork" href="https://www.upwork.com/freelancers/~018e4a704d86bf5fe7" target="_blank" rel="noopener noreferrer">Upwork</a>. I work in English, Spanish and Catalan.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -292,6 +290,7 @@
   </footer>
 
   <script src="hub/js/content.js"></script>
+  <script src="hub/js/booking.js"></script>
   <script src="hub/js/hub.js"></script>
 </body>
 </html>

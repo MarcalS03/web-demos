@@ -1,6 +1,7 @@
 /*
- * Renders the site's demo and sample cards from hub/js/content.js, wires the contact links
- * and runs the small-screen menu. Content lives in content.js; this file only turns it into markup.
+ * Renders the Websites and Data analysis carousels from hub/js/content.js, wires the contact
+ * and "Book by email" links and runs the small-screen menu. Content lives in content.js;
+ * this file only turns it into markup.
  */
 (function () {
   'use strict';
@@ -55,7 +56,7 @@
     return thumb;
   }
 
-  // A screenshot in a small browser frame, shared by the demo and sample cards.
+  // A screenshot in a small browser frame, shared by both carousels.
   function browserFrame(thumbnail, alt) {
     var frame = el('div', 'browser');
     var bar = el('div', 'browser__bar');
@@ -102,57 +103,194 @@
     return link;
   }
 
-  function renderDemo(demo, index) {
-    var card = el('article', 'card demo-card');
-    card.dataset.variant = String(index % 3);
-    card.appendChild(browserFrame(demo.thumbnail,
-      'Home page of the ' + (demo.name || demo.category) + ' demo website'));
+  // A project's testimonial, shown under its card. No quote, no element at all.
+  function testimonial(project) {
+    var t = project.testimonial;
+    if (!t || !t.quote) return null;
+    var figure = el('figure', 'quote');
+    figure.insertAdjacentHTML('beforeend', '<svg class="quote__mark" viewBox="0 0 27 20" width="27" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 20v-8.5C0 5.2 3.6 1.3 10 0l1.4 2.7C7.6 4 5.9 6.3 5.7 9.6h4.8V20H0zm15.5 0v-8.5c0-6.3 3.6-10.2 10-11.5l1.4 2.7c-3.8 1.3-5.5 3.6-5.7 6.9H26V20H15.5z"/></svg>');
+    var quote = el('blockquote');
+    quote.appendChild(el('p', null, t.quote));
+    figure.appendChild(quote);
+    if (t.name || t.role) {
+      var caption = el('figcaption');
+      if (t.name) caption.appendChild(el('strong', null, t.name));
+      if (t.role) caption.appendChild(el('span', null, t.role));
+      figure.appendChild(caption);
+    }
+    return figure;
+  }
+
+  function websiteCard(site) {
+    var isClient = site.kind === 'client';
+    var card = el('div', 'slide__card');
+    card.appendChild(browserFrame(site.thumbnail,
+      'Home page of the ' + site.name + (isClient ? ' website' : ' demo website')));
 
     var body = el('div', 'card__body');
-    var title = demo.name || demo.category;
-    body.appendChild(el('p', 'card__kicker', demo.name ? demo.category : 'Demo website'));
-    body.appendChild(el('h3', 'card__title', title));
-    body.appendChild(el('p', 'card__text' + (demo.tagline ? '' : ' card__text--pending'),
-      demo.tagline || 'Business name and tagline coming soon.'));
-    body.appendChild(cardLink('View demo', demo.href, title));
-
+    body.appendChild(el('p', 'card__kicker', isClient ? site.category : site.category + ' · Demo site'));
+    body.appendChild(el('h4', 'card__title', site.name));
+    if (site.tagline) body.appendChild(el('p', 'card__text', site.tagline));
+    if (site.href) {
+      var links = el('div', 'card__links');
+      links.appendChild(cardLink(isClient ? 'Visit the site' : 'View demo', site.href, site.name));
+      body.appendChild(links);
+    }
     card.appendChild(body);
     return card;
   }
 
-  function renderSample(sample, index) {
-    var card = el('article', 'card demo-card sample-card');
-    card.dataset.variant = String(index % 3);
-    card.appendChild(browserFrame(sample.thumbnail, 'The ' + sample.name + ' data analysis sample'));
+  function dataCard(project) {
+    var card = el('div', 'slide__card');
+    card.appendChild(browserFrame(project.thumbnail, 'The ' + project.name + ' data analysis sample'));
 
     var body = el('div', 'card__body');
-    body.appendChild(el('p', 'card__kicker', sample.category));
-    body.appendChild(el('h3', 'card__title', sample.name));
-    body.appendChild(el('p', 'card__text', sample.summary));
-    if (sample.source) {
-      body.appendChild(el('p', 'source-note' + (sample.real ? ' source-note--real' : ''), sample.source));
+    body.appendChild(el('p', 'card__kicker', project.category));
+    body.appendChild(el('h4', 'card__title', project.name));
+    body.appendChild(el('p', 'card__text', project.summary));
+    if (project.source) {
+      body.appendChild(el('p', 'source-note' + (project.real ? ' source-note--real' : ''), project.source));
     }
 
     var links = el('div', 'card__links');
-    links.appendChild(cardLink(sample.liveLabel || 'View it live', sample.href, sample.name));
-    if (sample.caseStudy) {
-      links.appendChild(cardLink('Read the case study', sample.caseStudy, sample.name, 'card__link--secondary'));
+    links.appendChild(cardLink(project.liveLabel || 'View it live', project.href, project.name));
+    if (project.caseStudy) {
+      links.appendChild(cardLink('Read the case study', project.caseStudy, project.name, 'card__link--secondary'));
     }
     body.appendChild(links);
-
     card.appendChild(body);
     return card;
   }
 
-  var demoGrid = document.getElementById('demo-grid');
-  if (demoGrid && content.demos) {
-    demoGrid.replaceChildren.apply(demoGrid, content.demos.map(renderDemo));
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function navButton(label, path) {
+    var button = el('button', 'carousel__btn');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+    return button;
   }
 
-  var sampleGrid = document.getElementById('sample-grid');
-  if (sampleGrid && content.samples) {
-    sampleGrid.replaceChildren.apply(sampleGrid, content.samples.map(renderSample));
+  /*
+   * One project at a time, following the WAI-ARIA carousel pattern: arrows that wrap
+   * around, a dot per project, swiping on touch screens and the Left and Right arrow keys.
+   * Every slide sits in one scrolling row, so the row is as tall as the tallest project
+   * and the page below never jumps. Slides out of view are inert, so keyboard and screen
+   * reader users only meet the project on screen.
+   */
+  function carousel(root, projects, renderCard, noun) {
+    var head = root.querySelector('.carousel__head');
+    var title = root.querySelector('.carousel__title');
+    var count = projects.length;
+    if (!head || !title || !count) return;
+
+    root.setAttribute('role', 'region');
+    root.setAttribute('aria-roledescription', 'carousel');
+    root.setAttribute('aria-labelledby', title.id);
+
+    var track = el('div', 'carousel__track');
+    track.id = root.id + '-track';
+    track.setAttribute('aria-live', 'polite');
+    var slides = projects.map(function (project, i) {
+      var slide = el('div', 'slide');
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', (i + 1) + ' of ' + count + ': ' + project.name);
+      slide.appendChild(renderCard(project));
+      var quote = testimonial(project);
+      if (quote) slide.appendChild(quote);
+      track.appendChild(slide);
+      return slide;
+    });
+
+    // The rendered slides replace the no-JavaScript list.
+    var fallback = root.querySelector('.fallback-list');
+    if (fallback) fallback.remove();
+    root.appendChild(track);
+    if (count < 2) return;
+
+    var prev = navButton('Previous ' + noun, 'M15 6l-6 6 6 6');
+    var next = navButton('Next ' + noun, 'M9 6l6 6-6 6');
+    var dots = el('div', 'carousel__dots');
+    var dotButtons = projects.map(function (project, i) {
+      var dot = el('button', 'carousel__dot');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Show ' + noun + ' ' + (i + 1) + ': ' + project.name);
+      dot.addEventListener('click', function () { go(i); });
+      dots.appendChild(dot);
+      return dot;
+    });
+    [prev, next].concat(dotButtons).forEach(function (button) {
+      button.setAttribute('aria-controls', track.id);
+    });
+    var nav = el('div', 'carousel__nav');
+    nav.appendChild(prev);
+    nav.appendChild(dots);
+    nav.appendChild(next);
+    head.appendChild(nav);
+
+    var index = 0;
+    var settle = null;
+
+    function slideWidth() {
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    }
+
+    function update() {
+      slides.forEach(function (slide, i) { slide.inert = i !== index; });
+      dotButtons.forEach(function (dot, i) { dot.setAttribute('aria-current', String(i === index)); });
+    }
+
+    function go(i, instant) {
+      // Focus inside the slide that is leaving would be lost, so it moves to the new one.
+      var focusWasInSlide = track.contains(document.activeElement);
+      index = (i + count) % count;
+      track.scrollTo({
+        left: index * slideWidth(),
+        behavior: instant || (reduceMotion && reduceMotion.matches) ? 'auto' : 'smooth'
+      });
+      update();
+      if (focusWasInSlide) {
+        var target = slides[index].querySelector('a[href]');
+        if (target) target.focus({ preventScroll: true });
+      }
+    }
+
+    prev.addEventListener('click', function () { go(index - 1); });
+    next.addEventListener('click', function () { go(index + 1); });
+    root.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      go(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+
+    // A swipe or trackpad scroll moves the row directly; follow it once it settles.
+    track.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / slideWidth());
+        if (i !== index && i >= 0 && i < count) {
+          index = i;
+          update();
+        }
+      }, 90);
+    });
+
+    // Keep the current project lined up when the row changes width.
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        track.scrollTo({ left: index * slideWidth(), behavior: 'auto' });
+      }).observe(track);
+    }
+    update();
   }
+
+  var websites = document.getElementById('websites');
+  if (websites && content.websites) carousel(websites, content.websites, websiteCard, 'website');
+
+  var data = document.getElementById('data');
+  if (data && content.data) carousel(data, content.data, dataCard, 'data project');
 
   var contact = content.contact || {};
   document.querySelectorAll('[data-contact]').forEach(function (link) {
@@ -166,4 +304,13 @@
       if (label) label.textContent = value;
     }
   });
+
+  // "Book by email": the free-mockup questions (hub/js/booking.js) as an email to fill in.
+  var booking = window.SOTERAS_BOOKING;
+  if (booking && contact.email) {
+    document.querySelectorAll('[data-book-email]').forEach(function (link) {
+      link.href = booking.bookByEmailHref(contact.email);
+      openInNewTabIfLeavingPage(link);
+    });
+  }
 })();

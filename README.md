@@ -3,7 +3,7 @@
 Soteras Digital builds websites and data reports for small businesses.
 It is the freelance web development and data analysis business of Marcal Soteras, based in Ireland and working remotely.
 This repository is its website, with every demo site and data sample it links to.
-Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for free on GitHub Pages.
+Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for free on GitHub Pages, plus one small Cloudflare Worker that emails the free-mockup form's answers.
 
 **Live site:** https://soterasdigital.com/
 
@@ -19,19 +19,23 @@ Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for
 Every price is a starting price for a typical job, with a fixed quote agreed before any work begins.
 The same packages are sold as Fiverr gigs.
 
-The page has a hero, Services, Work (the demo websites and data samples), How I work, About and Contact.
+The page has a hero, Services, Work (a carousel of websites, then one of data projects, each with its client's testimonial when there is one), How I work, About and a closing "Get a free homepage mockup" band.
+Every "Get a free mockup" button opens the booking form at `/book/` in a new tab, like every other link that leaves the homepage.
 The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`, founded by Marcal Soteras, serving Ireland and remote clients).
 
 ## What's inside
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and contact. |
-| `privacy.html` | Privacy notice: what details are held for one-off outreach emails, where they came from and how to object. Linked from the site footer. |
+| `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and the free-mockup band. |
+| `book/` | The free homepage mockup form: four short steps, a "Book by email" alternative and a way back to the homepage. |
+| `privacy.html` | Privacy notice: what details are held from mockup bookings, enquiries and one-off outreach emails, why, and how to object. Linked from the site footer and the form. |
 | `robots.txt`, `sitemap.xml` | Crawler rules and the list of public pages for search engines. Add a new public page to `sitemap.xml`; leave out pages marked `noindex`. |
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
-| `hub/js/content.js` | All swappable site content in one place: contact links, demo site cards and data samples. |
+| `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, and the website and data projects with their testimonials. |
+| `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
+| `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
@@ -44,7 +48,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `data-samples/spreadsheet-automation/` | A job tracker for the made-up Tidewell plumber: Excel formulas plus a Google Sheets Apps Script menu (synthetic data). |
 | `fiverr-gallery/` | Fiverr gig gallery images: the three website gig images with the page and script that render them, and the data gig images in `data/`. |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main`. |
-| `.github/workflows/checks.yml` | Validates the HTML and checks links on every pull request (see [Checks](#checks)). |
+| `.github/workflows/checks.yml` | Validates the HTML, checks links and runs the Worker's tests on every pull request (see [Checks](#checks)). |
 | `package.json`, `.htmlvalidate.mjs`, `.htmlvalidateignore`, `lychee.toml` | Settings for those checks. The site itself has no build step. |
 
 Each demo site and data sample lives in its own folder with its own `index.html`, so it is served at `https://soterasdigital.com/<folder>/`.
@@ -65,16 +69,22 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 
 Open `hub/js/content.js` and edit the data there:
 
-- `contact` holds the Fiverr, Upwork and email links used across the page.
-  `email` is the one place for the work email, used by the contact section and the privacy notice (`privacy.html` also repeats it in its static markup so it shows without JavaScript).
-  The service-card "Order on Fiverr" and "Ask a question" buttons in `index.html` also carry static copies of the Fiverr link and the email; keep all of these in sync when they change.
-  An empty value makes the contact section's buttons point to the contact section, while the service-card buttons keep their static links (an empty email also makes the email button read "Email me").
-- `demos` holds one entry per demo site: name, tagline, folder link and thumbnail.
-  A card shows a "coming soon" style while its name, tagline or thumbnail is empty.
-- `samples` holds one entry per data analysis sample: name, summary, data source note, live link, case study link and thumbnail.
-  A card shows a drawn placeholder while its thumbnail is empty.
+- `contact` holds the Fiverr, Upwork and email links used across the site.
+  Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html` and `privacy.html`), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
+- `booking.endpoint` is where the free-mockup form sends its answers.
+  Leave it empty until the Worker is deployed ([`worker/README.md`](worker/README.md)); until then the form opens the visitor's email app with their answers filled in.
+  Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
+- `websites` holds the Websites carousel, one entry per project in display order: category, name, tagline, link and thumbnail.
+  `kind` is `'client'` for a client's live site (its link reads "Visit the site") or `'demo'` for a demo site (labelled "Demo site").
+  Put a real client project first; the comment at the top of `content.js` has a block to copy.
+- `data` holds the Data analysis carousel: name, summary, data source note, live link, case study link and thumbnail.
+- Any project can carry a `testimonial` (`quote`, `name`, `role`), shown under that project and moving with it through the carousel.
+  Without one, nothing shows under the project.
+  A project shows a drawn "Screenshot coming soon" placeholder while its thumbnail is empty, and no link while its `href` is empty.
 
-Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
+The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
+
+Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
 
@@ -90,12 +100,13 @@ It needs a one-time setting in the repository: **Settings > Pages > Build and de
 
 ## Checks
 
-The `Site checks` workflow runs on every pull request and every push to `main`, and fails if either check finds a problem:
+The `Site checks` workflow runs on every pull request and every push to `main`, and fails if any check finds a problem:
 
 - **HTML validation** runs [html-validate](https://html-validate.org/) on every `.html` file against the HTML standard, plus whole-page checks such as heading order.
   Its settings are in `.htmlvalidate.mjs`, and `.htmlvalidateignore` lists the files it skips.
 - **Internal links** runs [lychee](https://lychee.cli.rs/) offline over every `.html` file, so every link, image, script and `#fragment` that points inside the site must resolve to a real file and id.
   Its settings are in `lychee.toml`.
+- **Booking Worker tests** run the tests in `worker/test/` with Node's built-in test runner: the question list, the brief, and the Worker's checks and email.
 
 Both skip the saved third-party pages in `data-samples/web-scraping/tests/fixtures/`, which are test data rather than pages of this site.
 External links are checked weekly (Mondays) and on demand from the Actions tab, never on a pull request, so a slow or bot-blocking outside site cannot fail one.
@@ -107,6 +118,7 @@ npm ci                     # installs html-validate, the only dependency
 npm run check:html         # HTML validation
 lychee --offline --config lychee.toml './**/*.html'   # internal links
 lychee --config lychee.toml './**/*.html'             # internal and external links
+(cd worker && npm test)    # the booking Worker's tests
 ```
 
 ## Screenshots
