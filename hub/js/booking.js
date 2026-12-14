@@ -215,8 +215,13 @@
 
   var PRIVACY_LINE = '(I only use your answers to reply and prepare your mockup and quote. Privacy notice: ' + PRIVACY_URL + ')';
 
+  // Browsers send ' in a mailto link as %27, so encode it here too: the link is measured as it will be sent.
+  function encode(text) {
+    return encodeURIComponent(text).replace(/'/g, '%27');
+  }
+
   function mailto(to, subject, body) {
-    return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return 'mailto:' + to + '?subject=' + encode(subject) + '&body=' + encode(body);
   }
 
   // "Book by email": the questions as a numbered email to fill in, so a logo and photos can be attached.

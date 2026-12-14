@@ -185,3 +185,13 @@ test('non-ASCII answers are measured encoded, and emoji are never split', () => 
   assert.equal(body.split(MARKER).length - 1, 2);
   assert.doesNotMatch(body, /\uFFFD/);
 });
+
+test('apostrophes are counted as the browser sends them, so the link stays short enough', () => {
+  // Browsers send ' in a mailto link as %27, so the link must already carry it that way to be measured right.
+  const answers = { ...SAMPLE, what: "We're O'Neill's, Dundalk's barbers. ".repeat(60), extra: "'".repeat(1990) };
+  const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', answers);
+  assert.equal(shortened, true);
+  assert.doesNotMatch(href, /'/);
+  assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
+  assert.ok(decodeMailto(href).body.includes("What they do: We're O'Neill's"));
+});
