@@ -12,7 +12,7 @@
   "vars": {
     // The only site allowed to send answers.
     "ALLOWED_ORIGIN": "https://soterasdigital.com",
-    // The sender, on the subdomain where Cloudflare Email Routing is turned on.
+    // The sender, on the subdomain onboarded to Cloudflare Email Sending.
     "FROM_ADDRESS": "website@forms.soterasdigital.com",
     // Where the briefs go. Also the binding's only allowed destination, below.
     "TO_ADDRESS": "hello@soterasdigital.com"

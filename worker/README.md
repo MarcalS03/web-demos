@@ -5,7 +5,7 @@ It takes the form's answers, checks them, and emails them to `hello@soterasdigit
 It keeps no copy of anything it receives.
 
 The site itself stays static on GitHub Pages; only this one endpoint runs on Cloudflare, at `https://forms.soterasdigital.com/book`.
-Until it is deployed, the form does not need it: with no endpoint set, the form opens the visitor's email app with their answers filled in.
+If `booking.endpoint` is ever left empty, the form falls back to opening the visitor's email app with their answers filled in.
 
 ## How it works
 
@@ -51,9 +51,13 @@ Locally, Wrangler writes each email to a `.eml` file and prints its path instead
 This needs the Cloudflare account that manages `soterasdigital.com`.
 The domain's own email stays on Zoho: nothing below touches its MX records.
 
-1. In the Cloudflare dashboard, open `soterasdigital.com` > **Email** > **Email Routing**, and add the subdomain `forms.soterasdigital.com` under **Settings** > **Subdomains**.
-   Cloudflare adds that subdomain's own MX and TXT records.
-2. Under **Destination addresses**, add `hello@soterasdigital.com` and click the verification link Cloudflare emails there.
+> **Warning:** never enable Email Routing on `soterasdigital.com` itself.
+> Enabling it replaces the domain's MX records with Cloudflare's, and the Zoho inbox stops receiving mail.
+> The Worker only needs Email Sending on the `forms` subdomain.
+
+1. In the Cloudflare dashboard, open **Compute** > **Email Service** > **Email Sending** and onboard the subdomain `forms.soterasdigital.com`.
+   Cloudflare adds that subdomain's sending records, on `cf-bounce.forms.soterasdigital.com` and `_dmarc.forms.soterasdigital.com`.
+2. In the same Email Service, add `hello@soterasdigital.com` as a **Destination Address** (it is set at account level) and click the verification link Cloudflare emails there.
 3. From `worker/`, run `npm ci`, `npx wrangler login` and `npm run deploy`.
    The deploy creates the Worker and its custom domain, `forms.soterasdigital.com`.
 4. Send a test brief and check it arrives in the inbox:
@@ -66,8 +70,7 @@ The domain's own email stays on Zoho: nothing below touches its MX records.
 
 5. Set `booking.endpoint` in `hub/js/content.js` to `https://forms.soterasdigital.com/book` and ship that change.
 
-Still to confirm on the first deploy: that Cloudflare accepts `website@forms.soterasdigital.com` as the sender once Email Routing is on for that subdomain, and that Zoho delivers the brief to the inbox rather than to spam.
-If Cloudflare refuses the sender, change `FROM_ADDRESS` in `wrangler.jsonc` to an address it accepts and redeploy.
+This is done: the Worker is live, Cloudflare accepts `website@forms.soterasdigital.com` as the sender, and the first test brief reached the Zoho inbox, not spam.
 
 ## After changing the questions
 
