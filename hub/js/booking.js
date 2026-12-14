@@ -1,0 +1,248 @@
+/*
+ * The free-mockup booking questions, and the brief they turn into.
+ *
+ * This one list drives the /book/ form (hub/js/book.js), the "Book by email" links
+ * and the form's Cloudflare Worker (worker/), so the page, the email and the Worker
+ * always ask and check the same things. In the browser it is a classic script that sets
+ * window.SOTERAS_BOOKING; the Worker and its tests import it as a CommonJS module.
+ * After changing it, redeploy the Worker too (see worker/README.md).
+ */
+(function (root, factory) {
+  var booking = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = booking;
+  } else {
+    root.SOTERAS_BOOKING = booking;
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var PRIVACY_URL = 'https://soterasdigital.com/privacy.html';
+
+  var STEPS = ['Your business', 'What the site needs', 'The look', 'Timing and contact'];
+
+  /*
+   * type:     text, long (several lines), url, email, one (pick one) or many (pick several).
+   * max:      for "many", the most answers allowed.
+   * follow:   a short text box under a choice; with "when" it shows only for that answer.
+   * mail:     the numbered line in the "Book by email" template; leave it out to skip the question there.
+   */
+  var QUESTIONS = [
+    { id: 'biz', step: 0, type: 'text', required: true, autocomplete: 'organization',
+      label: "What's your business called?",
+      mail: 'Business name' },
+    { id: 'town', step: 0, type: 'text', required: true,
+      label: 'Where are you based?',
+      hint: 'The town or area you serve, e.g. Dundalk and Co. Louth.',
+      mail: 'Town or area we serve' },
+    { id: 'what', step: 0, type: 'long', required: true,
+      label: 'What do you do, in a sentence or two?',
+      hint: "Say it the way you'd explain it to a new customer.",
+      mail: 'What we do, in a sentence or two' },
+    { id: 'online', step: 0, type: 'url',
+      label: 'Where can I see your business online now?',
+      hint: 'Your website, Facebook, Instagram or Google Maps link. Leave it blank if there is nothing yet.',
+      mail: 'Our current website, Facebook or Instagram link' },
+
+    { id: 'goal', step: 1, type: 'one', required: true,
+      label: "What's the main thing you want visitors to do?",
+      options: ['Call or message me', 'Book an appointment', 'Ask for a quote', 'See the menu or prices', 'Visit in person', 'Buy online'],
+      mail: 'The main thing visitors should do (call / book / ask for a quote / see the menu or prices / visit / buy online)' },
+    { id: 'pages', step: 1, type: 'many',
+      label: 'What should the site include?',
+      hint: "Pick everything you'd like. Not sure? Leave it and I'll suggest.",
+      options: ['About us', 'Services and prices', 'Menu', 'Photo gallery', 'Customer reviews', 'Online booking', 'Opening hours and map', 'Contact form', 'Questions and answers'],
+      mail: 'What the site should include (about, services and prices, menu, gallery, reviews, booking, hours and map, contact form, questions and answers)' },
+    { id: 'size', step: 1, type: 'one',
+      label: 'How big a site are you thinking of?',
+      options: ['One page (from €150)', 'Up to 5 pages (from €250)', 'Up to 8 pages (from €350)', 'Not sure yet'],
+      mail: 'Size (one page from €150 / up to 5 pages from €250 / up to 8 pages from €350 / not sure)' },
+
+    { id: 'feel', step: 2, type: 'many', max: 2, required: true,
+      label: 'How should the site feel?',
+      hint: 'Pick up to two.',
+      options: ['Warm and friendly', 'Clean and modern', 'Premium', 'Bold', 'Traditional and trusted', 'Calm and natural'],
+      mail: 'How it should feel, up to two (warm / clean and modern / premium / bold / traditional / calm)' },
+    { id: 'likes', step: 2, type: 'long',
+      label: 'Any websites you like the look of?',
+      hint: "Paste up to 3 links and say what you like, e.g. 'the big photo at the top'. They don't need to be in your trade.",
+      mail: 'Websites I like, and what I like about them' },
+    { id: 'brand', step: 2, type: 'one',
+      label: 'Do you have a logo or brand colours?',
+      options: ['Logo and colours', 'Logo only', 'Neither yet'],
+      follow: { id: 'colours', label: 'Colours, if you know them', example: 'e.g. navy and gold' },
+      mail: 'Logo and colours (attach the logo if you have one)' },
+    { id: 'photos', step: 2, type: 'one',
+      label: 'What photos do you have?',
+      options: ['Good photos of my work or place', 'A few phone photos', 'None yet, use stock for now'],
+      mail: 'Photos we have (attach a few, or say none yet)' },
+
+    { id: 'when', step: 3, type: 'one',
+      label: 'When would you like it live?',
+      options: ['As soon as possible', 'Within a month', 'In 2 to 3 months', 'No rush'],
+      mail: "When I'd like it live" },
+    { id: 'domain', step: 3, type: 'one',
+      label: 'Do you have a web address (domain)?',
+      options: ['Yes', 'No, I need one', 'Not sure'],
+      follow: { id: 'domainname', label: 'Which one?', example: 'e.g. murphysbarbers.ie', when: 'Yes' },
+      mail: 'Our web address (domain), if we have one' },
+    { id: 'name', step: 3, type: 'text', required: true, autocomplete: 'name',
+      label: 'Your name' },
+    { id: 'email', step: 3, type: 'email', required: true, autocomplete: 'email',
+      label: 'Your email',
+      hint: "I'll send the mockup here." },
+    { id: 'extra', step: 3, type: 'long',
+      label: 'Anything else I should know?' }
+  ];
+
+  // The longest answer kept for each kind of field, in characters.
+  var MAX_LENGTH = { text: 120, url: 300, email: 254, long: 2000, one: 120, many: 120 };
+
+  // A plain address with no spaces or characters that could break an email header.
+  var EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
+
+  // Every answer the form can send: the questions, plus their follow-up boxes.
+  function fields() {
+    var list = [];
+    QUESTIONS.forEach(function (q) {
+      list.push(q);
+      if (q.follow) list.push({ id: q.follow.id, type: 'text', parent: q.id });
+    });
+    return list;
+  }
+
+  function oneLine(value) {
+    return value.replace(/\s+/g, ' ').trim();
+  }
+
+  function isEmpty(value) {
+    return value === undefined || value === '' || (Array.isArray(value) && !value.length);
+  }
+
+  /*
+   * Checks a set of answers and returns { ok, answers, errors }.
+   * answers holds the cleaned values (trimmed, one line where a field is one line);
+   * errors maps a field id to "required", "invalid", "too-long" or "too-many".
+   * Choice answers are not matched against the option lists, so a Worker deployed
+   * before an option was reworded still accepts the new wording.
+   */
+  function validate(raw) {
+    var source = raw && typeof raw === 'object' ? raw : {};
+    var answers = {};
+    var errors = {};
+
+    fields().forEach(function (field) {
+      var value = source[field.id];
+      var limit = MAX_LENGTH[field.type];
+
+      if (field.type === 'many') {
+        if (value === undefined || value === null) value = [];
+        if (!Array.isArray(value) || value.some(function (v) { return typeof v !== 'string'; })) {
+          errors[field.id] = 'invalid';
+          return;
+        }
+        value = value.map(oneLine).filter(Boolean);
+        if (value.length > (field.max || field.options.length)) errors[field.id] = 'too-many';
+        if (value.some(function (v) { return v.length > limit; })) errors[field.id] = 'too-long';
+      } else {
+        if (value === undefined || value === null) value = '';
+        if (typeof value !== 'string') {
+          errors[field.id] = 'invalid';
+          return;
+        }
+        value = field.type === 'long' ? value.replace(/\r\n?/g, '\n').trim() : oneLine(value);
+        if (value.length > limit) errors[field.id] = 'too-long';
+        else if (field.type === 'email' && value && !EMAIL_PATTERN.test(value)) errors[field.id] = 'invalid';
+      }
+
+      if (field.required && isEmpty(value)) errors[field.id] = 'required';
+      if (!isEmpty(value)) answers[field.id] = value;
+    });
+
+    return { ok: Object.keys(errors).length === 0, answers: answers, errors: errors };
+  }
+
+  /*
+   * The brief, as Markdown. forOwner adds what only the owner needs: the date it
+   * arrived, a suggested homepage outline and the retention reminder.
+   */
+  function buildBrief(a, options) {
+    var opts = options || {};
+    var lines = ['# Mockup brief: ' + [a.biz, a.town].filter(Boolean).join(', ')];
+    if (opts.received) lines.push('Received ' + opts.received + ' from the website form');
+
+    function list(value) {
+      return Array.isArray(value) ? value.join(', ') : value;
+    }
+
+    function section(title, rows) {
+      var filled = rows.filter(function (row) { return !isEmpty(row[1]); });
+      if (!filled.length) return;
+      lines.push('', '## ' + title);
+      filled.forEach(function (row) { lines.push(row[0] + ': ' + row[1]); });
+    }
+
+    section('Contact', [['Name', a.name], ['Email', a.email]]);
+    section('Business', [['What they do', a.what], ['Online now', a.online], ['Main goal for visitors', a.goal]]);
+    section('Look', [
+      ['Feel', list(a.feel)],
+      ['Sites they like', a.likes],
+      ['Logo and colours', [a.brand, a.colours].filter(Boolean).join('; ')],
+      ['Photos', a.photos]
+    ]);
+    section('Site', [
+      ['Wants on the site', list(a.pages)],
+      ['Size', a.size],
+      ['Wanted by', a.when],
+      ['Domain', [a.domain, a.domain === 'Yes' ? a.domainname : ''].filter(Boolean).join(', ')]
+    ]);
+    if (a.extra) lines.push('', '## Notes', a.extra);
+
+    if (opts.forOwner) {
+      // The hero carries the main-goal button, then up to three of the picked sections, then contact.
+      var picked = (a.pages || []).filter(function (page) { return page !== 'Contact form'; }).slice(0, 3);
+      var outline = ['Hero with "' + a.goal + '" button']
+        .concat(picked.length ? picked : ['(pick up to 3 sections that suit the business)'])
+        .concat('Contact');
+      lines.push('', '## For the mockup',
+        'Homepage sections: ' + outline.join(' > '),
+        'Keep it lean: 3 to 4 sections, plenty of white space.',
+        '',
+        'Privacy: sent with the notice at ' + PRIVACY_URL + '. Delete if no project within 12 months.');
+    }
+    return lines.join('\n');
+  }
+
+  var PRIVACY_LINE = '(I only use your answers to reply and prepare your mockup and quote. Privacy notice: ' + PRIVACY_URL + ')';
+
+  function mailto(to, subject, body) {
+    return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  // "Book by email": the questions as a numbered email to fill in, so a logo and photos can be attached.
+  function bookByEmailHref(to) {
+    var asked = QUESTIONS.filter(function (q) { return q.mail; });
+    var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. My answers are below. Skip anything you're not sure about.", '']
+      .concat(asked.map(function (q, i) { return (i + 1) + '. ' + q.mail + ':\n'; }))
+      .concat([(asked.length + 1) + '. Anything else:\n', 'My name:', '', PRIVACY_LINE]);
+    return mailto(to, 'Free mockup request - [your business name]', body.join('\n'));
+  }
+
+  // The filled-in form as an email from the visitor, for when the form cannot send it itself.
+  function answersByEmailHref(to, answers) {
+    var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
+      buildBrief(answers), '', PRIVACY_LINE];
+    return mailto(to, 'Free mockup request - ' + answers.biz, body.join('\n'));
+  }
+
+  return {
+    PRIVACY_URL: PRIVACY_URL,
+    STEPS: STEPS,
+    QUESTIONS: QUESTIONS,
+    MAX_LENGTH: MAX_LENGTH,
+    validate: validate,
+    buildBrief: buildBrief,
+    bookByEmailHref: bookByEmailHref,
+    answersByEmailHref: answersByEmailHref
+  };
+});

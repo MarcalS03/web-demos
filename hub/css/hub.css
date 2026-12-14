@@ -1061,6 +1061,323 @@ svg {
   outline-color: #fff;
 }
 
+/* Free-mockup page (/book/) */
+
+.book-page {
+  padding: 24px 0 88px;
+}
+
+.book-page__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book-page__head {
+  margin: 28px 0 32px;
+}
+
+.book-page h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.book-page__alts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.book-page__alts p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.book-page__alts strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font: 700 1rem/1.3 var(--font-head);
+}
+
+.book-page__alts .btn {
+  margin-top: 14px;
+}
+
+/* The form: one card, one step at a time */
+
+.bk {
+  padding: 30px 32px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.bk[hidden] {
+  display: none;
+}
+
+/* The step name and the thank-you heading take focus only so screen readers announce them. */
+.bk [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.bk__progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.bk__progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.bk__progress i.on {
+  background: var(--blue);
+}
+
+.bk__step-name {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.fld {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.fld > label,
+.fld > legend {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.fld .opt {
+  color: var(--muted);
+  font-size: 0.84375rem;
+  font-weight: 400;
+}
+
+.fld .hint {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.84375rem;
+}
+
+.fld input[type="text"],
+.fld input[type="email"],
+.fld input[type="url"],
+.fld textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #CFD7E3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.fld textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.fld input:focus,
+.fld textarea:focus {
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 0;
+}
+
+.fld.err input,
+.fld.err textarea {
+  border-color: #B42318;
+}
+
+.fld .errmsg {
+  display: none;
+  margin-top: 5px;
+  color: #B42318;
+  font-size: 0.8125rem;
+}
+
+.fld.err .errmsg {
+  display: block;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #CFD7E3;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.90625rem;
+  cursor: pointer;
+}
+
+.chip input:checked + span {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.fld.err .chip span {
+  border-color: #E4A49D;
+}
+
+.follow {
+  margin-top: 10px;
+}
+
+/* Hidden from people; only automated form fillers find it (see hub/js/book.js). */
+.bk__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.bk__problem {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #F1C2BD;
+  border-radius: 10px;
+  background: #FDF1F0;
+  color: #8F1D14;
+  font-size: 0.9375rem;
+}
+
+.bk__problem a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.bk__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.bk__nav[hidden] {
+  display: none;
+}
+
+.bk__nav .btn {
+  cursor: pointer;
+}
+
+.bk__nav .btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+
+.bk__nav .is-hidden {
+  visibility: hidden;
+}
+
+.bk__privacy {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bk__done h2 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.bk__done p {
+  color: var(--muted);
+}
+
+.bk__done p + p {
+  margin-top: 8px;
+}
+
+.bk__done .actions {
+  margin-top: 22px;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.bk__noscript {
+  color: var(--muted);
+}
+
 /* Privacy notice */
 
 .legal__inner > * {
@@ -1320,6 +1637,32 @@ svg {
   }
 
   .contact .btn {
+    flex: 1 1 100%;
+  }
+
+  .book-page {
+    padding-bottom: 64px;
+  }
+
+  .book-page__head {
+    margin: 20px 0 24px;
+  }
+
+  .book-page__alts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+
+  .bk {
+    padding: 22px 18px 20px;
+    border-radius: 14px;
+  }
+
+  .bk__nav .btn {
+    flex: 1 1 0;
+  }
+
+  .bk__done .actions .btn {
     flex: 1 1 100%;
   }
 }
