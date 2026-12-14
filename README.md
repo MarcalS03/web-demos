@@ -73,6 +73,7 @@ Open `hub/js/content.js` and edit the data there:
   Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html` and `privacy.html`), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   Leave it empty until the Worker is deployed ([`worker/README.md`](worker/README.md)); until then the form opens the visitor's email app with their answers filled in.
+  Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
 - `websites` holds the Websites carousel, one entry per project in display order: category, name, tagline, link and thumbnail.
   `kind` is `'client'` for a client's live site (its link reads "Visit the site") or `'demo'` for a demo site (labelled "Demo site").
   Put a real client project first; the comment at the top of `content.js` has a block to copy.
