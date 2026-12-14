@@ -280,7 +280,7 @@
 
   // The last screen: "sent" after the Worker took the answers, "email" when the
   // visitor's email app was opened with them instead.
-  function showDone(mode, final, mailHref) {
+  function showDone(mode, final, mail) {
     progress.replaceChildren.apply(progress, STEPS.map(function () { return el('i', 'on'); }));
     stepName.textContent = mode === 'sent' ? 'Sent' : 'Last step: send the email';
     fieldsBox.replaceChildren();
@@ -305,10 +305,12 @@
       ];
     } else {
       paragraphs = [
-        'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup or a couple of questions.',
+        mail.shortened
+          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup or a couple of questions.'
+          : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup or a couple of questions.',
         'You can attach your logo or photos to that email too.'
       ];
-      var again = button('Open the email again', 'btn--primary', mailHref);
+      var again = button('Open the email again', 'btn--primary', mail.href);
       again.target = '_blank';
       again.rel = 'noopener noreferrer';
       actions.appendChild(again);
@@ -329,7 +331,7 @@
     problem.replaceChildren(
       document.createTextNode("Sorry, your answers didn't send. Please try again, or "));
     var link = el('a', null, 'send them by email');
-    link.href = booking.answersByEmailHref(email, final);
+    link.href = booking.answersByEmail(email, final).href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     problem.appendChild(link);
@@ -338,8 +340,7 @@
   }
 
   function sendByEmail(final) {
-    var href = booking.answersByEmailHref(email, final);
-    var actions = showDone('email', final, href);
+    var actions = showDone('email', final, booking.answersByEmail(email, final));
     actions.querySelector('a').click();
   }
 

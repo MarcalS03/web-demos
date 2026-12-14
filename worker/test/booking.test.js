@@ -149,8 +149,39 @@ test('"Book by email" is the approved numbered template, short enough for every 
 });
 
 test('the filled-in form as an email carries the brief', () => {
-  const mail = decodeMailto(booking.answersByEmailHref('hello@soterasdigital.com', SAMPLE));
+  const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', SAMPLE);
+  assert.equal(shortened, false);
+  const mail = decodeMailto(href);
   assert.equal(mail.subject, "Free mockup request - Murphy's Barbers");
   assert.ok(mail.body.includes(booking.buildBrief(SAMPLE)));
   assert.ok(mail.body.endsWith('Privacy notice: https://soterasdigital.com/privacy.html)'));
+});
+
+const MARKER = '[shortened - please add the rest here]';
+
+test('long answers are shortened in the email, with a marker, so the link stays short enough', () => {
+  const answers = { ...SAMPLE, what: 'w'.repeat(2000), likes: 'l'.repeat(2000), extra: 'e'.repeat(300) };
+  const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', answers);
+  assert.equal(shortened, true);
+  assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
+  assert.ok(href.length > booking.MAILTO_LIMIT - 100, 'keeps as much of the answers as fits');
+  const { body } = decodeMailto(href);
+  assert.match(body, new RegExp(`What they do: w+ \\${MARKER.slice(0, -1)}\\]`));
+  assert.match(body, new RegExp(`Sites they like: l+ \\${MARKER.slice(0, -1)}\\]`));
+  // The shorter answer is cut less, or not at all: the longest ones give way first.
+  const kept = (letter) => body.match(new RegExp(`${letter}{20,}`))[0].length;
+  assert.ok(kept('e') >= kept('w'));
+  // Everything else is untouched.
+  assert.ok(body.includes('Name: Sean Murphy\nEmail: sean@example.com'));
+});
+
+test('non-ASCII answers are measured encoded, and emoji are never split', () => {
+  const answers = { ...SAMPLE, what: 'Peluquería en Dundalk, ¡cortes clásicos! 💈'.repeat(45), extra: 'Fáilte 😀'.repeat(200) };
+  const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', answers);
+  assert.equal(shortened, true);
+  assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
+  const { body } = decodeMailto(href);
+  assert.ok(body.includes('What they do: Peluquería en Dundalk'));
+  assert.equal(body.split(MARKER).length - 1, 2);
+  assert.doesNotMatch(body, /\uFFFD/);
 });

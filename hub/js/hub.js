@@ -279,7 +279,9 @@
 
     // Keep the current project lined up when the row changes width.
     if (window.ResizeObserver) {
-      new ResizeObserver(function () { go(index, true); }).observe(track);
+      new ResizeObserver(function () {
+        track.scrollTo({ left: index * slideWidth(), behavior: 'auto' });
+      }).observe(track);
     }
     update();
   }

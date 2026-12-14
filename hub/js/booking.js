@@ -228,11 +228,47 @@
     return mailto(to, 'Free mockup request - [your business name]', body.join('\n'));
   }
 
-  // The filled-in form as an email from the visitor, for when the form cannot send it itself.
-  function answersByEmailHref(to, answers) {
-    var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
-      buildBrief(answers), '', PRIVACY_LINE];
-    return mailto(to, 'Free mockup request - ' + answers.biz, body.join('\n'));
+  // The longest mailto link built, in encoded characters: some email apps (classic Outlook
+  // on Windows among them) drop or cut links much past 2,000 characters without a word.
+  var MAILTO_LIMIT = 1900;
+  var LONG_ANSWERS = ['what', 'likes', 'extra'];
+  var SHORTENED = '[shortened - please add the rest here]';
+
+  function shorten(text, keep) {
+    if (text.length <= keep) return text;
+    var cut = text.slice(0, keep);
+    // Never split an emoji or other two-part character, which encodeURIComponent refuses.
+    if (/[\uD800-\uDBFF]$/.test(cut)) cut = cut.slice(0, -1);
+    return (cut.trim() + ' ' + SHORTENED).trim();
+  }
+
+  /*
+   * The filled-in form as an email from the visitor, for when the form cannot send it itself.
+   * Returns { href, shortened }. When the whole brief would make the link longer than
+   * MAILTO_LIMIT, the longest free-text answers are cut to one shared length, the most
+   * that still fits, each ending with a marker so the visitor can add the rest.
+   */
+  function answersByEmail(to, answers) {
+    function build(keep) {
+      var a = {};
+      Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
+      LONG_ANSWERS.forEach(function (id) { if (a[id]) a[id] = shorten(a[id], keep); });
+      var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
+        buildBrief(a), '', PRIVACY_LINE];
+      return mailto(to, 'Free mockup request - ' + a.biz, body.join('\n'));
+    }
+
+    var full = build(Infinity);
+    if (full.length <= MAILTO_LIMIT) return { href: full, shortened: false };
+
+    var low = 0;
+    var high = Math.max.apply(null, LONG_ANSWERS.map(function (id) { return (answers[id] || '').length; }));
+    while (low < high) {
+      var mid = Math.ceil((low + high) / 2);
+      if (build(mid).length <= MAILTO_LIMIT) low = mid;
+      else high = mid - 1;
+    }
+    return { href: build(low), shortened: true };
   }
 
   return {
@@ -243,6 +279,7 @@
     validate: validate,
     buildBrief: buildBrief,
     bookByEmailHref: bookByEmailHref,
-    answersByEmailHref: answersByEmailHref
+    MAILTO_LIMIT: MAILTO_LIMIT,
+    answersByEmail: answersByEmail
   };
 });
