@@ -37,6 +37,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
 | `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
+| `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `personal-brand/` | Demo website for a made-up personal brand. |

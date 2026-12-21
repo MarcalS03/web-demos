@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Till | Relief referral demo</title>
+  <link rel="preload" href="../fonts/playfair-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/relief.css">
+</head>
+<body data-page="till">
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="../" target="_blank" rel="noopener noreferrer">RELIEF</a>
+      <a class="btn btn--sm" href="https://www.fresha.com/book-now/relief-hkxzuga5/all-offer?share=true&amp;pId=2872025" target="_blank" rel="noopener noreferrer">Book now</a>
+    </div>
+  </header>
+  <p class="demo-note">Demo: sample names only, saved in this browser, no emails sent and no money handled.</p>
+  <main class="page">
+    <div class="wrap">
+      <p class="sec__kicker">For the barber</p>
+      <h1>Till</h1>
+      <p class="lead">Type the code a friend shows you, or a reward code. Rewards owed are listed below. The real version sits behind a PIN on his phone; this demo has none.</p>
+      <form class="card" id="till-form" novalidate>
+        <div class="field">
+          <label for="till-code">Code</label>
+          <input id="till-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JAKE-4F7K-X9">
+          <span class="hint">A friend's code logs their visit. A reward code (it ends in R and a number) lets a customer use their reward.</span>
+        </div>
+        <div class="links">
+          <button class="btn" type="submit">Log code</button>
+          <button class="btn btn--ghost" type="button" id="till-sample">Fill a sample code</button>
+        </div>
+        <p class="msg" id="till-msg" role="status"></p>
+      </form>
+      <section class="card" aria-labelledby="owed-h">
+        <h2 id="owed-h" class="sub">Rewards owed</h2>
+        <ul class="owed" id="owed"></ul>
+        <p class="empty" id="owed-empty">Nothing owed yet. Log a friend's code to add one.</p>
+        <div class="links">
+          <a class="btn btn--sm btn--ghost" href="../emails/" target="_blank" rel="noopener noreferrer">See the sample emails</a>
+          <button class="btn btn--sm btn--ghost" type="button" id="reset">Clear demo data</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <small>Referral codes carry no payment details. He takes the discount off in person.</small>
+      <small class="mockup">Mockup by <a href="https://soterasdigital.com/" target="_blank" rel="noopener noreferrer">Soteras Digital</a></small>
+    </div>
+  </footer>
+  <script src="../js/demo.js"></script>
+</body>
+</html>

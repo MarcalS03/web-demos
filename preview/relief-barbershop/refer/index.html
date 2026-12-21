@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Get your link | Relief referral demo</title>
+  <link rel="preload" href="../fonts/playfair-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/relief.css">
+</head>
+<body data-page="refer">
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="../" target="_blank" rel="noopener noreferrer">RELIEF</a>
+      <a class="btn btn--sm" href="https://www.fresha.com/book-now/relief-hkxzuga5/all-offer?share=true&amp;pId=2872025" target="_blank" rel="noopener noreferrer">Book now</a>
+    </div>
+  </header>
+  <p class="demo-note">Demo: sample names only, saved in this browser, no emails sent and no money handled.</p>
+  <main class="page">
+    <div class="wrap">
+      <p class="sec__kicker">Refer a friend</p>
+      <h1>Get your link</h1>
+      <p class="lead">Share your personal link or QR code. When your friend gets their first cut, you get €5 off your next one.<span class="sample-tag">€5 is a sample amount</span></p>
+      <form class="card" id="make-form" novalidate>
+        <div class="field">
+          <label for="name">First name</label>
+          <input id="name" name="name" type="text" autocomplete="given-name" maxlength="20" placeholder="Jake" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="jake@example.com" required>
+          <span class="hint">Used to send your reward code. Nothing is sent in this demo.</span>
+        </div>
+        <button class="btn" type="submit">Get my link</button>
+        <p class="msg" id="make-msg" role="status"></p>
+      </form>
+      <section class="card" id="result" hidden>
+        <p class="sec__kicker">Your QR code</p>
+        <div class="qr" id="qr" role="img" aria-label="QR code for your personal link"></div>
+        <p class="linkbox" id="link-text"></p>
+        <div class="links">
+          <button class="btn btn--sm" type="button" id="copy">Copy link</button>
+          <a class="btn btn--sm btn--ghost" id="friend-view" href="../friend/" target="_blank" rel="noopener noreferrer">Open as your friend</a>
+        </div>
+        <p class="msg msg--ok" id="copy-msg" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <small>Referral codes carry no payment details. He takes the discount off in person.</small>
+      <small class="mockup">Mockup by <a href="https://soterasdigital.com/" target="_blank" rel="noopener noreferrer">Soteras Digital</a></small>
+    </div>
+  </footer>
+  <script src="../js/qrcode.js"></script>
+  <script src="../js/demo.js"></script>
+</body>
+</html>
