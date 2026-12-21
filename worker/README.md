@@ -14,6 +14,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 3. Spam checks: a filled-in trap field, or a form sent within 5 seconds of opening the page, gets a normal "sent" answer but no email.
    If spam still gets through, the next step is Cloudflare Turnstile.
 4. The answers are checked with the same rules as the form, from the shared question list in `hub/js/booking.js`.
+   A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
 5. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
 
 | File | What it is |

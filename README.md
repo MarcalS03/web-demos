@@ -84,6 +84,8 @@ Open `hub/js/content.js` and edit the data there:
 
 The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
 
+A card or link can prefill the optional referral question: `/book/?ref=CODE` fills it with the code exactly as written (trimmed, 120 characters at most), and the visitor can edit or clear it. The site keeps no list of referrers, so a new referrer only needs a new card. The code appears as `Referred by: CODE` under the received line of the brief and as ` (referred by CODE)` at the end of the email subject.
+
 Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
