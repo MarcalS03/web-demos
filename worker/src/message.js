@@ -41,7 +41,10 @@ export function irishDate(date) {
 
 export function buildMessage({ answers, from, to, date, messageId }) {
   const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date) });
-  const subject = `Mockup brief: ${answers.biz}, ${answers.town}`.replace(/[\r\n]+/g, ' ').slice(0, 150);
+  // The referral tag is added after the cut so a long business name never trims it away.
+  const referred = answers.ref ? ` (referred by ${answers.ref})` : '';
+  const subject = `Mockup brief: ${answers.biz}, ${answers.town}`.replace(/[\r\n]+/g, ' ').slice(0, 150)
+    + referred.replace(/[\r\n]+/g, ' ');
   const domain = from.split('@')[1];
   const body = base64(brief.replace(/\r?\n/g, '\r\n')).replace(/.{76}(?=.)/g, '$&\r\n');
 

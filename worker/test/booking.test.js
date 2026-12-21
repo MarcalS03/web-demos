@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import booking from '../../hub/js/booking.js';
 import { SAMPLE } from './sample.js';
 
-test('the approved question set: 16 questions over 4 steps, 7 of them required', () => {
-  assert.equal(booking.QUESTIONS.length, 16);
+test('the approved question set: 17 questions over 4 steps, 7 of them required', () => {
+  assert.equal(booking.QUESTIONS.length, 17);
   assert.deepEqual(booking.STEPS, ['Your business', 'What the site needs', 'The look', 'Timing and contact']);
   assert.deepEqual(
     booking.QUESTIONS.filter((q) => q.required).map((q) => q.id),
@@ -13,7 +13,7 @@ test('the approved question set: 16 questions over 4 steps, 7 of them required',
   );
   assert.equal(booking.QUESTIONS.some((q) => /phone/i.test(q.label)), false, 'the phone question was removed');
   // Contact details come last.
-  assert.deepEqual(booking.QUESTIONS.filter((q) => q.step === 3).map((q) => q.id), ['when', 'domain', 'name', 'email', 'extra']);
+  assert.deepEqual(booking.QUESTIONS.filter((q) => q.step === 3).map((q) => q.id), ['when', 'domain', 'ref', 'name', 'email', 'extra']);
 });
 
 test('validate accepts the sample answers unchanged', () => {
@@ -145,7 +145,7 @@ test('"Book by email" is the approved numbered template, short enough for every 
   assert.equal(mail.to, 'hello@soterasdigital.com');
   assert.equal(mail.subject, 'Free mockup request - [your business name]');
   assert.ok(mail.body.startsWith("Hi Marcal,\n\nI'd like a free homepage mockup. My answers are below. Skip anything you're not sure about.\n\n1. Business name:\n\n2. Town or area we serve:\n\n"));
-  assert.match(mail.body, /\n13\. Our web address \(domain\), if we have one:\n\n14\. Anything else:\n\nMy name:\n\n\(I only use your answers/);
+  assert.match(mail.body, /\n13\. Our web address \(domain\), if we have one:\n\n14\. Who referred me, if anyone:\n\n15\. Anything else:\n\nMy name:\n\n\(I only use your answers/);
 });
 
 test('the filled-in form as an email carries the brief', () => {
@@ -194,4 +194,32 @@ test('apostrophes are counted as the browser sends them, so the link stays short
   assert.doesNotMatch(href, /'/);
   assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
   assert.ok(decodeMailto(href).body.includes("What they do: We're O'Neill's"));
+});
+
+test('the referral question is optional, sits before the name and is kept as one tidy line', () => {
+  const ref = booking.QUESTIONS.find((q) => q.id === 'ref');
+  assert.equal(ref.step, 3);
+  assert.equal(ref.type, 'text');
+  assert.equal(Boolean(ref.required), false);
+  assert.equal(ref.label, 'Did someone refer you?');
+  assert.equal(ref.hint, 'Their name, or the code on the card they gave you.');
+  const ids = booking.QUESTIONS.map((q) => q.id);
+  assert.ok(ids.indexOf('ref') < ids.indexOf('name'));
+  const result = booking.validate({ ...SAMPLE, ref: '  EXAMPLE \n' });
+  assert.equal(result.ok, true);
+  assert.equal(result.answers.ref, 'EXAMPLE');
+  assert.equal(booking.validate({ ...SAMPLE, ref: 'x'.repeat(121) }).errors.ref, 'too-long');
+  assert.equal('ref' in booking.validate(SAMPLE).answers, false);
+});
+
+test('the brief says who referred the visitor right under the received line, and in the email fallback', () => {
+  const owner = booking.buildBrief({ ...SAMPLE, ref: 'EXAMPLE' }, { forOwner: true, received: '2026-12-11' }).split('\n');
+  assert.deepEqual(owner.slice(0, 3), [
+    "# Mockup brief: Murphy's Barbers, Dundalk, Co. Louth",
+    'Received 2026-12-11 from the website form',
+    'Referred by: EXAMPLE',
+  ]);
+  const { href } = booking.answersByEmail('hello@soterasdigital.com', { ...SAMPLE, ref: 'EXAMPLE' });
+  assert.ok(decodeMailto(href).body.includes('\nReferred by: EXAMPLE\n'));
+  assert.equal(booking.buildBrief(SAMPLE).includes('Referred by'), false);
 });

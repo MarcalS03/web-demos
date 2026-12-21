@@ -403,6 +403,10 @@
     if (step > 0 && !sending) goToStep(step - 1);
   });
 
+  // A card's link, /book/?ref=CODE, fills the referral question. The visitor can still edit or clear it.
+  var referral = (new URLSearchParams(window.location.search).get('ref') || '').trim().slice(0, booking.MAX_LENGTH.text);
+  if (referral) answers.ref = referral;
+
   renderStep();
   form.hidden = false;
 })();

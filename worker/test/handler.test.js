@@ -69,6 +69,15 @@ test('a good submission is emailed as the owner brief, with a reply going to the
   );
 });
 
+test('a referral ends the subject and sits under the received line of the emailed brief', async () => {
+  const { sent, deps } = setup();
+  const response = await handleRequest(post({ ...GOOD, answers: { ...SAMPLE, ref: 'EXAMPLE' } }), ENV, deps);
+  assert.equal(response.status, 200);
+  const raw = sent[0].raw;
+  assert.match(raw, /\r\nSubject: Mockup brief: Murphy's Barbers, Dundalk, Co\. Louth \(referred by EXAMPLE\)\r\n/);
+  assert.match(bodyOf(raw), /\r\nReceived 2026-12-14 from the website form\r\nReferred by: EXAMPLE\r\n/);
+});
+
 test('answers are checked again: missing ones are refused and nothing is sent', async () => {
   const { sent, deps } = setup();
   const response = await handleRequest(post({ ...GOOD, answers: { ...SAMPLE, email: 'not-an-email', biz: '' } }), ENV, deps);

@@ -86,6 +86,10 @@
       options: ['Yes', 'No, I need one', 'Not sure'],
       follow: { id: 'domainname', label: 'Which one?', example: 'e.g. murphysbarbers.ie', when: 'Yes' },
       mail: 'Our web address (domain), if we have one' },
+    { id: 'ref', step: 3, type: 'text',
+      label: 'Did someone refer you?',
+      hint: 'Their name, or the code on the card they gave you.',
+      mail: 'Who referred me, if anyone' },
     { id: 'name', step: 3, type: 'text', required: true, autocomplete: 'name',
       label: 'Your name' },
     { id: 'email', step: 3, type: 'email', required: true, autocomplete: 'email',
@@ -170,6 +174,7 @@
     var opts = options || {};
     var lines = ['# Mockup brief: ' + [a.biz, a.town].filter(Boolean).join(', ')];
     if (opts.received) lines.push('Received ' + opts.received + ' from the website form');
+    if (a.ref) lines.push('Referred by: ' + a.ref);
 
     function list(value) {
       return Array.isArray(value) ? value.join(', ') : value;
