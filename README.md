@@ -135,3 +135,4 @@ Current site screenshots live in `hub/screenshots/`:
 
 The demo businesses are fictional.
 The site uses the [Inter](https://github.com/rsms/inter) and [Manrope](https://github.com/googlefonts/manrope) typefaces, self-hosted under the SIL Open Font License (see `hub/fonts/`).
+The mockup in `preview/relief-barbershop/` also self-hosts Outfit and Playfair Display (SIL Open Font License, see `preview/relief-barbershop/fonts/`) and the MIT-licensed qrcode-generator.

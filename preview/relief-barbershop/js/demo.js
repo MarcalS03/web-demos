@@ -163,11 +163,8 @@
   function useReward(code, name) {
     var data = load();
     var reward = data.rewards.filter(function (r) { return r.code === code; })[0];
-    if (!reward) {
-      // A reward code from another device: record it as used here so it cannot be used twice on this till.
-      reward = { code: code, ref: code.replace(/-R\d+$/, ''), name: name, used: false };
-      data.rewards.push(reward);
-    }
+    // Only this till issues reward codes, so an unknown one is a typo or a made-up code.
+    if (!reward) { setMsg($('till-msg'), 'No reward with the code ' + code + ' on this till.', 'err'); return; }
     if (reward.used) { setMsg($('till-msg'), name + "'s reward " + code + ' was already used.', 'err'); return; }
     reward.used = true;
     save(data);
@@ -186,7 +183,8 @@
     data.rewards.push({ code: rewardCode, ref: refCode, name: name, used: false });
     save(data);
     renderOwed();
-    setMsg(msg, 'Logged. Take ' + AMOUNT + ' off the friend’s first cut. ' + name + ' now has 1 reward owed (' + rewardCode + ').', 'ok');
+    var owed = data.rewards.filter(function (r) { return r.ref === refCode && !r.used; }).length;
+    setMsg(msg, 'Logged. Take ' + AMOUNT + ' off the friend’s first cut. ' + name + ' now has ' + owed + (owed === 1 ? ' reward' : ' rewards') + ' owed (latest ' + rewardCode + ').', 'ok');
   }
   function initTill() {
     renderOwed();
@@ -196,10 +194,7 @@
       var code = normaliseCode($('till-code').value);
       if (!code) { setMsg(msg, 'Type a code first.', 'err'); return; }
       var reward = REWARD_RE.exec(code);
-      if (reward) {
-        useReward(code, referrerName(reward[1] + '-' + reward[2], load()));
-        return;
-      }
+      if (reward) { useReward(code, referrerName(reward[1] + '-' + reward[2], load())); return; }
       var friend = FRIEND_RE.exec(code);
       if (friend) { logFriend(code, friend); return; }
       setMsg(msg, 'That code does not look right. Codes look like JAKE-4F7K-X9.', 'err');
