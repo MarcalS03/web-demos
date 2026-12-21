@@ -159,6 +159,7 @@ h1, h2, h3, p { margin: 0; }
 .owed { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .owed li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; }
 .owed .who { font-weight: 600; }
+.owed .btn { white-space: nowrap; }
 .owed .meta { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; overflow-wrap: anywhere; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .empty { color: var(--muted); margin-top: 12px; }
