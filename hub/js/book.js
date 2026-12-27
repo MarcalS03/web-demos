@@ -407,6 +407,16 @@
   var referral = (new URLSearchParams(window.location.search).get('ref') || '').trim().slice(0, booking.MAX_LENGTH.text);
   if (referral) answers.ref = referral;
 
+  // An ad's campaign code and landing page arrive in the link as src and landing. They go
+  // to the Worker as hidden answers and are never shown; booking.validate keeps only
+  // well-formed ones.
+  var params = new URLSearchParams(window.location.search);
+  booking.HIDDEN.forEach(function (field) {
+    var value = (params.get(field.id) || '').trim();
+    if (field.pattern.test(value)) answers[field.id] = value;
+  });
+  if (!answers.src) delete answers.landing;
+
   renderStep();
   form.hidden = false;
 })();

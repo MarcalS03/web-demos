@@ -99,6 +99,18 @@
       label: 'Anything else I should know?' }
   ];
 
+  /*
+   * Answers the form sends but never asks: where the visitor came from. Both are filled in
+   * from the page's link (hub/js/hub.js, hub/js/book.js), never typed, and checked by shape,
+   * so a doctored link is dropped rather than turned into text in the owner's email.
+   *   src      the ad campaign code, such as ads-a
+   *   landing  the page the visitor first landed on, such as /fix-my-website/
+   */
+  var HIDDEN = [
+    { id: 'src', pattern: /^[A-Za-z0-9_-]{1,40}$/ },
+    { id: 'landing', pattern: /^\/[A-Za-z0-9._\/-]{0,100}$/ }
+  ];
+
   // The longest answer kept for each kind of field, in characters.
   var MAX_LENGTH = { text: 120, url: 300, email: 254, long: 2000, one: 120, many: 120 };
 
@@ -163,7 +175,18 @@
       if (!isEmpty(value)) answers[field.id] = value;
     });
 
+    // A hidden answer that is not the right shape is dropped, never an error: the visitor
+    // can't fix it, and a bad link must not stop a real request.
+    HIDDEN.forEach(function (field) {
+      var value = source[field.id];
+      if (typeof value === 'string' && field.pattern.test(value)) answers[field.id] = value;
+    });
+
     return { ok: Object.keys(errors).length === 0, answers: answers, errors: errors };
+  }
+
+  function adLine(a) {
+    return 'Ad campaign: ' + a.src + (a.landing ? ' (landed on ' + a.landing + ')' : '');
   }
 
   /*
@@ -175,6 +198,7 @@
     var lines = ['# Mockup brief: ' + [a.biz, a.town].filter(Boolean).join(', ')];
     if (opts.received) lines.push('Received ' + opts.received + ' from the website form');
     if (a.ref) lines.push('Referred by: ' + a.ref);
+    if (a.src) lines.push(adLine(a));
 
     function list(value) {
       return Array.isArray(value) ? value.join(', ') : value;
@@ -230,11 +254,15 @@
   }
 
   // "Book by email": the questions as a numbered email to fill in, so a logo and photos can be attached.
-  function bookByEmailHref(to) {
+  // With ad (the visit's validated src and landing), the draft starts with the campaign line,
+  // which the visitor can see and leave in.
+  function bookByEmailHref(to, ad) {
     var asked = QUESTIONS.filter(function (q) { return q.mail; });
     var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. My answers are below. Skip anything you're not sure about.", '']
       .concat(asked.map(function (q, i) { return (i + 1) + '. ' + q.mail + ':\n'; }))
-      .concat([(asked.length + 1) + '. Anything else:\n', 'My name:', '', PRIVACY_LINE]);
+      .concat([(asked.length + 1) + '. Anything else:\n', 'My name:', '']);
+    if (ad && ad.src && HIDDEN[0].pattern.test(ad.src)) body.push(adLine(ad), '');
+    body.push(PRIVACY_LINE);
     return mailto(to, 'Free mockup request - [your business name]', body.join('\n'));
   }
 
@@ -286,6 +314,7 @@
     STEPS: STEPS,
     QUESTIONS: QUESTIONS,
     MAX_LENGTH: MAX_LENGTH,
+    HIDDEN: HIDDEN,
     validate: validate,
     buildBrief: buildBrief,
     bookByEmailHref: bookByEmailHref,

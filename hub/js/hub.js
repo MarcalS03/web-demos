@@ -1,7 +1,7 @@
 /*
  * Renders the Websites and Data analysis carousels from hub/js/content.js, wires the contact
- * and "Book by email" links and runs the small-screen menu. Content lives in content.js;
- * this file only turns it into markup.
+ * and "Book by email" links, runs the small-screen menu and, on a visit from an ad, adds the
+ * campaign code to links to other pages and to the "Book by email" draft. Content lives in content.js; this file turns it into markup.
  */
 (function () {
   'use strict';
@@ -26,6 +26,32 @@
         setOpen(false);
         toggle.focus();
       }
+    });
+  }
+
+  // A visit from an ad lands with ?src=ads-a (or ads-b, ads-c). Carry that code, and the first
+  // page landed on, into links to the booking form and to the site's other pages, and into
+  // the "Book by email" draft, so a request can say which ad brought it however the visitor
+  // gets to book. Nothing is stored: the code lives only in the links of the page that is open.
+  // The patterns repeat booking.HIDDEN's because the service pages don't load booking.js.
+  var query = new URLSearchParams(window.location.search);
+  var adSrc = query.get('src');
+  var adLanding = query.get('landing');
+  var ad = null;
+  if (adSrc && /^[A-Za-z0-9_-]{1,40}$/.test(adSrc)) {
+    ad = {
+      src: adSrc,
+      landing: adLanding && /^\/[A-Za-z0-9._\/-]{0,100}$/.test(adLanding) ? adLanding : window.location.pathname
+    };
+  }
+  if (ad && !/^\/book\//.test(window.location.pathname)) {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var url = new URL(link.href, window.location.href);
+      var page = /\/$|\.html$/.test(url.pathname);
+      if (url.origin !== window.location.origin || !page || url.pathname === window.location.pathname) return;
+      url.searchParams.set('src', ad.src);
+      url.searchParams.set('landing', ad.landing);
+      link.href = url.pathname + url.search + url.hash;
     });
   }
 
@@ -309,7 +335,7 @@
   var booking = window.SOTERAS_BOOKING;
   if (booking && contact.email) {
     document.querySelectorAll('[data-book-email]').forEach(function (link) {
-      link.href = booking.bookByEmailHref(contact.email);
+      link.href = booking.bookByEmailHref(contact.email, ad);
       openInNewTabIfLeavingPage(link);
     });
   }
