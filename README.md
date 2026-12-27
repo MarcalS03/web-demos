@@ -4,6 +4,7 @@ Soteras Digital builds websites and data reports for small businesses.
 It is the freelance web development and data analysis business of Marcal Soteras, based in Ireland and working remotely.
 This repository is its website, with every demo site and data sample it links to.
 Everything is plain static HTML, CSS and a little vanilla JavaScript, hosted for free on GitHub Pages, plus one small Cloudflare Worker that emails the free-mockup form's answers.
+The one exception is `wordpress/`, a WordPress theme whose finished page is saved here as static files.
 
 **Live site:** https://soterasdigital.com/
 
@@ -40,6 +41,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
+| `wordpress/` | The trades demo rebuilt as a WordPress block theme, with a saved copy of the finished page, editor screenshots and a presentation page. Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage (see [`wordpress/README.md`](wordpress/README.md)). |
 | `personal-brand/` | Demo website for a made-up personal brand. |
 | `data-samples/` | Data analysis samples, one folder each with its own README. |
 | `data-samples/excel-sales-dashboard/` | Messy café till exports cleaned in Python and turned into an Excel dashboard, with a web preview (synthetic data). |

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WordPress sample: Tidewell as a block theme | Soteras Digital</title>
+  <meta name="description" content="A WordPress block theme built from the Tidewell demo site: the finished page, the WordPress editor and the theme's source. Tidewell is a fictional business.">
+  <link rel="icon" href="../hub/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../hub/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../hub/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__brand" href="../" target="_blank" rel="noopener">Soteras Digital</a>
+      <span class="top__tag">WordPress sample</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <p class="eyebrow">WordPress sample</p>
+      <h1>Tidewell, built as a WordPress block theme</h1>
+      <p class="lede">My plumber demo site, rebuilt as a real WordPress theme with all of its sections. A client edits every heading, price, photo and colour in WordPress's own editor, with no code.</p>
+      <p class="actions">
+        <a class="btn" href="demo/" target="_blank" rel="noopener">Open the finished page</a>
+        <a class="btn btn--ghost" href="https://github.com/MarcalS03/web-demos/tree/main/wordpress/tidewell-block-theme" target="_blank" rel="noopener">Read the theme's code</a>
+      </p>
+      <p class="note">Tidewell is a fictional business. The page is a saved copy of the site running in WordPress, because GitHub Pages cannot run WordPress itself; its quote form checks your answers but sends nothing.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="page-title">
+      <h2 id="page-title">The finished page</h2>
+      <p class="sub">Top bar, header, hero, services and prices, how it works, recent work, reviews, service-area map, FAQ, quote form and footer, as a visitor sees them.</p>
+      <div class="shots">
+        <figure><img src="screenshots/01-hero.png" width="1280" height="800" alt="Tidewell homepage: navy top bar, header with a call button, the headline Leaks fixed, Boilers serviced, No surprises on the bill, and a photo of an engineer servicing a boiler with a 4.9 star badge." loading="lazy"><figcaption>Hero</figcaption></figure>
+        <figure><img src="screenshots/02-services.png" width="1280" height="800" alt="Six service cards with from-prices, the emergency call-out card highlighted in navy, then the three-step how-it-works section." loading="lazy"><figcaption>Services and prices</figcaption></figure>
+        <figure><img src="screenshots/03-reviews.png" width="1280" height="800" alt="Reviews section with a 4.9 average badge and six review cards." loading="lazy"><figcaption>Reviews</figcaption></figure>
+        <figure><img src="screenshots/04-service-area.png" width="1280" height="800" alt="Hand-drawn map of County Louth beside the same-day and next-day town lists." loading="lazy"><figcaption>Service area</figcaption></figure>
+        <figure><img src="screenshots/05-quote-form.png" width="1280" height="800" alt="Quote form beside a navy contact card with phone number, address and opening hours." loading="lazy"><figcaption>Quote form</figcaption></figure>
+        <figure class="shots__phone"><img src="screenshots/06-mobile-hero.png" width="390" height="800" alt="The same page on a phone: a menu button, the headline, a full-width quote button and a fixed call bar at the bottom." loading="lazy"><figcaption>On a phone</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="editor-title">
+      <h2 id="editor-title">In WordPress's editor</h2>
+      <p class="sub">The page opens in the Site Editor as ordinary blocks. Colours and fonts live in one settings panel, so a rebrand is a few clicks.</p>
+      <div class="shots shots--two">
+        <figure><img src="screenshots/07-editor-hero-blocks.png" width="1280" height="800" alt="WordPress Site Editor with the block list on the left showing the hero's heading, paragraphs, buttons and image, and the Get a free quote button selected." loading="lazy"><figcaption>Every part of a section is a block</figcaption></figure>
+        <figure><img src="screenshots/08-editor-colour-palette.png" width="1280" height="800" alt="WordPress Styles panel showing the theme's colour palette: navy, orange, mist and the other colours the whole site uses." loading="lazy"><figcaption>One colour palette for the whole site</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap facts" aria-labelledby="built-title">
+      <h2 id="built-title">What is in the theme</h2>
+      <ul>
+        <li>A block theme: no page builder plugin, and nothing to buy.</li>
+        <li>Fonts, colours and spacing set once in <code>theme.json</code>.</li>
+        <li>Each section is a block pattern a client can reuse on new pages.</li>
+        <li>Phone menu, sticky header, call bar, FAQ and quote form all work on phones.</li>
+        <li>Built and tested on a local WordPress 7.2 with nothing installed on a live site.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Soteras Digital builds websites for small businesses. <a href="../" target="_blank" rel="noopener">See the main site</a></p>
+    </div>
+  </footer>
+</body>
+</html>
