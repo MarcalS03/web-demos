@@ -10,7 +10,9 @@
  *             "Mockup request" action's label (the part after the slash in its tag snippet);
  *             emailConversion is the optional "Email enquiry" action's label. With id empty there is
  *             no cookie bar and no Google tag, and no "Cookie settings" link in the footer
- *             (hub/js/ads.js).
+ *             (hub/js/ads.js). value is the euro value Google Ads records for each Mockup request;
+ *             it is sent with every conversion and overrides the Ads action's own value, so change
+ *             it here, not in Google Ads.
  * - websites: the Websites carousel, one entry per project, in the order they show.
  *             Put a real client project first. kind is 'client' for a client's live site
  *             (link: "Visit the site") or 'demo' for a demo site (labelled "Demo site").
@@ -52,7 +54,8 @@ window.HUB_CONTENT = {
   ads: {
     id: 'AW-18629198946',
     conversion: 'A1mCCOmUttYdEOKIjLNF',
-    emailConversion: ''
+    emailConversion: '',
+    value: 40
   },
 
   websites: [

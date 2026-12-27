@@ -135,7 +135,7 @@
     document.body.classList.add('has-cookiebar');
   }
 
-  // A mockup request is worth about 40 euro; sending it with the event keeps that value whatever default the Ads action holds.
+  // The value goes with the event, so it overrides the Ads action's own default: ads.value in content.js is the one place to change it.
   function fire(label, value) {
     if (!granted || !loaded || !label) return;
     var event = { send_to: tagId + '/' + label };
@@ -147,7 +147,7 @@
   }
 
   var emailSent = false;
-  window.SOTERAS_ADS.conversion = function () { fire((ads.conversion || '').trim(), 40); };
+  window.SOTERAS_ADS.conversion = function () { fire((ads.conversion || '').trim(), Number(ads.value) || 0); };
   window.SOTERAS_ADS.emailEnquiry = function () {
     if (emailSent) return;
     emailSent = true;
