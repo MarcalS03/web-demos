@@ -75,7 +75,7 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the site.
-  Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html` and `privacy.html`), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
+  Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html`, `privacy.html` and the four service pages' no-JavaScript notes), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.
   Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
