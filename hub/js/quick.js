@@ -175,6 +175,7 @@
         });
       })
       .then(function () {
+        if (window.SOTERAS_ADS) window.SOTERAS_ADS.conversion();
         showDone(check.answers);
       }, function () {
         showProblem(check.answers);

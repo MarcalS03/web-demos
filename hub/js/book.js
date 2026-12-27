@@ -380,6 +380,7 @@
         });
       })
       .then(function () {
+        if (window.SOTERAS_ADS) window.SOTERAS_ADS.conversion();
         showDone('sent', check.answers);
       }, function () {
         showProblem(check.answers);
