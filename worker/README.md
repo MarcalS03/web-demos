@@ -83,3 +83,7 @@ This is done: the Worker is live, Cloudflare accepts `website@forms.soterasdigit
 The Worker bundles `hub/js/booking.js` when it is deployed, so it checks answers against the questions as they were then.
 Adding, removing or renaming a question, changing which ones are required, or changing a length limit needs a redeploy: run `npm test`, then `npm run deploy`.
 Rewording a label, a hint or an option does not, because the Worker does not match answers against the option lists.
+
+A new request kind or field, such as the short form's `kind`, needs the Worker live before the page that sends it is published, because the old Worker answers it with a 400 and the visitor sees "didn't send".
+GitHub Pages publishes at the merge, so deploy first, from the branch that merges next and is up to date with `main`.
+The new Worker still accepts the older requests unchanged, so deploying early is safe.

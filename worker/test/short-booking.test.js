@@ -77,7 +77,7 @@ test('the short brief says Short request, lists what to ask by email and gives t
     '## To ask by email',
     'They were told to reply with their logo and photos.',
     'What they do, and the main thing visitors should do',
-    'Pages wanted and size (one page from €150, up to 5 pages from €250, up to 8 pages from €350)',
+    'Pages wanted, and size: ' + booking.QUESTIONS.find((q) => q.id === 'size').options.join(', '),
     'How it should feel, and any sites they like',
     'Logo and colours, and photos',
     'When they want it live, and whether they have a domain',

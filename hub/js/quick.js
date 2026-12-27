@@ -179,6 +179,8 @@
   }
 
   form.addEventListener('submit', submit);
+  // Disabled in the markup so that, without this script, Send cannot reload the page and put the answers in the address.
+  button.disabled = false;
   form.addEventListener('input', function (event) {
     var box = event.target.closest && event.target.closest('[data-q]');
     if (box && box.classList.contains('err')) setError(box.getAttribute('data-q'), '');

@@ -273,6 +273,11 @@
     return '?' + out.toString();
   }
 
+  // The size question's options carry the website prices, so a price change there reaches the short brief too.
+  function sizeOptions() {
+    return QUESTIONS.filter(function (q) { return q.id === 'size'; })[0].options.join(', ');
+  }
+
   /*
    * The brief, as Markdown. forOwner adds what only the owner needs: the date it
    * arrived, a suggested homepage outline and the retention reminder.
@@ -321,7 +326,7 @@
       lines.push('', '## To ask by email',
         'They were told to reply with their logo and photos.',
         'What they do, and the main thing visitors should do',
-        'Pages wanted and size (one page from €150, up to 5 pages from €250, up to 8 pages from €350)',
+        'Pages wanted, and size: ' + sizeOptions(),
         'How it should feel, and any sites they like',
         'Logo and colours, and photos',
         'When they want it live, and whether they have a domain');
