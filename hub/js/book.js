@@ -42,6 +42,8 @@
   var QUESTIONS = booking.QUESTIONS;
   var email = (content.contact && content.contact.email) || 'hello@soterasdigital.com';
   var endpoint = (content.booking && content.booking.endpoint) || '';
+  // The ad's UTM tags, passed along by the service pages' links, say which page and campaign brought the visitor.
+  var came = booking.cameFromAddress(window.location.pathname, window.location.search);
 
   var progress = document.getElementById('bk-progress');
   var stepName = document.getElementById('bk-stepname');
@@ -331,7 +333,7 @@
     problem.replaceChildren(
       document.createTextNode("Sorry, your answers didn't send. Please try again, or "));
     var link = el('a', null, 'send them by email');
-    link.href = booking.answersByEmail(email, final).href;
+    link.href = booking.answersByEmail(email, final, { came: came }).href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     problem.appendChild(link);
@@ -340,7 +342,7 @@
   }
 
   function sendByEmail(final) {
-    var actions = showDone('email', final, booking.answersByEmail(email, final));
+    var actions = showDone('email', final, booking.answersByEmail(email, final, { came: came }));
     actions.querySelector('a').click();
   }
 
@@ -372,7 +374,7 @@
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: check.answers, website: '', elapsed: Date.now() - startedAt })
+      body: JSON.stringify({ answers: check.answers, came: came || undefined, website: '', elapsed: Date.now() - startedAt })
     })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (body) {

@@ -35,11 +35,12 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, and the website and data projects with their testimonials. |
+| `hub/js/quick.js` | The short mockup form on the four service pages: checks and sends it, shows the thank-you, passes the ad's tags on to `/book/` links and runs the phone bar. |
 | `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
 | `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
-| `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and the free-mockup button, with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
+| `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and a short free-mockup form in the hero (see below), with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `wordpress/` | The trades demo rebuilt as a WordPress block theme, with a saved copy of the finished page, editor screenshots and a presentation page. Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage (see [`wordpress/README.md`](wordpress/README.md)). |
@@ -85,6 +86,20 @@ Open `hub/js/content.js` and edit the data there:
 - Any project can carry a `testimonial` (`quote`, `name`, `role`), shown under that project and moving with it through the carousel.
   Without one, nothing shows under the project.
   A project shows a drawn "Screenshot coming soon" placeholder while its thumbnail is empty, and no link while its `href` is empty.
+
+The four service pages put a short form beside the hero copy (under it on phones) instead of a button that opens `/book/`: business name, town or area, website or Facebook page (optional), name and email.
+On `fix-my-website/` it is a "free website check" and the website address is required.
+It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or `check`), so the same trap field and 5-second check apply.
+A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
+The brief is headed "Short request" and lists what to ask by email.
+After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
+The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view.
+The round photo by the form title is `hub/img/marcal.webp`.
+
+Every brief, short or full, gets a line `Came from: page · source/medium · campaign · keyword` when the visitor landed with UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`).
+Links from the service pages to `/book/` carry the UTM tags and `gclid`, plus `from=<landing page>`, so the full form's brief names the page they first saw.
+Nothing is stored in the browser: the tags are read from the address each time.
+Ads should use a final URL suffix such as `utm_source=google&utm_medium=cpc&utm_campaign=<campaign>&utm_term={keyword}`.
 
 The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
 
@@ -135,6 +150,7 @@ Current site screenshots live in `hub/screenshots/`:
 
 - `desktop-1280x769.png` and `desktop-full-page.png`
 - `mobile-390x844.png` and `mobile-full-page.png`
+- `service-page-1280x800.png` and `service-page-390x844.png`: a service page with its short form
 
 ## Credits
 

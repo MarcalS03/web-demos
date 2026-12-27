@@ -125,7 +125,7 @@
           <li class="nav__item"><a href="#price">Price</a></li>
           <li class="nav__item"><a href="#how">How it works</a></li>
           <li class="nav__item"><a href="#faq">FAQ</a></li>
-          <li class="nav__cta"><a class="btn btn--dark btn--sm" href="../book/" target="_blank" rel="noopener">Get a free mockup</a></li>
+          <li class="nav__cta"><a class="btn btn--dark btn--sm" href="#quick">Get a free mockup</a></li>
         </ul>
       </nav>
     </div>
@@ -133,21 +133,45 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__inner">
+      <div class="wrap hero__inner hero__inner--form">
         <div class="hero__copy">
           <p class="pill">Ireland · Remote</p>
           <h1 id="hero-title">Websites for salons and barbers</h1>
-          <p class="lede">A clean, fast site that shows your services, prices, opening hours and a way to book, so a client searching on their phone can see you and book the chair. Fixed price, and you own everything.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="../book/" target="_blank" rel="noopener">Get a free mockup</a>
-            <a class="btn btn--light" href="#price">See the price</a>
-          </div>
+          <p class="lede">A clean, fast site with your services, prices and a way to book, so a client searching on their phone can book the chair.</p>
           <ul class="trust">
             <li>Websites from €150</li>
             <li>Fixed quote up front</li>
             <li>You own everything</li>
           </ul>
         </div>
+        <form class="bk quick" id="quick" data-kind="short" novalidate aria-labelledby="quick-title">
+          <div class="quick__head">
+            <img class="quick__photo" src="../hub/img/marcal.webp" alt="Marcal Soteras" width="56" height="56">
+            <div>
+              <h2 class="quick__title" id="quick-title">Get a free homepage mockup</h2>
+              <p class="quick__who">You deal with me from first email to handover</p>
+            </div>
+          </div>
+          <p class="quick__sub">Free, no obligation. I reply within 2 working days.</p>
+          <div class="fld" data-q="biz"><label for="quick-biz">Business name</label><input type="text" id="quick-biz" name="biz" autocomplete="organization" maxlength="120" aria-required="true"><span class="errmsg" id="quick-biz-error"></span></div>
+          <div class="fld" data-q="town"><label for="quick-town">Town or area</label><input type="text" id="quick-town" name="town" autocomplete="address-level2" maxlength="120" aria-required="true"><span class="errmsg" id="quick-town-error"></span></div>
+          <div class="fld" data-q="online"><label for="quick-online">Website or Facebook page <span class="opt">(optional)</span></label><input type="text" inputmode="url" id="quick-online" name="online" autocomplete="url" maxlength="300" spellcheck="false"><span class="errmsg" id="quick-online-error"></span></div>
+          <div class="quick__row">
+            <div class="fld" data-q="name"><label for="quick-name">Your name</label><input type="text" id="quick-name" name="name" autocomplete="name" maxlength="120" aria-required="true"><span class="errmsg" id="quick-name-error"></span></div>
+            <div class="fld" data-q="email"><label for="quick-email">Your email</label><input type="email" id="quick-email" name="email" autocomplete="email" maxlength="254" spellcheck="false" aria-required="true"><span class="errmsg" id="quick-email-error"></span></div>
+          </div>
+          <!-- A trap for automated form fillers: hidden from people, so a filled-in value means a bot. -->
+          <div class="bk__trap" aria-hidden="true">
+            <label for="quick-website">Leave this empty</label>
+            <input type="text" id="quick-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="bk__problem" id="quick-problem" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary quick__btn" id="quick-send">Send me my free mockup</button>
+          <p class="quick__fine">I only use this to reply and prepare your mockup. <a href="../privacy.html" target="_blank" rel="noopener noreferrer">Privacy notice</a></p>
+          <noscript>
+            <p class="bk__noscript">This form needs JavaScript. Use the <a href="../book/" target="_blank" rel="noopener noreferrer">full questions</a> instead.</p>
+          </noscript>
+        </form>
       </div>
     </section>
 
@@ -190,7 +214,7 @@
           <h2 id="how-title">Four steps, all by email</h2>
         </div>
         <ol class="svc-steps">
-          <li><strong>Send a few details</strong><span>Answer a few quick questions in the free-mockup form. It takes about 5 minutes.</span></li>
+          <li><strong>Send a few details</strong><span>Fill in the short form at the top of this page: your business, town and contact details. It takes about a minute.</span></li>
           <li><strong>See your free mockup</strong><span>I mock up your homepage and reply within 2 working days.</span></li>
           <li><strong>Agree a fixed quote</strong><span>Scope, price and delivery date are agreed by email before I start.</span></li>
           <li><strong>Launch and hand over</strong><span>I build the site, set up hosting and hand everything over in your name.</span></li>
@@ -217,10 +241,10 @@
       <div class="wrap contact__inner">
         <div class="contact__intro">
           <h2 id="contact-title">Get a free homepage mockup</h2>
-          <p>Local business in Ireland? Answer a few quick questions and I'll mock up your new homepage for free, so you can see it before you decide. I reply within 2 working days.</p>
+          <p>Local business in Ireland? Send a few details and I'll mock up your new homepage for free, so you can see it before you decide. I reply within 2 working days.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--primary" href="../book/" target="_blank" rel="noopener">Get a free mockup</a>
+          <a class="btn btn--primary" href="#quick">Get a free mockup</a>
         </div>
       </div>
     </section>
@@ -233,6 +257,11 @@
     </div>
   </footer>
 
+  <a class="quickbar" id="quickbar" href="#quick" hidden>Get a free mockup</a>
+
+  <script src="../hub/js/content.js"></script>
+  <script src="../hub/js/booking.js"></script>
   <script src="../hub/js/hub.js"></script>
+  <script src="../hub/js/quick.js"></script>
 </body>
 </html>

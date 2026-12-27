@@ -127,6 +127,17 @@
     return list;
   }
 
+  /*
+   * The short request on the service pages asks only these questions, in this order.
+   * A "check" request (the fix-my-website page) also requires the website address.
+   */
+  var SHORT_IDS = ['biz', 'town', 'online', 'name', 'email'];
+  var SHORT_KINDS = ['short', 'check'];
+
+  // Which ad brought a visitor: the page they landed on and the UTM tags on its address.
+  var CAME_FIELDS = ['page', 'source', 'medium', 'campaign', 'term'];
+  var CAME_MAX = 100;
+
   function oneLine(value) {
     return value.replace(/\s+/g, ' ').trim();
   }
@@ -142,12 +153,13 @@
    * Choice answers are not matched against the option lists, so a Worker deployed
    * before an option was reworded still accepts the new wording.
    */
-  function validate(raw) {
+  function validate(raw, only, requiredExtra) {
     var source = raw && typeof raw === 'object' ? raw : {};
     var answers = {};
     var errors = {};
 
     fields().forEach(function (field) {
+      if (only && only.indexOf(field.id) === -1) return;
       var value = source[field.id];
       var limit = MAX_LENGTH[field.type];
 
@@ -171,7 +183,8 @@
         else if (field.type === 'email' && value && !EMAIL_PATTERN.test(value)) errors[field.id] = 'invalid';
       }
 
-      if (field.required && isEmpty(value)) errors[field.id] = 'required';
+      var needed = field.required || (requiredExtra && requiredExtra.indexOf(field.id) !== -1);
+      if (needed && isEmpty(value)) errors[field.id] = 'required';
       if (!isEmpty(value)) answers[field.id] = value;
     });
 
@@ -190,6 +203,77 @@
   }
 
   /*
+   * Checks a short request with the same rules as validate(), for the SHORT_IDS questions
+   * only. kind "check" makes the website address required.
+   */
+  function validateShort(raw, kind) {
+    return validate(raw, SHORT_IDS, kind === 'check' ? ['online'] : null);
+  }
+
+  function cleanPart(value) {
+    if (typeof value !== 'string') return '';
+    // Control characters become spaces so a crafted tag can never add a line to the brief.
+    return oneLine(value.replace(/[\u0000-\u001f\u007f]/g, ' ')).slice(0, CAME_MAX);
+  }
+
+  /*
+   * Keeps only the known "came from" fields, each one line and at most CAME_MAX characters.
+   * Returns null unless at least one UTM tag is left: the page alone says nothing about an ad.
+   */
+  function cleanCame(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var came = {};
+    var tagged = false;
+    CAME_FIELDS.forEach(function (key) {
+      var value = cleanPart(raw[key]);
+      if (!value) return;
+      came[key] = value;
+      if (key !== 'page') tagged = true;
+    });
+    return tagged ? came : null;
+  }
+
+  // "Came from: page · source/medium · campaign · keyword", leaving out what the tags did not say.
+  function cameFromLine(came) {
+    var c = cleanCame(came);
+    if (!c) return '';
+    var channel = [c.source, c.medium].filter(Boolean).join('/');
+    return 'Came from: ' + [c.page, channel, c.campaign, c.term].filter(Boolean).join(' · ');
+  }
+
+  /*
+   * The came-from details in a page address, or null when it carries no UTM tags. The
+   * "from" parameter, added to the /book/ links below, keeps the original landing page.
+   */
+  function cameFromAddress(pathname, search) {
+    var params;
+    try { params = new URLSearchParams(search || ''); } catch (error) { return null; }
+    return cleanCame({
+      page: params.get('from') || pathname,
+      source: params.get('utm_source'),
+      medium: params.get('utm_medium'),
+      campaign: params.get('utm_campaign'),
+      term: params.get('utm_term')
+    });
+  }
+
+  // The UTM tags and click id are handed on to /book/ so its brief can say where the visitor came from.
+  var PASS_ALONG = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+
+  function bookQuery(pathname, search) {
+    var params;
+    try { params = new URLSearchParams(search || ''); } catch (error) { return ''; }
+    var out = new URLSearchParams();
+    PASS_ALONG.forEach(function (key) {
+      var value = cleanPart(params.get(key) || '');
+      if (value) out.set(key, value);
+    });
+    if (!out.toString()) return '';
+    out.set('from', pathname);
+    return '?' + out.toString();
+  }
+
+  /*
    * The brief, as Markdown. forOwner adds what only the owner needs: the date it
    * arrived, a suggested homepage outline and the retention reminder.
    */
@@ -199,6 +283,12 @@
     if (opts.received) lines.push('Received ' + opts.received + ' from the website form');
     if (a.ref) lines.push('Referred by: ' + a.ref);
     if (a.src) lines.push(adLine(a));
+    // opts.kind marks a short request: "short" or "check" (a free website check).
+    if (opts.kind) {
+      lines.push(opts.kind === 'check'
+        ? 'Short request: a free website check, sent from the short form'
+        : 'Short request: a free mockup, sent from the short form');
+    }
 
     function list(value) {
       return Array.isArray(value) ? value.join(', ') : value;
@@ -227,7 +317,22 @@
     ]);
     if (a.extra) lines.push('', '## Notes', a.extra);
 
-    if (opts.forOwner) {
+    if (opts.kind) {
+      lines.push('', '## To ask by email',
+        'They were told to reply with their logo and photos.',
+        'What they do, and the main thing visitors should do',
+        'Pages wanted and size (one page from €150, up to 5 pages from €250, up to 8 pages from €350)',
+        'How it should feel, and any sites they like',
+        'Logo and colours, and photos',
+        'When they want it live, and whether they have a domain');
+    }
+
+    if (opts.forOwner && opts.kind) {
+      lines.push('', '## For the mockup',
+        'Keep it lean: 3 to 4 sections, plenty of white space.',
+        '',
+        'Privacy: sent with the notice at ' + PRIVACY_URL + '. Delete if no project within 12 months.');
+    } else if (opts.forOwner) {
       // The hero carries the main-goal button, then up to three of the picked sections, then contact.
       var picked = (a.pages || []).filter(function (page) { return page !== 'Contact form'; }).slice(0, 3);
       var outline = ['Hero with "' + a.goal + '" button']
@@ -286,13 +391,14 @@
    * MAILTO_LIMIT, the longest free-text answers are cut to one shared length, the most
    * that still fits, each ending with a marker so the visitor can add the rest.
    */
-  function answersByEmail(to, answers) {
+  function answersByEmail(to, answers, extra) {
+    var came = extra && extra.came;
     function build(keep) {
       var a = {};
       Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
       LONG_ANSWERS.forEach(function (id) { if (a[id]) a[id] = shorten(a[id], keep); });
       var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
-        buildBrief(a), '', PRIVACY_LINE];
+        buildBrief(a, { came: came }), '', PRIVACY_LINE];
       return mailto(to, 'Free mockup request - ' + a.biz, body.join('\n'));
     }
 
@@ -316,6 +422,13 @@
     MAX_LENGTH: MAX_LENGTH,
     HIDDEN: HIDDEN,
     validate: validate,
+    SHORT_IDS: SHORT_IDS,
+    SHORT_KINDS: SHORT_KINDS,
+    validateShort: validateShort,
+    cleanCame: cleanCame,
+    cameFromLine: cameFromLine,
+    cameFromAddress: cameFromAddress,
+    bookQuery: bookQuery,
     buildBrief: buildBrief,
     bookByEmailHref: bookByEmailHref,
     MAILTO_LIMIT: MAILTO_LIMIT,
