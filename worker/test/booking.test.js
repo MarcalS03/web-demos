@@ -249,3 +249,13 @@ test('the form never asks about the campaign: no question carries it', () => {
   assert.equal(booking.QUESTIONS.some((q) => q.id === 'src' || q.id === 'landing'), false);
   assert.deepEqual(booking.HIDDEN.map((f) => f.id), ['src', 'landing']);
 });
+
+// Source: the captain's choice that "Book by email" drafts carry the campaign too.
+test('the Book by email draft names the ad campaign on an ad visit, and only a well-formed one', () => {
+  const plain = decodeMailto(booking.bookByEmailHref('hello@soterasdigital.com'));
+  assert.equal(plain.body.includes('Ad campaign'), false);
+  const ad = decodeMailto(booking.bookByEmailHref('hello@soterasdigital.com', { src: 'ads-a', landing: '/' }));
+  assert.match(ad.body, /My name:\n\nAd campaign: ads-a \(landed on \/\)\n\n\(I only use your answers/);
+  const forged = decodeMailto(booking.bookByEmailHref('hello@soterasdigital.com', { src: 'x y\nBcc: z', landing: '/' }));
+  assert.equal(forged.body.includes('Ad campaign'), false);
+});

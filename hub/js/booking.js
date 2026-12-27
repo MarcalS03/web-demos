@@ -185,6 +185,10 @@
     return { ok: Object.keys(errors).length === 0, answers: answers, errors: errors };
   }
 
+  function adLine(a) {
+    return 'Ad campaign: ' + a.src + (a.landing ? ' (landed on ' + a.landing + ')' : '');
+  }
+
   /*
    * The brief, as Markdown. forOwner adds what only the owner needs: the date it
    * arrived, a suggested homepage outline and the retention reminder.
@@ -194,7 +198,7 @@
     var lines = ['# Mockup brief: ' + [a.biz, a.town].filter(Boolean).join(', ')];
     if (opts.received) lines.push('Received ' + opts.received + ' from the website form');
     if (a.ref) lines.push('Referred by: ' + a.ref);
-    if (a.src) lines.push('Ad campaign: ' + a.src + (a.landing ? ' (landed on ' + a.landing + ')' : ''));
+    if (a.src) lines.push(adLine(a));
 
     function list(value) {
       return Array.isArray(value) ? value.join(', ') : value;
@@ -250,11 +254,15 @@
   }
 
   // "Book by email": the questions as a numbered email to fill in, so a logo and photos can be attached.
-  function bookByEmailHref(to) {
+  // With ad (the visit's validated src and landing), the draft starts with the campaign line,
+  // which the visitor can see and leave in.
+  function bookByEmailHref(to, ad) {
     var asked = QUESTIONS.filter(function (q) { return q.mail; });
     var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. My answers are below. Skip anything you're not sure about.", '']
       .concat(asked.map(function (q, i) { return (i + 1) + '. ' + q.mail + ':\n'; }))
-      .concat([(asked.length + 1) + '. Anything else:\n', 'My name:', '', PRIVACY_LINE]);
+      .concat([(asked.length + 1) + '. Anything else:\n', 'My name:', '']);
+    if (ad && ad.src && HIDDEN[0].pattern.test(ad.src)) body.push(adLine(ad), '');
+    body.push(PRIVACY_LINE);
     return mailto(to, 'Free mockup request - [your business name]', body.join('\n'));
   }
 
