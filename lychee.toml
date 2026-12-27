@@ -8,8 +8,9 @@ include_fragments = "anchor-only"
 # A link to a folder, such as "./#work", means that folder's index.html.
 index_files = ["index.html"]
 
-# Saved third-party pages the web-scraping sample's tests parse, not pages of this site.
-exclude_path = ["data-samples/web-scraping/tests/fixtures", "node_modules"]
+# Saved third-party pages the web-scraping sample's tests parse, not pages of this site,
+# and the WordPress theme's block templates, which are fragments rather than pages.
+exclude_path = ["data-samples/web-scraping/tests/fixtures", "node_modules", "wordpress/tidewell-block-theme"]
 
 # External runs only: ride out slow or briefly failing hosts instead of failing the check.
 max_retries = 3

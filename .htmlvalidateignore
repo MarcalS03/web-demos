@@ -1,3 +1,7 @@
 # Saved third-party pages the web-scraping sample's tests parse, not pages of this site.
 data-samples/web-scraping/tests/fixtures/
 node_modules/
+
+# Saved output of a running WordPress site, and the block theme's block-markup templates (fragments, not pages).
+wordpress/demo/
+wordpress/tidewell-block-theme/
