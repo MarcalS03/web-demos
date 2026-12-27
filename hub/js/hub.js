@@ -29,6 +29,20 @@
     });
   }
 
+  // A visit from an ad lands with ?src=ads-a (or ads-b, ads-c). Carry that code, and the page
+  // landed on, into every link to the booking form so the request can say which ad brought
+  // it. Nothing is stored: the code lives only in the links of the page that is open.
+  var landed = new URLSearchParams(window.location.search).get('src');
+  if (landed && /^[A-Za-z0-9_-]{1,40}$/.test(landed) && !/^\/book\//.test(window.location.pathname)) {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || !/^\/book\/(index\.html)?$/.test(url.pathname)) return;
+      url.searchParams.set('src', landed);
+      url.searchParams.set('landing', window.location.pathname);
+      link.href = url.pathname + url.search + url.hash;
+    });
+  }
+
   var content = window.HUB_CONTENT;
   if (!content) return;
 

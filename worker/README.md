@@ -15,6 +15,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
    If spam still gets through, the next step is Cloudflare Turnstile.
 4. The answers are checked with the same rules as the form, from the shared question list in `hub/js/booking.js`.
    A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
+   Two hidden answers, `src` (an ad's campaign code) and `landing` (the page the visitor landed on), are kept only when well formed and add `Ad campaign: CODE (landed on PATH)` under the received line.
 5. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
 
 | File | What it is |

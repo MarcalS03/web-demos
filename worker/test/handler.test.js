@@ -179,3 +179,21 @@ test('the message body is base64 in lines of at most 76 characters, and the date
   assert.equal(irishDate(new Date('2026-07-01T23:30:00Z')), '2026-07-02', 'summer time is an hour ahead of UTC');
   assert.equal(irishDate(new Date('2026-12-31T23:30:00Z')), '2026-12-31');
 });
+
+// Source: the captain's tracking choice - the owner's email shows which ad brought the request.
+test('the emailed brief shows the ad campaign from the hidden answers', async () => {
+  const { sent, deps } = setup();
+  const answers = { ...SAMPLE, src: 'ads-a', landing: '/' };
+  const response = await handleRequest(post({ ...GOOD, answers }), ENV, deps);
+  assert.equal(response.status, 200);
+  assert.match(bodyOf(sent[0].raw), /\r\nAd campaign: ads-a \(landed on \/\)\r\n/);
+});
+
+test('a doctored campaign code is dropped from the email without refusing the request', async () => {
+  const { sent, deps } = setup();
+  const answers = { ...SAMPLE, src: 'x\r\nBcc: spy@example.com' };
+  const response = await handleRequest(post({ ...GOOD, answers }), ENV, deps);
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(bodyOf(sent[0].raw), /Ad campaign|spy@example/);
+  assert.doesNotMatch(sent[0].raw, /spy@example/);
+});

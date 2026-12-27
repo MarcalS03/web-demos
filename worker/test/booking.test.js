@@ -223,3 +223,29 @@ test('the brief says who referred the visitor right under the received line, and
   assert.ok(decodeMailto(href).body.includes('\nReferred by: EXAMPLE\n'));
   assert.equal(booking.buildBrief(SAMPLE).includes('Referred by'), false);
 });
+
+// Source: the captain's tracking choice - each request says which ad campaign brought it.
+test('validate keeps a well-formed campaign code and landing page, and drops anything else', () => {
+  const good = booking.validate({ ...SAMPLE, src: 'ads-b', landing: '/fix-my-website/' });
+  assert.equal(good.ok, true);
+  assert.equal(good.answers.src, 'ads-b');
+  assert.equal(good.answers.landing, '/fix-my-website/');
+
+  const bad = booking.validate({ ...SAMPLE, src: 'ads b\nBcc: x@example.com', landing: 'https://evil.example/' });
+  assert.equal(bad.ok, true, 'a doctored link never stops a real request');
+  assert.equal('src' in bad.answers, false);
+  assert.equal('landing' in bad.answers, false);
+  assert.equal('src' in booking.validate(SAMPLE).answers, false);
+});
+
+test('the brief names the ad campaign under the received line, and leaves the referral question alone', () => {
+  const brief = booking.buildBrief({ ...SAMPLE, ref: 'CARD1', src: 'ads-c', landing: '/websites-for-trades/' }, { forOwner: true, received: '2026-12-27' }).split('\n');
+  assert.equal(brief[2], 'Referred by: CARD1');
+  assert.equal(brief[3], 'Ad campaign: ads-c (landed on /websites-for-trades/)');
+  assert.equal(booking.buildBrief(SAMPLE).includes('Ad campaign'), false);
+});
+
+test('the form never asks about the campaign: no question carries it', () => {
+  assert.equal(booking.QUESTIONS.some((q) => q.id === 'src' || q.id === 'landing'), false);
+  assert.deepEqual(booking.HIDDEN.map((f) => f.id), ['src', 'landing']);
+});
