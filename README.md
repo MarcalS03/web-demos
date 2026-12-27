@@ -35,11 +35,12 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, and the website and data projects with their testimonials. |
+| `hub/js/quick.js` | The short mockup form on the four service pages: checks and sends it, shows the thank-you, passes the ad's tags on to `/book/` links and runs the phone bar. |
 | `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
 | `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
-| `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and the free-mockup button, with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
+| `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and a short free-mockup form in the hero (see below), with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `wordpress/` | The trades demo rebuilt as a WordPress block theme, with a saved copy of the finished page, editor screenshots and a presentation page. Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage (see [`wordpress/README.md`](wordpress/README.md)). |
@@ -74,7 +75,7 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 Open `hub/js/content.js` and edit the data there:
 
 - `contact` holds the Fiverr, Upwork and email links used across the site.
-  Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html` and `privacy.html`), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
+  Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html`, `privacy.html` and the four service pages' no-JavaScript notes), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.
   Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
@@ -86,13 +87,24 @@ Open `hub/js/content.js` and edit the data there:
   Without one, nothing shows under the project.
   A project shows a drawn "Screenshot coming soon" placeholder while its thumbnail is empty, and no link while its `href` is empty.
 
+The four service pages put a short form beside the hero copy (under it on phones) instead of a button that opens `/book/`: business name, town or area, website or Facebook page (optional), name and email.
+On `fix-my-website/` it is a "free website check" and the website address is required.
+It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or `check`), so the same trap field and 5-second check apply.
+A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
+The brief is headed "Short request" and lists what to ask by email.
+After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
+The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view.
+The round photo by the form title is `hub/img/marcal.webp`.
+
+A request sent from a page opened from an ad (`?src=ads-a`) carries `src` and `landing` as hidden answers, so the short brief has the same `Ad campaign:` line as the full one. The thank-you link to `/book/` carries them too, because `hub/js/hub.js` only rewrites links that exist when the page loads.
+
 The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
 
 A card or link can prefill the optional referral question: `/book/?ref=CODE` fills it with the code exactly as written (trimmed, 120 characters at most), and the visitor can edit or clear it. The site keeps no list of referrers, so a new referrer only needs a new card. The code appears as `Referred by: CODE` under the received line of the brief and as ` (referred by CODE)` at the end of the email subject.
 
 Google Ads are tracked with a campaign code and no cookies. Each ad links to its landing page with `?src=ads-a`, `ads-b` or `ads-c`. On a page opened that way, `hub/js/hub.js` adds `src` and `landing` (the first page landed on) to its links to `/book/` and to the site's other pages, and puts an `Ad campaign:` line in the "Book by email" draft; nothing is stored. `/book/` reads both from the link and sends them as hidden answers (`HIDDEN` in `hub/js/booking.js`), which the form never shows and the Worker drops unless they are well formed. The brief carries them as `Ad campaign: ads-a (landed on /fix-my-website/)` under the received line, separate from the visible referral question and its `?ref=` code. Redeploy the Worker after changing them.
 
-Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, each service page's title, meta and share-tag descriptions, JSON-LD, hero trust list, price heading and tiers (and the cost answer on `fix-my-website/`), the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
+Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, each service page's title, meta and share-tag descriptions, JSON-LD, hero trust list, price heading and tiers (and the cost answer on `fix-my-website/`), the package-size answers in `hub/js/booking.js` (the short brief's "To ask by email" list reads them from there), the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
 
@@ -135,6 +147,7 @@ Current site screenshots live in `hub/screenshots/`:
 
 - `desktop-1280x769.png` and `desktop-full-page.png`
 - `mobile-390x844.png` and `mobile-full-page.png`
+- `service-page-1280x800.png` and `service-page-390x844.png`: a service page with its short form
 
 ## Credits
 

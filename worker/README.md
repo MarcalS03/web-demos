@@ -10,12 +10,14 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 ## How it works
 
 1. The form (`hub/js/book.js`) sends `POST /book` with the answers, an empty hidden trap field and the time since the page opened.
+   The short form on the service pages (`hub/js/quick.js`) sends the same, plus `kind` (`short`, or `check` for the website check, which also needs the website address) and only the five short questions.
 2. The Worker accepts requests only from `https://soterasdigital.com`, and only small JSON bodies.
 3. Spam checks: a filled-in trap field, or a form sent within 5 seconds of opening the page, gets a normal "sent" answer but no email.
    If spam still gets through, the next step is Cloudflare Turnstile.
 4. The answers are checked with the same rules as the form, from the shared question list in `hub/js/booking.js`.
    A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
    Two hidden answers, `src` (an ad's campaign code) and `landing` (the page the visitor landed on), are kept only when well formed and add `Ad campaign: CODE (landed on PATH)` under the received line.
+   A short request is checked against the short list (`validateShort`), is headed "Short request" with a "To ask by email" list, and has the subject `Short mockup request: ...` (`Website check request: ...` for a check).
 5. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
 
 | File | What it is |
@@ -79,3 +81,7 @@ This is done: the Worker is live, Cloudflare accepts `website@forms.soterasdigit
 The Worker bundles `hub/js/booking.js` when it is deployed, so it checks answers against the questions as they were then.
 Adding, removing or renaming a question, changing which ones are required, or changing a length limit needs a redeploy: run `npm test`, then `npm run deploy`.
 Rewording a label, a hint or an option does not, because the Worker does not match answers against the option lists.
+
+A new request kind or field, such as the short form's `kind`, needs the Worker live before the page that sends it is published, because the old Worker answers it with a 400 and the visitor sees "didn't send".
+GitHub Pages publishes at the merge, so deploy first, from the branch that merges next and is up to date with `main`.
+The new Worker still accepts the older requests unchanged, so deploying early is safe.

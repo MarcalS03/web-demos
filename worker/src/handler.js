@@ -2,8 +2,10 @@
  * Takes the free-mockup form's answers from soterasdigital.com/book/, checks them with the
  * same rules as the form (hub/js/booking.js) and emails them as a brief. It keeps no copy.
  *
- * POST /book with JSON { answers, website, elapsed }:
+ * POST /book with JSON { answers, website, elapsed, kind }:
  *   answers  the form's answers, keyed by question id
+ *   kind     omitted for the full form; "short" or "check" for the service pages' short form
+ *            (booking.validateShort), where "check" also requires the website address
  *   website  the hidden trap field, empty for a person
  *   elapsed  milliseconds between opening the page and pressing Send
  */
@@ -78,13 +80,18 @@ export async function handleRequest(request, env, deps) {
   const tooFast = !(Number(payload.elapsed) >= MIN_ELAPSED_MS);
   if (trapped || tooFast) return reply(200, { ok: true }, cors);
 
-  const check = booking.validate(payload.answers);
+  const kind = payload.kind === undefined ? 'full' : payload.kind;
+  if (kind !== 'full' && !booking.SHORT_KINDS.includes(kind)) {
+    return reply(400, { ok: false, error: 'invalid', fields: ['kind'] }, cors);
+  }
+  const check = kind === 'full' ? booking.validate(payload.answers) : booking.validateShort(payload.answers, kind);
   if (!check.ok) {
     return reply(400, { ok: false, error: 'invalid', fields: Object.keys(check.errors) }, cors);
   }
 
   const message = buildMessage({
     answers: check.answers,
+    kind: kind === 'full' ? undefined : kind,
     from: env.FROM_ADDRESS,
     to: env.TO_ADDRESS,
     date: deps.now(),

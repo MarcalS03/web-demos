@@ -2007,3 +2007,164 @@ svg {
   color: var(--blue);
   text-underline-offset: 3px;
 }
+
+/* The short mockup form beside the hero copy on the service pages (see hub/js/quick.js) */
+
+.svc-page .hero__inner--form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: 48px;
+  align-items: start;
+}
+
+.quick {
+  padding: 24px 24px 20px;
+  scroll-margin-top: 24px;
+}
+
+.quick__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.quick__photo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.quick__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.quick__who {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.quick__sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.quick .fld {
+  margin-bottom: 12px;
+}
+
+.quick .fld > label {
+  font-size: 0.875rem;
+}
+
+.quick .fld input[type="text"],
+.quick .fld input[type="email"],
+.quick .fld input[type="url"] {
+  padding: 9px 12px;
+}
+
+.quick__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quick__btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.quick__fine {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.quick__done h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.quick__done p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.quick__done p + p {
+  margin-top: 8px;
+}
+
+.quick__done .actions {
+  margin-top: 20px;
+}
+
+/* A slim pinned bar for phones, shown only while the form is out of view. */
+.quickbar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .svc-page .hero__inner--form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .svc-page .hero__inner--form .pill {
+    display: none;
+  }
+
+  .svc-page .hero__inner--form h1 {
+    margin: 14px 0 10px;
+    font-size: 2rem;
+  }
+
+  .quick__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .quickbar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 40;
+    display: block;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: var(--shadow);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .quickbar[hidden] {
+    display: none;
+  }
+
+  .quickbar:hover {
+    background: var(--blue-dark);
+  }
+
+  .quickbar:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .svc-page.has-quickbar .site-footer {
+    padding-bottom: 76px;
+  }
+}
