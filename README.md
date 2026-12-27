@@ -39,6 +39,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
+| `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and the free-mockup button, with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `wordpress/` | The trades demo rebuilt as a WordPress block theme, with a saved copy of the finished page, editor screenshots and a presentation page. Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage (see [`wordpress/README.md`](wordpress/README.md)). |
@@ -89,7 +90,7 @@ The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`
 
 A card or link can prefill the optional referral question: `/book/?ref=CODE` fills it with the code exactly as written (trimmed, 120 characters at most), and the visitor can edit or clear it. The site keeps no list of referrers, so a new referrer only needs a new card. The code appears as `Referred by: CODE` under the received line of the brief and as ` (referred by CODE)` at the end of the email subject.
 
-Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
+Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, each service page's title, meta and share-tag descriptions, JSON-LD, hero trust list, price heading and tiers (and the cost answer on `fix-my-website/`), the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
 
