@@ -50,8 +50,8 @@ window.HUB_CONTENT = {
   },
 
   ads: {
-    id: '',
-    conversion: '',
+    id: 'AW-18629198946',
+    conversion: 'A1mCCOmUttYdEOKIjLNF',
     emailConversion: ''
   },
 

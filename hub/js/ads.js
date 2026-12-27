@@ -54,17 +54,25 @@
     gtag('config', tagId);
   }
 
-  // A rejection after an earlier Accept removes the cookies the tag set; they live on this site's domain.
+  // Reject removes everything the tag keeps: the _gcl_ cookies (_gcl_au, _gcl_aw and others such as _gcl_gs)
+  // and the _gcl_ls local storage item. The cookies live on this site's domain.
   function clearCookies() {
     var host = window.location.hostname;
     var domains = [host];
     if (host.split('.').length > 2) domains.push(host.split('.').slice(-2).join('.'));
-    ['_gcl_au', '_gcl_aw'].forEach(function (name) {
+    document.cookie.split(';').forEach(function (pair) {
+      var name = pair.split('=')[0].trim();
+      if (name.indexOf('_gcl_') !== 0) return;
       domains.forEach(function (domain) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + domain;
       });
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
+    try {
+      Object.keys(window.localStorage).forEach(function (key) {
+        if (key.indexOf('_gcl_') === 0) window.localStorage.removeItem(key);
+      });
+    } catch (e) { /* storage unavailable: nothing was kept there */ }
   }
 
   function apply(choice) {
@@ -75,7 +83,7 @@
     } else {
       granted = false;
       gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' });
-      if (loaded) clearCookies();
+      clearCookies();
     }
   }
 
@@ -127,13 +135,19 @@
     document.body.classList.add('has-cookiebar');
   }
 
-  function fire(label) {
+  // A mockup request is worth about 40 euro; sending it with the event keeps that value whatever default the Ads action holds.
+  function fire(label, value) {
     if (!granted || !loaded || !label) return;
-    gtag('event', 'conversion', { send_to: tagId + '/' + label });
+    var event = { send_to: tagId + '/' + label };
+    if (value) {
+      event.value = value;
+      event.currency = 'EUR';
+    }
+    gtag('event', 'conversion', event);
   }
 
   var emailSent = false;
-  window.SOTERAS_ADS.conversion = function () { fire((ads.conversion || '').trim()); };
+  window.SOTERAS_ADS.conversion = function () { fire((ads.conversion || '').trim(), 40); };
   window.SOTERAS_ADS.emailEnquiry = function () {
     if (emailSent) return;
     emailSent = true;
@@ -145,11 +159,18 @@
     if (link) window.SOTERAS_ADS.emailEnquiry();
   });
 
+  // Same-site links open in new tabs, so the visitor's choice often comes from another tab than the one the ad landed on.
+  window.addEventListener('storage', function (event) {
+    if (event.key !== KEY || (event.newValue !== 'granted' && event.newValue !== 'denied')) return;
+    apply(event.newValue);
+    closeBar();
+  });
+
   function init() {
     var settings = document.querySelector('[data-cookie-settings]');
     if (settings) {
       settings.hidden = false;
-      settings.addEventListener('click', openBar);
+      settings.querySelector('button').addEventListener('click', openBar);
     }
     var choice = stored();
     if (choice === 'granted' || choice === 'denied') apply(choice);

@@ -34,7 +34,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `robots.txt`, `sitemap.xml` | Crawler rules and the list of public pages for search engines. Add a new public page to `sitemap.xml`; leave out pages marked `noindex`. |
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
-| `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, and the website and data projects with their testimonials. |
+| `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, the Google Ads settings and the website and data projects with their testimonials. |
 | `hub/js/quick.js` | The short mockup form on the four service pages: checks and sends it, shows the thank-you, passes the ad's tags on to `/book/` links and runs the phone bar. |
 | `hub/js/ads.js` | Google Ads conversion counting: the Reject / Accept cookie bar, consent mode and the conversion calls, all off while `ads.id` in `content.js` is empty. |
 | `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
@@ -80,6 +80,7 @@ Open `hub/js/content.js` and edit the data there:
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.
   Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
+- `ads` holds the Google Ads tag `id` and the `conversion` and `emailConversion` labels. Leave `id` empty and the site has no cookie bar, no Google tag and no "Cookie settings" link (see the Google Ads paragraph above).
 - `websites` holds the Websites carousel, one entry per project in display order: category, name, tagline, link and thumbnail.
   `kind` is `'client'` for a client's live site (its link reads "Visit the site") or `'demo'` for a demo site (labelled "Demo site").
   Put a real client project first; the comment at the top of `content.js` has a block to copy.
@@ -94,7 +95,7 @@ It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or 
 A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
 The brief is headed "Short request" and lists what to ask by email.
 After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
-The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view.
+The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view and the cookie bar is not showing.
 The round photo by the form title is `hub/img/marcal.webp`.
 
 A request sent from a page opened from an ad (`?src=ads-a`) carries `src` and `landing` as hidden answers, so the short brief has the same `Ad campaign:` line as the full one. The thank-you link to `/book/` carries them too, because `hub/js/hub.js` only rewrites links that exist when the page loads.

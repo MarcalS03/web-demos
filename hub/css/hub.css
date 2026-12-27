@@ -2181,7 +2181,7 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  max-width: 720px;
+  max-width: 800px;
   margin: 0 auto;
   padding: 14px 18px;
   border: 1px solid var(--line);
@@ -2209,8 +2209,9 @@ svg {
   display: none;
 }
 
-.has-cookiebar .site-footer {
-  padding-bottom: 120px;
+.has-cookiebar .site-footer,
+.svc-page.has-cookiebar .site-footer {
+  padding-bottom: 140px;
 }
 
 /* A footer button that reads as a link. */
@@ -2222,8 +2223,4 @@ svg {
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
-}
-
-.linkbtn[hidden] {
-  display: none;
 }
