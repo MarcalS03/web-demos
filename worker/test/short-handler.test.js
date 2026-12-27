@@ -1,8 +1,7 @@
-// Tests for the Worker taking the short request sent from the four service pages (WED-15 part 1).
+// Tests for the Worker taking the short request sent from the four service pages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handleRequest } from '../src/handler.js';
-import { SAMPLE } from './sample.js';
 
 const ENV = {
   ALLOWED_ORIGIN: 'https://soterasdigital.com',

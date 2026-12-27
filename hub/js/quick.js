@@ -6,7 +6,7 @@
  * On a visit from an ad (?src=ads-a, see hub/js/hub.js) it sends the campaign code and the
  * landing page as the hidden answers src and landing, and puts them on the thank-you link to
  * /book/, which hub.js could not rewrite because the link is built after the page loads.
- * It also shows the slim "Get a free mockup" bar on phones while the form is out of view.
+ * It also shows the slim bar (the same words as the header button) on phones while the form is out of view.
  * Nothing is stored in the browser: the code is read from the address each time.
  */
 (function () {
@@ -114,7 +114,7 @@
   function showProblem(final) {
     problem.replaceChildren(document.createTextNode("Sorry, that didn't send. Please try again, or "));
     var link = el('a', null, 'send it by email');
-    link.href = booking.answersByEmail(email, final).href;
+    link.href = booking.answersByEmail(email, final, kind).href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     problem.appendChild(link);

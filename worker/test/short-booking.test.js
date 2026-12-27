@@ -1,9 +1,8 @@
-// Tests for the short request on the four service pages (WED-15 part 1): its question list,
+// Tests for the short request on the four service pages: its question list,
 // the hidden src and landing answers, and the brief, all in hub/js/booking.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import booking from '../../hub/js/booking.js';
-import { SAMPLE } from './sample.js';
 
 const SHORT = { biz: 'Tidewell Plumbing', town: 'Drogheda', online: '', name: 'Aoife Byrne', email: 'aoife@example.com' };
 
@@ -64,4 +63,14 @@ test('a short request keeps the ad campaign code and landing page, and drops bad
   assert.equal(dropped.ok, true);
   assert.equal('src' in dropped.answers, false);
   assert.equal('landing' in dropped.answers, false);
+});
+
+test('the send-by-email fallback of a website check talks about a check, not a mockup', () => {
+  const answers = { ...SHORT, online: 'https://www.example.ie' };
+  const text = decodeURIComponent(booking.answersByEmail('hello@example.com', answers, 'check').href);
+  assert.match(text, /subject=Free website check - Tidewell Plumbing/);
+  assert.match(text, /I'd like a free website check\./);
+  const mockup = decodeURIComponent(booking.answersByEmail('hello@example.com', SHORT).href);
+  assert.match(mockup, /subject=Free mockup request - Tidewell Plumbing/);
+  assert.match(mockup, /I'd like a free homepage mockup\./);
 });

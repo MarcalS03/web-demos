@@ -329,14 +329,15 @@
    * MAILTO_LIMIT, the longest free-text answers are cut to one shared length, the most
    * that still fits, each ending with a marker so the visitor can add the rest.
    */
-  function answersByEmail(to, answers) {
+  function answersByEmail(to, answers, kind) {
+    var what = kind === 'check' ? 'website check' : 'homepage mockup';
     function build(keep) {
       var a = {};
       Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
       LONG_ANSWERS.forEach(function (id) { if (a[id]) a[id] = shorten(a[id], keep); });
-      var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
+      var body = ['Hi Marcal,', '', "I'd like a free " + what + ". Here are my answers from your website form.", '',
         buildBrief(a), '', PRIVACY_LINE];
-      return mailto(to, 'Free mockup request - ' + a.biz, body.join('\n'));
+      return mailto(to, (kind === 'check' ? 'Free website check - ' : 'Free mockup request - ') + a.biz, body.join('\n'));
     }
 
     var full = build(Infinity);
