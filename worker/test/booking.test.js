@@ -259,3 +259,9 @@ test('the Book by email draft names the ad campaign on an ad visit, and only a w
   const forged = decodeMailto(booking.bookByEmailHref('hello@soterasdigital.com', { src: 'x y\nBcc: z', landing: '/' }));
   assert.equal(forged.body.includes('Ad campaign'), false);
 });
+
+// The longest real ad draft: ads-c landing on the longest page path. Plain drafts are held under 2,000 characters.
+test('the longest ad draft of Book by email stays under the 2,000-character link bound', () => {
+  const href = booking.bookByEmailHref('hello@soterasdigital.com', { src: 'ads-c', landing: '/websites-for-cafes-and-restaurants/' });
+  assert.ok(href.length < 2000, `${href.length} characters`);
+});
