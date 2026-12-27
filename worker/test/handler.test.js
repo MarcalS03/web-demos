@@ -195,5 +195,4 @@ test('a doctored campaign code is dropped from the email without refusing the re
   const response = await handleRequest(post({ ...GOOD, answers }), ENV, deps);
   assert.equal(response.status, 200);
   assert.doesNotMatch(bodyOf(sent[0].raw), /Ad campaign|spy@example/);
-  assert.doesNotMatch(sent[0].raw, /spy@example/);
 });

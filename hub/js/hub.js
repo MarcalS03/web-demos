@@ -1,7 +1,7 @@
 /*
  * Renders the Websites and Data analysis carousels from hub/js/content.js, wires the contact
- * and "Book by email" links and runs the small-screen menu. Content lives in content.js;
- * this file only turns it into markup.
+ * and "Book by email" links, runs the small-screen menu and, on a visit from an ad, adds the
+ * campaign code to links to /book/. Content lives in content.js; this file turns it into markup.
  */
 (function () {
   'use strict';
