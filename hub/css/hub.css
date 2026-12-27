@@ -2168,3 +2168,59 @@ svg {
     padding-bottom: 76px;
   }
 }
+
+/* Cookie choice bar (hub/js/ads.js): Reject and Accept share one style and size. */
+.cookiebar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.9375rem;
+}
+
+.cookiebar p {
+  margin: 0;
+}
+
+.cookiebar__buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.cookiebar__buttons .btn {
+  min-width: 96px;
+  cursor: pointer;
+}
+
+.has-cookiebar .quickbar {
+  display: none;
+}
+
+.has-cookiebar .site-footer,
+.svc-page.has-cookiebar .site-footer {
+  padding-bottom: 140px;
+}
+
+/* A footer button that reads as a link. */
+.linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
