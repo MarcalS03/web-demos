@@ -11,7 +11,6 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 
 1. The form (`hub/js/book.js`) sends `POST /book` with the answers, an empty hidden trap field and the time since the page opened.
    The short form on the service pages (`hub/js/quick.js`) sends the same, plus `kind` (`short`, or `check` for the website check, which also needs the website address) and only the five short questions.
-   Either form may add `came`, the page and UTM tags the visitor landed with.
 2. The Worker accepts requests only from `https://soterasdigital.com`, and only small JSON bodies.
 3. Spam checks: a filled-in trap field, or a form sent within 5 seconds of opening the page, gets a normal "sent" answer but no email.
    If spam still gets through, the next step is Cloudflare Turnstile.
@@ -19,7 +18,6 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
    A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
    Two hidden answers, `src` (an ad's campaign code) and `landing` (the page the visitor landed on), are kept only when well formed and add `Ad campaign: CODE (landed on PATH)` under the received line.
    A short request is checked against the short list (`validateShort`), is headed "Short request" with a "To ask by email" list, and has the subject `Short mockup request: ...` (`Website check request: ...` for a check).
-   Any brief with `came` details gets a `Came from: page · source/medium · campaign · keyword` line; the details are cleaned to one line of at most 100 characters each.
 5. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
 
 | File | What it is |

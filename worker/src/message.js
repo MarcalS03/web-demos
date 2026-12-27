@@ -39,8 +39,8 @@ export function irishDate(date) {
   }).format(date);
 }
 
-export function buildMessage({ answers, kind, came, from, to, date, messageId }) {
-  const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date), kind, came });
+export function buildMessage({ answers, kind, from, to, date, messageId }) {
+  const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date), kind });
   // The referral tag is added after the cut so a long business name never trims it away.
   const referred = answers.ref ? ` (referred by ${answers.ref})` : '';
   const label = kind === 'check' ? 'Website check request' : kind ? 'Short mockup request' : 'Mockup brief';

@@ -2,11 +2,10 @@
  * Takes the free-mockup form's answers from soterasdigital.com/book/, checks them with the
  * same rules as the form (hub/js/booking.js) and emails them as a brief. It keeps no copy.
  *
- * POST /book with JSON { answers, website, elapsed, kind, came }:
+ * POST /book with JSON { answers, website, elapsed, kind }:
  *   answers  the form's answers, keyed by question id
  *   kind     omitted for the full form; "short" or "check" for the service pages' short form
  *            (booking.validateShort), where "check" also requires the website address
- *   came     optional { page, source, medium, campaign, term } from the visitor's UTM tags
  *   website  the hidden trap field, empty for a person
  *   elapsed  milliseconds between opening the page and pressing Send
  */
@@ -93,7 +92,6 @@ export async function handleRequest(request, env, deps) {
   const message = buildMessage({
     answers: check.answers,
     kind: kind === 'full' ? undefined : kind,
-    came: booking.cleanCame(payload.came),
     from: env.FROM_ADDRESS,
     to: env.TO_ADDRESS,
     date: deps.now(),

@@ -1,5 +1,5 @@
 // Tests for the short request on the four service pages (WED-15 part 1): its question list,
-// the "came from" line built from UTM tags, and the brief, all in hub/js/booking.js.
+// the hidden src and landing answers, and the brief, all in hub/js/booking.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import booking from '../../hub/js/booking.js';
@@ -28,46 +28,12 @@ test('a website check also needs the website address, kept as typed', () => {
   assert.equal(result.answers.online, 'https://www.example.ie');
 });
 
-test('the came-from line is page, source/medium, campaign, keyword, from the UTM tags', () => {
-  const came = booking.cameFromAddress('/websites-for-trades/',
-    '?utm_source=google&utm_medium=cpc&utm_campaign=trades&utm_term=plumber%20website&gclid=abc');
-  assert.deepEqual(came, { page: '/websites-for-trades/', source: 'google', medium: 'cpc', campaign: 'trades', term: 'plumber website' });
-  assert.equal(booking.cameFromLine(came), 'Came from: /websites-for-trades/ · google/cpc · trades · plumber website');
-  assert.equal(booking.cameFromLine({ page: '/book/', source: 'google', medium: 'cpc' }), 'Came from: /book/ · google/cpc');
-});
-
-test('without UTM tags there is no came-from line', () => {
-  assert.equal(booking.cameFromAddress('/websites-for-trades/', ''), null);
-  assert.equal(booking.cameFromAddress('/websites-for-trades/', '?gclid=abc'), null);
-  assert.equal(booking.cameFromLine(null), '');
-  assert.equal(booking.cameFromLine({ page: '/book/' }), '');
-});
-
-test('a crafted tag cannot add lines or grow the brief', () => {
-  const line = booking.cameFromLine({ page: '/book/', source: 'google\r\nBcc: x@evil.example', campaign: 'c'.repeat(500), extra: 'ignored' });
-  assert.equal(line.includes('\n'), false);
-  assert.equal(line.includes('\r'), false);
-  assert.ok(line.length < 300);
-  assert.equal(booking.cleanCame('text'), null);
-  assert.equal(booking.cleanCame([1]), null);
-  assert.equal(booking.cleanCame({ source: 5 }), null);
-});
-
-test('links to the full form carry the UTM tags, click id and landing page, which its brief then names', () => {
-  assert.equal(booking.bookQuery('/fix-my-website/', '?utm_source=google&utm_medium=cpc&gclid=abc&other=1'),
-    '?utm_source=google&utm_medium=cpc&gclid=abc&from=%2Ffix-my-website%2F');
-  assert.equal(booking.bookQuery('/fix-my-website/', '?other=1'), '');
-  const came = booking.cameFromAddress('/book/', '?utm_source=google&utm_medium=cpc&from=%2Ffix-my-website%2F');
-  assert.equal(came.page, '/fix-my-website/');
-});
-
-test('the short brief says Short request, lists what to ask by email and gives the source', () => {
-  const came = { page: '/websites-for-trades/', source: 'google', medium: 'cpc', campaign: 'trades', term: 'plumber website' };
-  const brief = booking.buildBrief(SHORT, { forOwner: true, received: '2026-12-14', kind: 'short', came });
+test('the short brief says Short request, lists what to ask by email and names the ad campaign', () => {
+  const brief = booking.buildBrief({ ...SHORT, src: 'ads-a', landing: '/websites-for-trades/' }, { forOwner: true, received: '2026-12-14', kind: 'short' });
   assert.equal(brief, [
     '# Mockup brief: Tidewell Plumbing, Drogheda',
     'Received 2026-12-14 from the website form',
-    'Came from: /websites-for-trades/ · google/cpc · trades · plumber website',
+    'Ad campaign: ads-a (landed on /websites-for-trades/)',
     'Short request: a free mockup, sent from the short form',
     '',
     '## Contact',
@@ -89,8 +55,13 @@ test('the short brief says Short request, lists what to ask by email and gives t
   ].join('\n'));
 });
 
-test('the full brief gets the came-from line too, and is otherwise unchanged', () => {
-  const plain = booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-14' });
-  const tagged = booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-14', came: { page: '/book/', source: 'google', medium: 'cpc' } });
-  assert.equal(tagged, plain.replace('from the website form\n', 'from the website form\nCame from: /book/ · google/cpc\n'));
+
+test('a short request keeps the ad campaign code and landing page, and drops badly shaped ones', () => {
+  const kept = booking.validateShort({ ...SHORT, src: 'ads-b', landing: '/fix-my-website/' }, 'short');
+  assert.equal(kept.answers.src, 'ads-b');
+  assert.equal(kept.answers.landing, '/fix-my-website/');
+  const dropped = booking.validateShort({ ...SHORT, src: 'ads-b\nBcc: x@evil.example', landing: 'https://evil.example/' }, 'short');
+  assert.equal(dropped.ok, true);
+  assert.equal('src' in dropped.answers, false);
+  assert.equal('landing' in dropped.answers, false);
 });

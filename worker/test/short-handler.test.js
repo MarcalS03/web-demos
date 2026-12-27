@@ -34,10 +34,9 @@ function bodyOf(raw) {
 }
 
 const ANSWERS = { biz: 'Tidewell Plumbing', town: 'Drogheda', online: '', name: 'Aoife Byrne', email: 'aoife@example.com' };
-const CAME = { page: '/websites-for-trades/', source: 'google', medium: 'cpc', campaign: 'trades', term: 'plumber website' };
-const SENT = { answers: ANSWERS, kind: 'short', came: CAME, website: '', elapsed: 20000 };
+const SENT = { answers: { ...ANSWERS, src: 'ads-a', landing: '/websites-for-trades/' }, kind: 'short', website: '', elapsed: 20000 };
 
-test('a short request is emailed as a short brief with the came-from line', async () => {
+test('a short request is emailed as a short brief with the ad campaign line', async () => {
   const { sent, deps } = setup();
   const response = await handleRequest(post(SENT), ENV, deps);
   assert.equal(response.status, 200);
@@ -46,7 +45,7 @@ test('a short request is emailed as a short brief with the came-from line', asyn
   assert.match(raw, /\r\nReply-To: aoife@example\.com\r\n/);
   assert.match(raw, /\r\nSubject: Short mockup request: Tidewell Plumbing, Drogheda\r\n/);
   const body = bodyOf(raw);
-  assert.match(body, /\r\nCame from: \/websites-for-trades\/ · google\/cpc · trades · plumber website\r\nShort request: a free mockup/);
+  assert.match(body, /\r\nAd campaign: ads-a \(landed on \/websites-for-trades\/\)\r\nShort request: a free mockup/);
   assert.match(body, /## To ask by email/);
 });
 
@@ -57,7 +56,7 @@ test('a website check needs the website address, and is labelled as a check', as
   assert.deepEqual(await refused.json(), { ok: false, error: 'invalid', fields: ['online'] });
   assert.equal(sent.length, 0);
 
-  const ok = await handleRequest(post({ ...SENT, kind: 'check', answers: { ...ANSWERS, online: 'https://www.example.ie' } }), ENV, deps);
+  const ok = await handleRequest(post({ ...SENT, kind: 'check', answers: { ...SENT.answers, online: 'https://www.example.ie' } }), ENV, deps);
   assert.equal(ok.status, 200);
   assert.match(sent[0].raw, /\r\nSubject: Website check request: Tidewell Plumbing, Drogheda\r\n/);
   assert.match(bodyOf(sent[0].raw), /Short request: a free website check/);
@@ -84,13 +83,3 @@ test('an unknown request kind is refused, and a short request cannot skip the sh
   assert.equal(sent.length, 0);
 });
 
-test('came-from details are cleaned before they reach the email, and the full form accepts them too', async () => {
-  const { sent, deps } = setup();
-  const came = { page: '/book/', source: 'google\r\nBcc: x@evil.example', medium: 'cpc' };
-  const response = await handleRequest(post({ answers: SAMPLE, website: '', elapsed: 90000, came }), ENV, deps);
-  assert.equal(response.status, 200);
-  const raw = sent[0].raw;
-  assert.doesNotMatch(raw, /\r\nBcc:/);
-  assert.match(raw, /\r\nSubject: Mockup brief: /);
-  assert.match(bodyOf(raw), /\r\nCame from: \/book\/ · google Bcc: x@evil\.example\/cpc\r\n/);
-});

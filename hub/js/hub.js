@@ -33,7 +33,7 @@
   // page landed on, into links to the booking form and to the site's other pages, and into
   // the "Book by email" draft, so a request can say which ad brought it however the visitor
   // gets to book. Nothing is stored: the code lives only in the links of the page that is open.
-  // The patterns repeat booking.HIDDEN's because the service pages don't load booking.js.
+  // The patterns repeat booking.HIDDEN's so this works on pages that don't load booking.js.
   var query = new URLSearchParams(window.location.search);
   var adSrc = query.get('src');
   var adLanding = query.get('landing');

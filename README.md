@@ -96,10 +96,7 @@ After sending, the card becomes a thank-you with a link to the full `/book/` que
 The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view.
 The round photo by the form title is `hub/img/marcal.webp`.
 
-Every brief, short or full, gets a line `Came from: page · source/medium · campaign · keyword` when the visitor landed with UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`).
-Links from the service pages to `/book/` carry the UTM tags and `gclid`, plus `from=<landing page>`, so the full form's brief names the page they first saw.
-Nothing is stored in the browser: the tags are read from the address each time.
-Ads should use a final URL suffix such as `utm_source=google&utm_medium=cpc&utm_campaign=<campaign>&utm_term={keyword}`.
+A request sent from a page opened from an ad (`?src=ads-a`) carries `src` and `landing` as hidden answers, so the short brief has the same `Ad campaign:` line as the full one. The thank-you link to `/book/` carries them too, because `hub/js/hub.js` only rewrites links that exist when the page loads.
 
 The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
 

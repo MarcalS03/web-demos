@@ -134,10 +134,6 @@
   var SHORT_IDS = ['biz', 'town', 'online', 'name', 'email'];
   var SHORT_KINDS = ['short', 'check'];
 
-  // Which ad brought a visitor: the page they landed on and the UTM tags on its address.
-  var CAME_FIELDS = ['page', 'source', 'medium', 'campaign', 'term'];
-  var CAME_MAX = 100;
-
   function oneLine(value) {
     return value.replace(/\s+/g, ' ').trim();
   }
@@ -208,69 +204,6 @@
    */
   function validateShort(raw, kind) {
     return validate(raw, SHORT_IDS, kind === 'check' ? ['online'] : null);
-  }
-
-  function cleanPart(value) {
-    if (typeof value !== 'string') return '';
-    // Control characters become spaces so a crafted tag can never add a line to the brief.
-    return oneLine(value.replace(/[\u0000-\u001f\u007f]/g, ' ')).slice(0, CAME_MAX);
-  }
-
-  /*
-   * Keeps only the known "came from" fields, each one line and at most CAME_MAX characters.
-   * Returns null unless at least one UTM tag is left: the page alone says nothing about an ad.
-   */
-  function cleanCame(raw) {
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-    var came = {};
-    var tagged = false;
-    CAME_FIELDS.forEach(function (key) {
-      var value = cleanPart(raw[key]);
-      if (!value) return;
-      came[key] = value;
-      if (key !== 'page') tagged = true;
-    });
-    return tagged ? came : null;
-  }
-
-  // "Came from: page · source/medium · campaign · keyword", leaving out what the tags did not say.
-  function cameFromLine(came) {
-    var c = cleanCame(came);
-    if (!c) return '';
-    var channel = [c.source, c.medium].filter(Boolean).join('/');
-    return 'Came from: ' + [c.page, channel, c.campaign, c.term].filter(Boolean).join(' · ');
-  }
-
-  /*
-   * The came-from details in a page address, or null when it carries no UTM tags. The
-   * "from" parameter, added to the /book/ links below, keeps the original landing page.
-   */
-  function cameFromAddress(pathname, search) {
-    var params;
-    try { params = new URLSearchParams(search || ''); } catch (error) { return null; }
-    return cleanCame({
-      page: params.get('from') || pathname,
-      source: params.get('utm_source'),
-      medium: params.get('utm_medium'),
-      campaign: params.get('utm_campaign'),
-      term: params.get('utm_term')
-    });
-  }
-
-  // The UTM tags and click id are handed on to /book/ so its brief can say where the visitor came from.
-  var PASS_ALONG = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
-
-  function bookQuery(pathname, search) {
-    var params;
-    try { params = new URLSearchParams(search || ''); } catch (error) { return ''; }
-    var out = new URLSearchParams();
-    PASS_ALONG.forEach(function (key) {
-      var value = cleanPart(params.get(key) || '');
-      if (value) out.set(key, value);
-    });
-    if (!out.toString()) return '';
-    out.set('from', pathname);
-    return '?' + out.toString();
   }
 
   // The size question's options carry the website prices, so a price change there reaches the short brief too.
@@ -396,14 +329,13 @@
    * MAILTO_LIMIT, the longest free-text answers are cut to one shared length, the most
    * that still fits, each ending with a marker so the visitor can add the rest.
    */
-  function answersByEmail(to, answers, extra) {
-    var came = extra && extra.came;
+  function answersByEmail(to, answers) {
     function build(keep) {
       var a = {};
       Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
       LONG_ANSWERS.forEach(function (id) { if (a[id]) a[id] = shorten(a[id], keep); });
       var body = ['Hi Marcal,', '', "I'd like a free homepage mockup. Here are my answers from your website form.", '',
-        buildBrief(a, { came: came }), '', PRIVACY_LINE];
+        buildBrief(a), '', PRIVACY_LINE];
       return mailto(to, 'Free mockup request - ' + a.biz, body.join('\n'));
     }
 
@@ -430,10 +362,6 @@
     SHORT_IDS: SHORT_IDS,
     SHORT_KINDS: SHORT_KINDS,
     validateShort: validateShort,
-    cleanCame: cleanCame,
-    cameFromLine: cameFromLine,
-    cameFromAddress: cameFromAddress,
-    bookQuery: bookQuery,
     buildBrief: buildBrief,
     bookByEmailHref: bookByEmailHref,
     MAILTO_LIMIT: MAILTO_LIMIT,

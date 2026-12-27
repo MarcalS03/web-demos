@@ -3,10 +3,11 @@
  * with the short list in hub/js/booking.js and sends them to the booking Worker, which emails
  * them as a "Short request" brief. After sending, the card becomes the thank-you.
  *
- * It also hands the ad's UTM tags and click id on to every link to /book/ (marked
- * data-book), tells the Worker which page and campaign the visitor came from, and shows
- * the slim "Get a free mockup" bar on phones while the form is out of view.
- * Nothing is stored in the browser: the tags are read from the address each time.
+ * On a visit from an ad (?src=ads-a, see hub/js/hub.js) it sends the campaign code and the
+ * landing page as the hidden answers src and landing, and puts them on the thank-you link to
+ * /book/, which hub.js could not rewrite because the link is built after the page loads.
+ * It also shows the slim "Get a free mockup" bar on phones while the form is out of view.
+ * Nothing is stored in the browser: the code is read from the address each time.
  */
 (function () {
   'use strict';
@@ -19,7 +20,16 @@
   var endpoint = (content.booking && content.booking.endpoint) || '';
   var email = (content.contact && content.contact.email) || 'hello@soterasdigital.com';
   var kind = form.getAttribute('data-kind') === 'check' ? 'check' : 'short';
-  var came = booking.cameFromAddress(window.location.pathname, window.location.search);
+
+  // The same shape checks as hub/js/hub.js, which sets src and landing on the links of a page opened from an ad.
+  var params = new URLSearchParams(window.location.search);
+  var hidden = {};
+  booking.HIDDEN.forEach(function (field) {
+    var value = (params.get(field.id) || '').trim();
+    if (field.pattern.test(value)) hidden[field.id] = value;
+  });
+  if (hidden.src && !hidden.landing) hidden.landing = window.location.pathname;
+  if (!hidden.src) hidden = {};
   var startedAt = Date.now();
   // The Worker treats a form sent sooner than this after the page opened as a bot, so a person
   // who autofills and presses Send at once is made to wait the few seconds instead of being dropped.
@@ -30,13 +40,6 @@
   var button = document.getElementById('quick-send');
   var trap = document.getElementById('quick-website');
   var names = booking.SHORT_IDS;
-
-  // Every link to the full form carries the tags, so its brief can say where the visitor came from.
-  var query = booking.bookQuery(window.location.pathname, window.location.search);
-  document.querySelectorAll('a[data-book]').forEach(function (link) {
-    var base = link.getAttribute('href').split('?')[0];
-    link.setAttribute('href', base + query);
-  });
 
   function input(id) {
     return document.getElementById('quick-' + id);
@@ -68,6 +71,7 @@
   function answers() {
     var values = {};
     names.forEach(function (id) { values[id] = input(id).value; });
+    Object.keys(hidden).forEach(function (id) { values[id] = hidden[id]; });
     return values;
   }
 
@@ -89,10 +93,10 @@
     var what = kind === 'check' ? 'your free website check' : 'your free homepage mockup';
     var actions = el('div', 'actions');
     var more = el('a', 'btn btn--light', 'Answer the full questions');
-    more.href = '../book/' + query;
+    var tags = new URLSearchParams(hidden).toString();
+    more.href = '../book/' + (tags ? '?' + tags : '');
     more.target = '_blank';
     more.rel = 'noopener noreferrer';
-    more.setAttribute('data-book', '');
     actions.appendChild(more);
     done.appendChild(tick);
     done.appendChild(heading);
@@ -110,7 +114,7 @@
   function showProblem(final) {
     problem.replaceChildren(document.createTextNode("Sorry, that didn't send. Please try again, or "));
     var link = el('a', null, 'send it by email');
-    link.href = booking.answersByEmail(email, final, { came: came }).href;
+    link.href = booking.answersByEmail(email, final).href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     problem.appendChild(link);
@@ -162,7 +166,7 @@
         return fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ answers: check.answers, kind: kind, came: came || undefined, website: '', elapsed: Date.now() - startedAt })
+          body: JSON.stringify({ answers: check.answers, kind: kind, website: '', elapsed: Date.now() - startedAt })
         });
       })
       .then(function (response) {
