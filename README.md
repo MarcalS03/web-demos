@@ -18,7 +18,6 @@ The one exception is `wordpress/`, a WordPress theme whose finished page is save
 | Data analysis | Clean-up and summary from €45, dashboard and insights from €120, full analysis and automation from €240. |
 
 Every price is a starting price for a typical job, with a fixed quote agreed before any work begins.
-The same packages are sold as Fiverr gigs.
 
 The page has a hero, Services, Work (a carousel of websites, then one of data projects, each with its client's testimonial when there is one), How I work, About and a closing "Get a free homepage mockup" band.
 Every "Get a free mockup" button opens the booking form at `/book/` in a new tab, like every other link that leaves the homepage.
@@ -75,7 +74,7 @@ Use a server rather than opening `index.html` directly, so relative links betwee
 
 Open `hub/js/content.js` and edit the data there:
 
-- `contact` holds the Fiverr, Upwork and email links used across the site.
+- `contact` holds the Upwork and email links used across the site.
   Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html`, `privacy.html` and the four service pages' no-JavaScript notes), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.

@@ -1,7 +1,7 @@
 /*
  * Soteras Digital site content - the one file to edit when details change.
  *
- * - contact:  links used by every "Fiverr", "Upwork" and "Email" link on the site.
+ * - contact:  links used by every "Upwork" and "Email" link on the site.
  *             This is the main place for the work email.
  * - booking:  where the free-mockup form on /book/ sends its answers: the booking Worker
  *             (worker/README.md). With endpoint empty, the form opens the visitor's email
@@ -42,7 +42,6 @@
  */
 window.HUB_CONTENT = {
   contact: {
-    fiverr: 'https://www.fiverr.com/mzinoo',
     upwork: 'https://www.upwork.com/freelancers/~018e4a704d86bf5fe7',
     email: 'hello@soterasdigital.com'
   },
