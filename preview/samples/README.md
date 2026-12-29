@@ -72,7 +72,7 @@ Unsplash and Pexels photos are free to use commercially without credit, but ever
 | `scissors` | hair scissors resting on a jar | [Andreas Schantl](https://unsplash.com/photos/7_GLzkCasEE) | [Unsplash License](https://unsplash.com/license) |
 | `cutting` | a stylist cutting hair, in black and white | [Gabriela](https://unsplash.com/photos/el9O2EEmp0k) | [Unsplash License](https://unsplash.com/license) |
 | `trim` | hands trimming long hair with scissors and a comb | [John Rodriguez](https://unsplash.com/photos/UT7eVB7B0hE) | [Unsplash License](https://unsplash.com/license) |
-| `styling` | a stylist working on wet hair | [John Rodriguez](https://unsplash.com/photos/DYx7gtr3dJU) | [Unsplash License](https://unsplash.com/license) |
+| `scissors-in-hand` | a hand holding hair scissors | [Daria Andriianova](https://unsplash.com/photos/Dq2CoSqalnM) | [Unsplash License](https://unsplash.com/license) |
 
 ### `beauty`
 

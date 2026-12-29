@@ -93,7 +93,7 @@ The four service pages put a short form beside the hero copy (under it on phones
 On `fix-my-website/` it is a "free website check" and the website address is required.
 It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or `check`), so the same trap field and 5-second check apply.
 A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
-The brief is headed "Short request" and looks the business up before the mockup ("Before the mockup"): its link and Google listing, asking by email first only if what it does is unclear.
+The brief is headed "Short request" and looks the business up before the mockup ("Before the mockup"): its website, Facebook page and Google listing (found by name and town when there is no link), asking by email first only if what it does is unclear.
 After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
 The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view and the cookie bar is not showing.
 The round photo by the form title is `hub/img/marcal.webp`.

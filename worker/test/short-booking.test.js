@@ -40,7 +40,7 @@ test('the short brief says Short request, looks the business up before the mocku
     'Email: aoife@example.com',
     '',
     '## Before the mockup',
-    'Look up their link and Google listing for services, prices, hours, address, phone, logo, colours and photos.',
+    'Look up their website, Facebook page and Google listing (their link, or search the name and town) for services, prices, hours, address, phone, logo, colours and photos.',
     'Ask by email first only if what they do is unclear.',
     'Everything else goes on the checklist after they like the mockup.',
     '',
