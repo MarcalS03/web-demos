@@ -3,7 +3,9 @@
   "private": true,
   "description": "Development checks for the Soteras Digital static site. The site itself needs no build step.",
   "scripts": {
-    "check:html": "html-validate ."
+    "check:html": "html-validate .",
+    "check:meta": "node scripts/check-meta.mjs",
+    "test:meta": "node --test scripts/check-meta.test.mjs"
   },
   "devDependencies": {
     "html-validate": "11.21.1"

@@ -125,6 +125,10 @@ The `Site checks` workflow runs on every pull request and every push to `main`, 
 
 - **HTML validation** runs [html-validate](https://html-validate.org/) on every `.html` file against the HTML standard, plus whole-page checks such as heading order.
   Its settings are in `.htmlvalidate.mjs`, and `.htmlvalidateignore` lists the files it skips.
+- **Meta and share tags** runs `scripts/check-meta.mjs` over every `.html` file Git tracks and fails a page whose `<head>` lacks a `meta name="description"` with text, or any of `og:title`, `og:description`, `og:image`, `og:url` and `og:type`, or whose `og:image` is not an absolute `https://soterasdigital.com/` address.
+  Add a new page's tags when you add the page.
+  A page that nobody opens as a page (saved fragments, gallery render pages, test data, the pipeline's regenerated report) goes in `EXEMPT` at the top of that script with a reason; a mockup that is never shared can be listed there too.
+  `npm run test:meta` runs the checker's own tests.
 - **Internal links** runs [lychee](https://lychee.cli.rs/) offline over every `.html` file, so every link, image, script and `#fragment` that points inside the site must resolve to a real file and id.
   Its settings are in `lychee.toml`.
 - **Booking Worker tests** run the tests in `worker/test/` with Node's built-in test runner: the question list, the brief, and the Worker's checks and email.
@@ -137,10 +141,16 @@ To run the same checks locally from the repository root, with Node.js 22.22 or 2
 ```bash
 npm ci                     # installs html-validate, the only dependency
 npm run check:html         # HTML validation
+npm run check:meta         # meta descriptions and Open Graph tags
 lychee --offline --config lychee.toml './**/*.html'   # internal links
 lychee --config lychee.toml './**/*.html'             # internal and external links
 (cd worker && npm test)    # the booking Worker's tests
 ```
+
+## Before handing a site over
+
+Before a site or mockup goes to a client, run `npm run check:meta` and confirm it passes: every page has a meta description and Open Graph tags (title, description, image, URL, type), so a shared link shows a proper preview.
+Soteras writes these as part of building the pages; the client only supplies the business's own wording.
 
 ## Screenshots
 
