@@ -1,0 +1,39 @@
+/*
+ * The "Sample photo" tag for stock photos in a mockup.
+ *
+ * Wrap each stock photo in an element with class "sample" and give the image alt text that
+ * starts "Sample photo:". The tag is drawn by CSS, so it sits on the photo at every size and
+ * a mockup cannot show a stock photo without it. A business's own photo gets no wrapper, so
+ * no tag. Link it from the mockup:
+ *   <link rel="stylesheet" href="../samples/sample.css">
+ * and use the photo like
+ *   <figure class="sample"><img src="../samples/plumbing-heating/pipework-960.webp" alt="Sample photo: ..."></figure>
+ */
+.sample {
+  position: relative;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  /* Stops a grid or flex parent stretching the wrapper taller than the photo, which would leave the tag below it. */
+  height: fit-content;
+}
+
+.sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sample::after {
+  content: "Sample photo";
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.82);
+  color: #fff;
+  font: 600 0.75rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}

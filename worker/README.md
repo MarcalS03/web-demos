@@ -17,7 +17,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 4. The answers are checked with the same rules as the form, from the shared question list in `hub/js/booking.js`.
    A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
    Two hidden answers, `src` (an ad's campaign code) and `landing` (the page the visitor landed on), are kept only when well formed and add `Ad campaign: CODE (landed on PATH)` under the received line.
-   A short request is checked against the short list (`validateShort`), is headed "Short request" with a "To ask by email" list, and has the subject `Short mockup request: ...` (`Website check request: ...` for a check).
+   A short request is checked against the short list (`validateShort`), is headed "Short request" with a "Before the mockup" lookup list, and has the subject `Short mockup request: ...` (`Website check request: ...` for a check).
 5. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
 
 | File | What it is |
@@ -64,7 +64,7 @@ The domain's own email stays on Zoho: nothing below touches its MX records.
 2. In the same Email Service, add `hello@soterasdigital.com` as a **Destination Address** (it is set at account level) and click the verification link Cloudflare emails there.
 3. From `worker/`, run `npm ci`, `npx wrangler login` and `npm run deploy`.
    The deploy creates the Worker and its custom domain, `forms.soterasdigital.com`.
-4. Send a test brief and check it arrives in the inbox:
+4. Send a test brief and check it arrives in the inbox. A short request (add `"kind":"short"` to the body) shows its "Before the mockup" section:
 
    ```bash
    curl -i https://forms.soterasdigital.com/book \

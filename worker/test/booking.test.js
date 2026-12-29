@@ -104,6 +104,7 @@ test('the owner brief matches the approved example', () => {
     '',
     '## For the mockup',
     'Homepage sections: Hero with "Book an appointment" button > Services and prices > Photo gallery > Customer reviews > Contact',
+    'Build from the lookup. Leave out what you could not find. Use their own photos from their site or Facebook, and photos tagged "Sample photo" where there are none.',
     'Keep it lean: 3 to 4 sections, plenty of white space.',
     '',
     'Privacy: sent with the notice at https://soterasdigital.com/privacy.html. Delete if no project within 12 months.',

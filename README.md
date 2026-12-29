@@ -41,6 +41,7 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | `hub/img/` | Logo (`logo.svg`), the bracket favicon (`favicon.svg`, with `favicon-32.png` and `apple-touch-icon.png` fallbacks), the 1200x630 share image (`og-image.png`) and the card thumbnails. |
 | `preview/relief-barbershop/` | Unlisted redesign mockup of a real barber's website, with a browser-only referral demo (get a link and QR code, the friend's landing page, a till page, two sample emails). Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage; it carries its own fonts, photos and a vendored MIT QR library (`js/qrcode.js`). Remove the folder once the shop decides. |
 | `websites-for-trades/`, `websites-for-salons-and-barbers/`, `websites-for-cafes-and-restaurants/`, `fix-my-website/` | Four lean service landing pages a business searching Google can land on. Each shows the matching demo, the from-€150 price, how the work goes, a short FAQ and a short free-mockup form in the hero (see below), with its own title, description and JSON-LD, and is listed in `sitemap.xml` and linked from the homepage's Websites card. Their prices are the homepage's website prices; change them together (see Updating the site). |
+| `preview/samples/` | Stock photos for mockups when a business has none of its own: 9 trades, 4 photos each at 480 and 960 px, `sample.css` for the visible "Sample photo" tag and a README crediting every photo and licence. |
 | `restaurant/` | Demo website for a made-up restaurant / café. |
 | `trades/` | Demo website for a made-up trades / service business. |
 | `wordpress/` | The trades demo rebuilt as a WordPress block theme, with a saved copy of the finished page, editor screenshots and a presentation page. Marked `noindex`, left out of `sitemap.xml` and not linked from the homepage (see [`wordpress/README.md`](wordpress/README.md)). |
@@ -92,7 +93,7 @@ The four service pages put a short form beside the hero copy (under it on phones
 On `fix-my-website/` it is a "free website check" and the website address is required.
 It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or `check`), so the same trap field and 5-second check apply.
 A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
-The brief is headed "Short request" and lists what to ask by email.
+The brief is headed "Short request" and looks the business up before the mockup ("Before the mockup"): its link and Google listing, asking by email first only if what it does is unclear.
 After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
 The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view and the cookie bar is not showing.
 The round photo by the form title is `hub/img/marcal.webp`.
@@ -105,9 +106,20 @@ A card or link can prefill the optional referral question: `/book/?ref=CODE` fil
 
 Google Ads are tracked with a campaign code, plus conversion counting that needs the visitor's consent (see the end of this paragraph). Each ad links to its landing page with `?src=ads-a`, `ads-b` or `ads-c`. On a page opened that way, `hub/js/hub.js` adds `src` and `landing` (the first page landed on) to its links to `/book/` and to the site's other pages, and puts an `Ad campaign:` line in the "Book by email" draft; nothing is stored. `/book/` reads both from the link and sends them as hidden answers (`HIDDEN` in `hub/js/booking.js`), which the form never shows and the Worker drops unless they are well formed. The brief carries them as `Ad campaign: ads-a (landed on /fix-my-website/)` under the received line, separate from the visible referral question and its `?ref=` code. Redeploy the Worker after changing them. Conversion counting is off until `ads.id` in `hub/js/content.js` is set (`value` is the euro value recorded for each "Mockup request" and is changed there, not in Google Ads, because it is sent with every conversion; `conversion` and `emailConversion` are the labels of the "Mockup request" and optional "Email enquiry" Google Ads actions). Then `hub/js/ads.js` shows a Reject / Accept bar on the homepage, the four service pages and `/book/`, and loads Google's gtag.js only after Accept, with consent mode v2 defaults denied (Accept grants `ad_storage` and `ad_user_data`; `ad_personalization` stays denied; no Google Analytics). `quick.js` and `book.js` call `SOTERAS_ADS.conversion()` once per confirmed send, never for the bot trap or a failed send, and an email-link click counts as the email enquiry. The choice is kept in localStorage under `soteras-ads-consent`, and the footer's "Cookie settings" button reopens the bar. The privacy notice's "Google Ads measurement" section describes it.
 
-Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, each service page's title, meta and share-tag descriptions, JSON-LD, hero trust list, price heading and tiers (and the cost answer on `fix-my-website/`), the package-size answers in `hub/js/booking.js` (the short brief's "To ask by email" list reads them from there), the share image `hub/img/og-image.png`, and the price table at the top of this README.
+Service prices appear in several places, so change them all together: the Services section, the JSON-LD block, the meta description, the hero trust list and the hero panel in `index.html`, each service page's title, meta and share-tag descriptions, JSON-LD, hero trust list, price heading and tiers (and the cost answer on `fix-my-website/`), the package-size answers in `hub/js/booking.js`, the share image `hub/img/og-image.png`, and the price table at the top of this README.
 
 Thumbnails go in `hub/img/` as 960x600 WebP images (16:10) made from the top of each demo's home page or each sample's own page.
+
+## Mockups
+
+A mockup is built after a business says yes, from what the business already shows in public: its website, its Facebook page and its Google listing.
+Nothing is asked before the mockup unless what the business does is unclear. Everything else is asked once, on a short checklist, after they like it.
+Anything not found is left out, never invented.
+
+- **Where they are built.** A mockup that carries a business's own photos is built and published on a private, unguessable Cloudflare link outside this repository, so it can be deleted for good. This repository is public and keeps its history, which would break the privacy notice's promise to delete within 12 months. `preview/` is for mockups that need no business photos. `preview/relief-barbershop/` is the exception: it carries a shop's own photos and was published here before this rule.
+- **Hidden from search.** Every mockup page has `<meta name="robots" content="noindex, nofollow">` and stays out of `sitemap.xml` and the homepage's links.
+- **Footer.** Each mockup footer says "Mockup by Soteras Digital".
+- **Photos.** A business's own photos, copied from its own site or Facebook posts, carry no tag. Where it has none, use a photo from `preview/samples/`, wrapped in `.sample` so the tag "Sample photo" shows on it, and add the line "Photos marked Sample are stand-ins until you send your own." to the footer.
 
 ## Custom domain
 

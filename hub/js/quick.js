@@ -100,8 +100,9 @@
     actions.appendChild(more);
     done.appendChild(tick);
     done.appendChild(heading);
-    done.appendChild(el('p', null, "I'll reply to " + final.email + ' within 2 working days with ' + what + ' or a couple of questions.'));
-    done.appendChild(el('p', null, 'Got a logo or photos? Just reply to my email with them attached.'));
+    done.appendChild(el('p', null, "I'll reply to " + final.email + ' within 2 working days with ' + what + '.'));
+    done.appendChild(el('p', null, (kind === 'check' ? "I'll work from" : "I'll build it from") + " what's already on your website, Facebook page or Google listing, so there's usually nothing else to send."));
+    done.appendChild(el('p', null, "Got a logo or photos you'd like me to use? You can reply to my email with them attached."));
     done.appendChild(el('p', null, 'Want a more exact result? The full questions take about 5 minutes and are optional.'));
     done.appendChild(actions);
     form.replaceChildren(done);

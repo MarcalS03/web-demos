@@ -45,7 +45,8 @@ test('a short request is emailed as a short brief with the ad campaign line', as
   assert.match(raw, /\r\nSubject: Short mockup request: Tidewell Plumbing, Drogheda\r\n/);
   const body = bodyOf(raw);
   assert.match(body, /\r\nAd campaign: ads-a \(landed on \/websites-for-trades\/\)\r\nShort request: a free mockup/);
-  assert.match(body, /## To ask by email/);
+  assert.match(body, /## Before the mockup/);
+  assert.doesNotMatch(body, /To ask by email/);
 });
 
 test('a website check needs the website address, and is labelled as a check', async () => {

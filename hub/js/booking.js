@@ -206,11 +206,6 @@
     return validate(raw, SHORT_IDS, kind === 'check' ? ['online'] : null);
   }
 
-  // The size question's options carry the website prices, so a price change there reaches the short brief too.
-  function sizeOptions() {
-    return QUESTIONS.filter(function (q) { return q.id === 'size'; })[0].options.join(', ');
-  }
-
   /*
    * The brief, as Markdown. forOwner adds what only the owner needs: the date it
    * arrived, a suggested homepage outline and the retention reminder.
@@ -255,18 +250,17 @@
     ]);
     if (a.extra) lines.push('', '## Notes', a.extra);
 
+    // Lookup first: a customer is asked nothing before the mockup unless what they do is unclear.
     if (opts.kind) {
-      lines.push('', '## To ask by email',
-        'They were told to reply with their logo and photos.',
-        'What they do, and the main thing visitors should do',
-        'Pages wanted, and size: ' + sizeOptions(),
-        'How it should feel, and any sites they like',
-        'Logo and colours, and photos',
-        'When they want it live, and whether they have a domain');
+      lines.push('', '## Before the mockup',
+        'Look up their link and Google listing for services, prices, hours, address, phone, logo, colours and photos.',
+        'Ask by email first only if what they do is unclear.',
+        'Everything else goes on the checklist after they like the mockup.');
     }
 
     if (opts.forOwner && opts.kind) {
       lines.push('', '## For the mockup',
+        'Build from the lookup. Leave out what you could not find. Use their own photos from their site or Facebook, and photos tagged "Sample photo" where there are none.',
         'Keep it lean: 3 to 4 sections, plenty of white space.',
         '',
         'Privacy: sent with the notice at ' + PRIVACY_URL + '. Delete if no project within 12 months.');
@@ -278,6 +272,7 @@
         .concat('Contact');
       lines.push('', '## For the mockup',
         'Homepage sections: ' + outline.join(' > '),
+        'Build from the lookup. Leave out what you could not find. Use their own photos from their site or Facebook, and photos tagged "Sample photo" where there are none.',
         'Keep it lean: 3 to 4 sections, plenty of white space.',
         '',
         'Privacy: sent with the notice at ' + PRIVACY_URL + '. Delete if no project within 12 months.');

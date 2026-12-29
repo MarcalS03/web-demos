@@ -300,14 +300,14 @@
     var paragraphs;
     if (mode === 'sent') {
       paragraphs = [
-        "I'll reply to " + final.email + ' within 2 working days with your free homepage mockup or a couple of questions.',
-        'Got a logo or photos? Just reply to my email with them attached.'
+        "I'll reply to " + final.email + ' within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.',
+        "Got a logo or photos you'd like me to use? You can reply to my email with them attached."
       ];
     } else {
       paragraphs = [
         mail.shortened
-          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup or a couple of questions.'
-          : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup or a couple of questions.',
+          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.'
+          : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.',
         'You can attach your logo or photos to that email too.'
       ];
       var again = button('Open the email again', 'btn--primary', mail.href);
