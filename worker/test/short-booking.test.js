@@ -27,7 +27,7 @@ test('a website check also needs the website address, kept as typed', () => {
   assert.equal(result.answers.online, 'https://www.example.ie');
 });
 
-test('the short brief says Short request, lists what to ask by email and names the ad campaign', () => {
+test('the short brief says Short request, looks the business up before the mockup and names the ad campaign', () => {
   const brief = booking.buildBrief({ ...SHORT, src: 'ads-a', landing: '/websites-for-trades/' }, { forOwner: true, received: '2026-12-14', kind: 'short' });
   assert.equal(brief, [
     '# Mockup brief: Tidewell Plumbing, Drogheda',
@@ -39,15 +39,13 @@ test('the short brief says Short request, lists what to ask by email and names t
     'Name: Aoife Byrne',
     'Email: aoife@example.com',
     '',
-    '## To ask by email',
-    'They were told to reply with their logo and photos.',
-    'What they do, and the main thing visitors should do',
-    'Pages wanted, and size: ' + booking.QUESTIONS.find((q) => q.id === 'size').options.join(', '),
-    'How it should feel, and any sites they like',
-    'Logo and colours, and photos',
-    'When they want it live, and whether they have a domain',
+    '## Before the mockup',
+    'Look up their website, Facebook page and Google listing (their link, or search the name and town) for services, prices, hours, address, phone, logo, colours and photos.',
+    'Ask by email first only if what they do is unclear.',
+    'Everything else goes on the checklist after they like the mockup.',
     '',
     '## For the mockup',
+    'Build from the lookup. Leave out what you could not find. Use their own photos from their site or Facebook, and photos tagged "Sample photo" where there are none.',
     'Keep it lean: 3 to 4 sections, plenty of white space.',
     '',
     'Privacy: sent with the notice at https://soterasdigital.com/privacy.html. Delete if no project within 12 months.',
