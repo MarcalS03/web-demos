@@ -65,7 +65,7 @@ test('a good submission is emailed as the owner brief, with a reply going to the
   // 23:30 UTC on 14 December is still 14 December in Ireland (winter time).
   assert.equal(
     bodyOf(raw),
-    booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-14' }).replace(/\n/g, '\r\n'),
+    booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-14', photos: [] }).replace(/\n/g, '\r\n'),
   );
 });
 

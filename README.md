@@ -28,13 +28,13 @@ The site's metadata includes Open Graph tags and JSON-LD (`ProfessionalService`,
 | Path | What it is |
 | --- | --- |
 | `index.html` | The Soteras Digital site: hero, services and prices, work, how I work, about and the free-mockup band. |
-| `book/` | The free homepage mockup form: four short steps, a "Book by email" alternative and a way back to the homepage. |
+| `book/` | The free homepage mockup forms: a choice between a quick form (one screen) and a detailed form (six steps, with photos), a "Book by email" alternative and a way back to the homepage. |
 | `privacy.html` | Privacy notice: what details are held from mockup bookings, enquiries and one-off outreach emails, why, and how to object. Linked from the site footer and the form. |
 | `robots.txt`, `sitemap.xml` | Crawler rules and the list of public pages for search engines. Add a new public page to `sitemap.xml`; leave out pages marked `noindex`. |
 | `favicon.ico` | The bracket favicon for browsers and crawlers that request `/favicon.ico` directly. |
 | `hub/` | Assets used only by the site: styles (`css/`), scripts (`js/`), fonts, images and screenshots. |
 | `hub/js/content.js` | All swappable site content in one place: contact links, the form's endpoint, the Google Ads settings and the website and data projects with their testimonials. |
-| `hub/js/quick.js` | The short mockup form on the four service pages: checks and sends it, shows the thank-you, passes the ad's tags on to `/book/` links and runs the phone bar. |
+| `hub/js/quick.js` | The short mockup form on the four service pages: checks and sends it, shows the thank-you, passes the ad's tags on to `/book/` links and runs the phone bar. Three of the service pages add a line under the button that links to the detailed form. |
 | `hub/js/ads.js` | Google Ads conversion counting: the Reject / Accept cookie bar, consent mode and the conversion calls, all off while `ads.id` in `content.js` is empty. |
 | `hub/js/booking.js` | The free-mockup questions and the brief they become, shared by the form, the "Book by email" links and the Worker. |
 | `worker/` | The Cloudflare Worker that emails the form's answers as a brief (see [`worker/README.md`](worker/README.md)). |
@@ -79,7 +79,7 @@ Open `hub/js/content.js` and edit the data there:
   Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html`, `privacy.html` and the four service pages' no-JavaScript notes), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.
-  Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
+  Email links are capped at about 1,900 characters, so when answers are too long the free-text ones are shortened in that email, each marked for the visitor to add the rest; if that is still not enough, the longest optional ones are left out whole and named on one line. The business name, town, name, email and referral are never cut.
 - `ads` holds the Google Ads tag `id`, the `conversion` and `emailConversion` labels and the `value` (euro) recorded per mockup request, which overrides the value in Google Ads. Leave `id` empty and the site has no cookie bar, no Google tag and no "Cookie settings" link (see the Google Ads paragraph above).
 - `websites` holds the Websites carousel, one entry per project in display order: category, name, tagline, link and thumbnail.
   `kind` is `'client'` for a client's live site (its link reads "Visit the site") or `'demo'` for a demo site (labelled "Demo site").
@@ -94,11 +94,31 @@ On `fix-my-website/` it is a "free website check" and the website address is req
 It posts to the same Worker as `/book/` as a "short request" (`kind` `short` or `check`), so the same trap field and 5-second check apply.
 A visitor who presses Send sooner is made to wait the few seconds rather than dropped.
 The brief is headed "Short request" and looks the business up before the mockup ("Before the mockup"): its website, Facebook page and Google listing (found by name and town when there is no link), asking by email first only if what it does is unclear.
-After sending, the card becomes a thank-you with a link to the full `/book/` questions in a new tab.
+On the trades, salons and cafés pages, one line under the button links to the detailed form (`/book/?form=detailed`, in a new tab); the website check on `fix-my-website/` has none.
+After sending a mockup request, the card becomes a thank-you with an "Add more detail" button to the same detailed form; the website check's thank-you keeps its link to `/book/`.
 The header and closing-band buttons jump to the form, and on phones a slim "Get a free mockup" bar is pinned to the bottom while the form is out of view and the cookie bar is not showing.
 The round photo by the form title is `hub/img/marcal.webp`.
 
 A request sent from a page opened from an ad (`?src=ads-a`) carries `src` and `landing` as hidden answers, so the short brief has the same `Ad campaign:` line as the full one. The thank-you link to `/book/` carries them too, because `hub/js/hub.js` only rewrites links that exist when the page loads.
+
+### The two forms on `/book/`
+
+`/book/` opens on a choice between two forms, each card listing its advantages and disadvantages: the quick form (about 1 minute) and the detailed form (about 15 minutes).
+`/book/?form=quick` and `/book/?form=detailed` skip the choice; `ref`, `src` and `landing` keep working beside them.
+Both forms share one set of answers in the page, so switching between them keeps what was typed (nothing is stored in the browser between visits).
+
+- **Quick form:** the five short questions on one screen, sent as a `short` request, exactly like the service pages' form (so it gets the lookup-first brief and the checklist with the quote).
+- **Detailed form:** six steps: Your business, What the site needs, About you, Your sections, The look, and Timing and contact.
+  The 7 required questions are unchanged; the 15 new ones are optional.
+  Step 4 shows a content box only for each section picked in step 2 (services, menu and menu photo, gallery, reviews, booking link, opening hours and map address), and is skipped when no picked section needs one.
+  About you, a main photo, common questions and the phone and email to show are asked of everyone, and a logo upload appears under "Do you have a logo or brand colours?" when the answer has a logo.
+  The "What photos do you have?" question is gone, because the uploads replace it; the "Menu" section is now "Food or drinks menu", and "Questions and answers" is replaced by the always-asked common questions box.
+- **Photos:** the form shrinks each one in the browser to at most 1,600 px on its long side and about a ninth of 5 MB, and sends them as files beside the answers: at most 1 main photo, 6 gallery photos, 1 logo and 1 menu photo.
+  The Worker accepts only JPEG or PNG by content, 1.5 MB each and 5 MB in all, and attaches them to the brief email as `main-photo.jpg`, `gallery-1.jpg`, `logo.png` and so on.
+  If sending fails, the fallback opens the visitor's email app with their answers and the thank-you asks them to attach their photos (a link cannot carry files).
+- **The brief:** a detailed request arrives as a "Mockup brief" with About, Sections, Show on the site, Photos, a "Still missing" list (each picked section left blank) and "Before the mockup": build from their answers and photos, look up only what is still missing.
+  "Book by email" carries the content lines and asks the visitor to attach their photos and logo; the link stays under 1,900 characters.
+- The time on the cards is an estimate. A realistic fill, timed in real time, is described in the pull request that added these forms.
 
 The form's questions live in `hub/js/booking.js`, shared with the Worker; see [`worker/README.md`](worker/README.md) for when a change there needs a Worker redeploy.
 

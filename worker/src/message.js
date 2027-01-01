@@ -39,13 +39,40 @@ export function irishDate(date) {
   }).format(date);
 }
 
-export function buildMessage({ answers, kind, from, to, date, messageId }) {
-  const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date), kind });
+function subjectFor(answers, kind) {
   // The referral tag is added after the cut so a long business name never trims it away.
   const referred = answers.ref ? ` (referred by ${answers.ref})` : '';
   const label = kind === 'check' ? 'Website check request' : kind ? 'Short mockup request' : 'Mockup brief';
-  const subject = `${label}: ${answers.biz}, ${answers.town}`.replace(/[\r\n]+/g, ' ').slice(0, 150)
+  return `${label}: ${answers.biz}, ${answers.town}`.replace(/[\r\n]+/g, ' ').slice(0, 150)
     + referred.replace(/[\r\n]+/g, ' ');
+}
+
+// A detailed request with photos, as the structured message Cloudflare's email binding builds the MIME from.
+// The photos stay binary and the binding builds the MIME, but reading and handing over the bytes still
+// counts against the Worker's CPU time: 19 ms for 4.95 MB of photos on the deployed Worker.
+export function buildStructuredMessage({ answers, photos, from, to, date }) {
+  const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date), photos });
+  return {
+    from: { email: from, name: SENDER_NAME },
+    to,
+    replyTo: answers.email,
+    subject: subjectFor(answers),
+    text: brief,
+    attachments: photos.map((photo) => ({
+      content: photo.content,
+      filename: photo.name,
+      type: photo.type,
+      disposition: 'attachment',
+    })),
+  };
+}
+
+export function buildMessage({ answers, kind, from, to, date, messageId }) {
+  // A detailed request reaching here has no photos, so its sections say so.
+  const brief = booking.buildBrief(answers, {
+    forOwner: true, received: irishDate(date), kind, photos: kind ? undefined : [],
+  });
+  const subject = subjectFor(answers, kind);
   const domain = from.split('@')[1];
   const body = base64(brief.replace(/\r?\n/g, '\r\n')).replace(/.{76}(?=.)/g, '$&\r\n');
 
