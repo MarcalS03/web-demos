@@ -1,5 +1,5 @@
 // Measures the processing time of a detailed request with nine photos (1 main, 6 gallery, 1 logo, 1 menu),
-// the most the form can send, against the free plan's limit of 10 ms per request.
+// the most the form can send, to compare with the 10 ms the free plan would allow; the deployed Worker is on Workers Paid.
 //   node test/measure-cpu.js
 // This runs the handler under Node with a stand-in for the email binding, so it counts the Worker's own
 // work: reading the parts, checking each photo and building the message. Cloudflare's own CPU time

@@ -93,9 +93,9 @@ A new request kind or field, such as the short form's `kind`, needs the Worker l
 GitHub Pages publishes at the merge, so deploy first, from the branch that merges next and is up to date with `main`.
 The new Worker still accepts the older requests unchanged, so deploying early is safe.
 
-## CPU time on the free plan
+## CPU time and the Workers Paid plan
 
-The free plan allows 10 ms of CPU per request.
+This Worker runs on Cloudflare's Workers Paid plan, which allows up to 30 seconds of CPU per request. The 5 MB photo cap relies on that: a full nine-photo request measured 19 ms, and the free plan allows only 10 ms. If the account ever returns to the free plan, lower `MAX_PHOTOS_BYTES` to about 2.5 MB.
 A request with photos has the most to do, so measure one on the deployed Worker: run `npx wrangler tail --format json` in one terminal, send a detailed request with nine photos (`node test/measure-cpu.js` shows the shape), and read `cpuTime` in the tail's output.
 Node's timings on a laptop are only a rough guide, because its form parsing and clock differ from the Workers runtime.
 The Worker reads only the first 8 bytes of each photo to check it and hands the rest to the email binding untouched.
