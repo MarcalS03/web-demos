@@ -1,8 +1,13 @@
 /*
- * The free-mockup form on /book/: four short steps built from the questions in
- * hub/js/booking.js. With booking.endpoint set in hub/js/content.js the answers go to
- * the form's Worker (worker/), which emails them as a brief; without an endpoint, or if
- * sending fails, the form opens the visitor's email app with their answers filled in.
+ * The free-mockup forms on /book/, built from the questions in hub/js/booking.js.
+ * /book/ opens on a choice between two forms (or straight to one with ?form=quick or
+ * ?form=detailed):
+ *   quick     the five short questions on one screen, sent as a "short" request;
+ *   detailed  six steps with the content of each section the visitor picked, and photos.
+ * Both share one set of answers, so switching from quick to detailed keeps what was typed.
+ * With booking.endpoint set in hub/js/content.js the answers go to the form's Worker
+ * (worker/), which emails them as a brief; without an endpoint, or if sending fails, the
+ * form opens the visitor's email app with their answers filled in (photos cannot travel that way).
  * It also gives the page's "Back to the homepage" links their way back.
  */
 (function () {
@@ -43,6 +48,8 @@
   var email = (content.contact && content.contact.email) || 'hello@soterasdigital.com';
   var endpoint = (content.booking && content.booking.endpoint) || '';
 
+  var choice = document.getElementById('bk-choice');
+  var lede = document.getElementById('book-lede');
   var progress = document.getElementById('bk-progress');
   var stepName = document.getElementById('bk-stepname');
   var fieldsBox = document.getElementById('bk-fields');
@@ -53,11 +60,28 @@
   var privacy = document.getElementById('bk-privacy');
   var done = document.getElementById('bk-done');
   var trap = document.getElementById('bk-website');
+  var switchBox = document.getElementById('bk-switch');
+  var switchText = document.getElementById('bk-switch-text');
+  var switchButton = document.getElementById('bk-switch-button');
+
+  var LEDE = {
+    choice: document.getElementById('book-lede').textContent,
+    quick: "Five quick questions and I'll mock up your new homepage for free. I build it from what's already online about your business, and I reply within 2 working days.",
+    detailed: "Tell me what goes on your site and I'll build your free mockup from it. It takes about 15 minutes, and I reply within 2 working days."
+  };
 
   var answers = {};
+  // Photos added so far, by slot: [{ blob, name, url }].
+  var photos = { main: [], gallery: [], logo: [], menu: [] };
+  var mode = 'choice';
   var step = 0;
   var sending = false;
+  // Until the visitor has picked their sections (on step 2), step 4 is counted, so the form says "of 6" from the start.
+  var sectionsKnown = false;
   var startedAt = Date.now();
+  // The Worker treats a form sent sooner than this after the page opened as a bot, so a person
+  // who autofills and presses Send at once is made to wait the few seconds instead of being dropped.
+  var MIN_WAIT_MS = 5200;
 
   var byId = {};
   var followParent = {};
@@ -81,8 +105,22 @@
     return q.type === 'one' || q.type === 'many';
   }
 
-  function stepQuestions() {
+  function isUpload(q) {
+    return q.type === 'upload';
+  }
+
+  // The questions of the screen in view: the five short ones, or the ones on the current step.
+  function screenQuestions() {
+    if (mode === 'quick') return booking.SHORT_IDS.map(function (id) { return byId[id]; });
     return QUESTIONS.filter(function (q) { return q.step === step; });
+  }
+
+  // The steps with something to ask, given the answers so far: step 4 drops out when no picked section needs a box.
+  function visibleSteps() {
+    return STEPS.map(function (name, i) { return i; }).filter(function (i) {
+      if (i === 3 && !sectionsKnown) return true;
+      return QUESTIONS.some(function (q) { return q.step === i && booking.isShown(q, answers); });
+    });
   }
 
   function renderFollow(follow) {
@@ -101,13 +139,61 @@
     return box;
   }
 
-  function renderField(q) {
-    var choice = isChoice(q);
-    var box = el(choice ? 'fieldset' : 'div', 'fld');
-    box.setAttribute('data-q', q.id);
+  function renderUpload(q, box) {
+    var hintId = fieldId(q.id) + '-hint';
+    if (q.hint) {
+      var hint = el('span', 'hint', q.hint);
+      hint.id = hintId;
+      box.appendChild(hint);
+      box.setAttribute('aria-describedby', hintId);
+    }
+    var input = el('input');
+    input.type = 'file';
+    input.id = fieldId(q.id);
+    input.accept = 'image/jpeg,image/png';
+    input.multiple = q.max > 1;
+    input.setAttribute('data-slot', q.slot);
+    input.setAttribute('aria-label', q.label);
+    box.appendChild(input);
+    var list = el('ul', 'thumbs');
+    list.id = fieldId(q.id) + '-list';
+    box.appendChild(list);
+    box.appendChild(el('span', 'photo-note', "Only add photos you're happy for me to use on your site."));
+    renderThumbs(q);
+  }
 
-    var title = el(choice ? 'legend' : 'label', null, q.label);
-    if (!choice) title.htmlFor = fieldId(q.id);
+  // Shows the photos added to a box, each with a Remove button.
+  function renderThumbs(q) {
+    var list = document.getElementById(fieldId(q.id) + '-list');
+    if (!list) return;
+    list.replaceChildren.apply(list, photos[q.slot].map(function (photo, index) {
+      var item = el('li');
+      var image = el('img');
+      image.src = photo.url;
+      image.alt = '';
+      var remove = el('button', null, 'Remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove photo ' + (index + 1) + ': ' + photo.name);
+      remove.addEventListener('click', function () {
+        URL.revokeObjectURL(photo.url);
+        photos[q.slot].splice(index, 1);
+        renderThumbs(q);
+        setError(q, '');
+      });
+      item.appendChild(image);
+      item.appendChild(remove);
+      return item;
+    }));
+  }
+
+  function renderField(q) {
+    var choicey = isChoice(q);
+    var box = el(choicey || isUpload(q) ? 'fieldset' : 'div', 'fld');
+    box.setAttribute('data-q', q.id);
+    box.hidden = !booking.isShown(q, answers);
+
+    var title = el(choicey || isUpload(q) ? 'legend' : 'label', null, q.label);
+    if (!choicey && !isUpload(q)) title.htmlFor = fieldId(q.id);
     if (!q.required) {
       title.appendChild(document.createTextNode(' '));
       title.appendChild(el('span', 'opt', '(optional)'));
@@ -115,13 +201,15 @@
     box.appendChild(title);
 
     var hintId = fieldId(q.id) + '-hint';
-    if (q.hint) {
+    if (isUpload(q)) {
+      renderUpload(q, box);
+    } else if (q.hint) {
       var hint = el('span', 'hint', q.hint);
       hint.id = hintId;
       box.appendChild(hint);
     }
 
-    if (choice) {
+    if (choicey) {
       if (q.hint) box.setAttribute('aria-describedby', hintId);
       var chips = el('div', 'chips');
       q.options.forEach(function (option) {
@@ -136,7 +224,7 @@
       });
       box.appendChild(chips);
       if (q.follow) box.appendChild(renderFollow(q.follow));
-    } else {
+    } else if (!isUpload(q)) {
       var input = el(q.type === 'long' ? 'textarea' : 'input');
       if (q.type !== 'long') {
         input.type = q.type;
@@ -163,9 +251,19 @@
     if (box) box.hidden = answers[q.id] !== q.follow.when;
   }
 
+  // Shows or hides the boxes on this screen that depend on an answer given on it (the logo box under the logo question).
+  function syncShown() {
+    screenQuestions().forEach(function (q) {
+      if (!q.showWhen) return;
+      var box = fieldsBox.querySelector('[data-q="' + q.id + '"]');
+      if (box) box.hidden = !booking.isShown(q, answers);
+    });
+  }
+
   function restore() {
-    stepQuestions().forEach(function (q) {
+    screenQuestions().forEach(function (q) {
       var value = answers[q.id];
+      if (isUpload(q)) return;
       if (isChoice(q)) {
         var picked = [].concat(value || []);
         form.querySelectorAll('input[name="' + q.id + '"]').forEach(function (input) {
@@ -181,16 +279,36 @@
     });
   }
 
+  function renderSwitch() {
+    switchBox.hidden = false;
+    if (mode === 'quick') {
+      switchText.textContent = 'Want a mockup closer to what you have in mind?';
+      switchButton.textContent = 'Use the detailed form (about 15 minutes). Your answers stay.';
+    } else {
+      switchText.textContent = 'In a hurry?';
+      switchButton.textContent = 'Use the quick form instead. Your answers stay.';
+    }
+  }
+
   function renderStep() {
-    progress.replaceChildren.apply(progress, STEPS.map(function (name, i) {
-      return el('i', i <= step ? 'on' : '');
-    }));
-    stepName.textContent = 'Step ' + (step + 1) + ' of ' + STEPS.length + ' · ' + STEPS[step];
-    fieldsBox.replaceChildren.apply(fieldsBox, stepQuestions().map(renderField));
-    back.classList.toggle('is-hidden', step === 0);
-    next.textContent = step === STEPS.length - 1 ? 'Send' : 'Next';
-    privacy.hidden = step !== STEPS.length - 1;
+    var steps = visibleSteps();
+    var position = steps.indexOf(step);
+    progress.hidden = mode === 'quick';
+    if (mode === 'quick') {
+      stepName.textContent = 'Quick form · about 1 minute';
+    } else {
+      progress.replaceChildren.apply(progress, steps.map(function (i, n) {
+        return el('i', n <= position ? 'on' : '');
+      }));
+      stepName.textContent = 'Step ' + (position + 1) + ' of ' + steps.length + ' · ' + STEPS[step];
+    }
+    fieldsBox.replaceChildren.apply(fieldsBox, screenQuestions().map(renderField));
+    var last = mode === 'quick' || position === steps.length - 1;
+    back.classList.toggle('is-hidden', mode === 'quick' || position === 0);
+    next.textContent = last ? 'Send' : 'Next';
+    privacy.hidden = !last;
     problem.hidden = true;
+    renderSwitch();
     restore();
   }
 
@@ -210,9 +328,10 @@
     var note = document.getElementById(fieldId(q.id) + '-error');
     box.classList.toggle('err', Boolean(message));
     note.textContent = message || '';
-    var target = isChoice(q) ? box : document.getElementById(fieldId(q.id));
+    var grouped = isChoice(q) || isUpload(q);
+    var target = grouped ? box : document.getElementById(fieldId(q.id));
     describedBy(target, note.id, Boolean(message));
-    if (!isChoice(q)) {
+    if (!grouped) {
       if (message) target.setAttribute('aria-invalid', 'true');
       else target.removeAttribute('aria-invalid');
     }
@@ -226,11 +345,11 @@
     return 'Please keep this shorter.';
   }
 
-  // Checks the questions on this step; marks each problem and focuses the first one.
+  // Checks the questions on this screen; marks each problem and focuses the first one.
   function checkStep() {
-    var errors = booking.validate(answers).errors;
+    var errors = (mode === 'quick' ? booking.validateShort(answers, 'short') : booking.validate(answers)).errors;
     var first = null;
-    stepQuestions().forEach(function (q) {
+    screenQuestions().forEach(function (q) {
       var message = messageFor(q, errors[q.id]);
       setError(q, message);
       if (message && !first) first = q;
@@ -262,9 +381,103 @@
     } else {
       return;
     }
+    syncShown();
     var owner = q || followParent[input.name];
     if (fieldsBox.querySelector('[data-q="' + owner.id + '"].err')) setError(owner, '');
   }
+
+  // ---- Photos ------------------------------------------------------------------------------
+
+  var LONGEST_EDGE = 1600;
+  // Each photo is shrunk to fit its share of the total, so a request with every photo slot filled still fits.
+  var PHOTO_TARGET = Math.min(
+    booking.MAX_PHOTO_BYTES,
+    Math.floor(booking.MAX_PHOTOS_BYTES / Object.keys(booking.PHOTO_SLOTS).reduce(function (sum, slot) {
+      return sum + booking.PHOTO_SLOTS[slot];
+    }, 0)));
+
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var image = new Image();
+      image.onload = function () { URL.revokeObjectURL(url); resolve(image); };
+      image.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+      image.src = url;
+    });
+  }
+
+  function toBlob(canvas, type, quality) {
+    return new Promise(function (resolve) { canvas.toBlob(resolve, type, quality); });
+  }
+
+  // Redraws the photo at most LONGEST_EDGE px on its long side and saves it as small as PHOTO_TARGET allows.
+  // A PNG stays a PNG (a logo keeps its transparency) unless that is too big, when it becomes a JPEG.
+  function shrink(file) {
+    return loadImage(file).then(function (image) {
+      var scale = Math.min(1, LONGEST_EDGE / Math.max(image.naturalWidth, image.naturalHeight));
+      var wasPng = file.type === 'image/png';
+
+      function attempt(factor) {
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale * factor));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale * factor));
+        var context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        var qualities = [0.85, 0.75, 0.65, 0.55];
+
+        function tryQuality(i) {
+          return toBlob(canvas, 'image/jpeg', qualities[i]).then(function (blob) {
+            if (blob && blob.size <= PHOTO_TARGET) return blob;
+            if (i + 1 < qualities.length) return tryQuality(i + 1);
+            return factor > 0.3 ? attempt(factor * 0.8) : blob;
+          });
+        }
+
+        return (wasPng ? toBlob(canvas, 'image/png') : Promise.resolve(null)).then(function (pngBlob) {
+          if (pngBlob && pngBlob.size <= PHOTO_TARGET) return pngBlob;
+          // A JPEG has no transparency: put the picture on white first.
+          context.globalCompositeOperation = 'destination-over';
+          context.fillStyle = '#fff';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          return tryQuality(0);
+        });
+      }
+      return attempt(1);
+    });
+  }
+
+  function addPhotos(q, input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = '';
+    var room = q.max - photos[q.slot].length;
+    if (!files.length) return;
+    setError(q, '');
+    if (files.length > room) {
+      setError(q, room > 0 ? 'You can add ' + room + ' more here.' : 'You can add up to ' + q.max + ' here. Remove one first.');
+      files = files.slice(0, Math.max(room, 0));
+    }
+    files.reduce(function (chain, file) {
+      return chain.then(function () {
+        return shrink(file).then(function (blob) {
+          if (!blob || blob.size > booking.MAX_PHOTO_BYTES) throw new Error('too big');
+          photos[q.slot].push({ blob: blob, name: file.name, url: URL.createObjectURL(blob) });
+          renderThumbs(q);
+        }, function () {
+          setError(q, "I couldn't read " + file.name + '. Please use a JPEG or PNG photo.');
+        });
+      });
+    }, Promise.resolve());
+  }
+
+  fieldsBox.addEventListener('change', function (event) {
+    var input = event.target;
+    var slot = input.getAttribute && input.getAttribute('data-slot');
+    if (!slot) return;
+    var q = QUESTIONS.filter(function (item) { return item.slot === slot; })[0];
+    addPhotos(q, input);
+  });
+
+  // ---- Screens -----------------------------------------------------------------------------
 
   function goToStep(index) {
     step = index;
@@ -278,44 +491,97 @@
     return link;
   }
 
+  // The link to a form, keeping the visit's other tags (ref, src, landing) in the address.
+  function formUrl(name) {
+    var params = new URLSearchParams(window.location.search);
+    if (name) params.set('form', name);
+    else params.delete('form');
+    var query = params.toString();
+    return window.location.pathname + (query ? '?' + query : '');
+  }
+
+  // Shows the choice, or one form. The answers and photos stay in memory across switches.
+  function setMode(next, options) {
+    mode = next;
+    done.hidden = true;
+    choice.hidden = mode !== 'choice';
+    form.hidden = mode === 'choice';
+    nav.hidden = false;
+    lede.textContent = LEDE[mode];
+    if (mode === 'choice') {
+      switchBox.hidden = true;
+    } else {
+      step = mode === 'quick' ? 0 : visibleSteps()[0];
+      renderStep();
+    }
+    if (options && options.focus) {
+      (mode === 'choice' ? document.getElementById('book-title') : stepName).focus({ preventScroll: true });
+    }
+  }
+
+  function modeFromAddress() {
+    var name = new URLSearchParams(window.location.search).get('form');
+    return name === 'quick' || name === 'detailed' ? name : 'choice';
+  }
+
+  function chooseMode(name) {
+    window.history.pushState({}, '', formUrl(name === 'choice' ? '' : name));
+    setMode(name, { focus: true });
+    window.scrollTo(0, 0);
+  }
+
   // The last screen: "sent" after the Worker took the answers, "email" when the
   // visitor's email app was opened with them instead.
-  function showDone(mode, final, mail) {
+  function showDone(how, final, mail, kind) {
+    progress.hidden = false;
     progress.replaceChildren.apply(progress, STEPS.map(function () { return el('i', 'on'); }));
-    stepName.textContent = mode === 'sent' ? 'Sent' : 'Last step: send the email';
+    stepName.textContent = how === 'sent' ? 'Sent' : 'Last step: send the email';
     fieldsBox.replaceChildren();
     nav.hidden = true;
     privacy.hidden = true;
     problem.hidden = true;
+    switchBox.hidden = true;
 
     var first = (final.name || '').split(' ')[0];
     var tick = el('div', 'tick');
     tick.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>';
-    var heading = el('h2', null, mode === 'sent'
-      ? 'Thanks' + (first ? ', ' + first : '') + ". That's everything I need."
+    var quick = kind === 'quick';
+    var heading = el('h2', null, how === 'sent'
+      ? 'Thanks' + (first ? ', ' + first : '') + (quick ? ". I've got it." : ". That's everything I need.")
       : 'Almost done' + (first ? ', ' + first : '') + '.');
     heading.tabIndex = -1;
 
     var actions = el('div', 'actions');
     var paragraphs;
-    if (mode === 'sent') {
+    if (how === 'sent' && quick) {
       paragraphs = [
-        "I'll reply to " + final.email + ' within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.',
-        "Got a logo or photos you'd like me to use? You can reply to my email with them attached."
+        "I'll reply to " + final.email + " within 2 working days with your free homepage mockup. I'll build it from what's already on your website, Facebook page or Google listing, so there's usually nothing else to send.",
+        "Got a logo or photos you'd like me to use? You can reply to my email with them attached.",
+        'Want a mockup closer to what you have in mind? The detailed form takes about 15 minutes and is optional.'
+      ];
+      var more = el('button', 'btn btn--light', 'Add more detail');
+      more.type = 'button';
+      more.addEventListener('click', function () { chooseMode('detailed'); });
+      actions.appendChild(more);
+    } else if (how === 'sent') {
+      paragraphs = [
+        "I'll reply to " + final.email + ' within 2 working days with your free homepage mockup, built from your answers and photos.'
       ];
     } else {
       paragraphs = [
         mail.shortened
-          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.'
-          : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup. I\'ll build it from what\'s already on your website, Facebook page or Google listing, so there\'s usually nothing else to send.',
-        'You can attach your logo or photos to that email too.'
+          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup.'
+          : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup.',
+        quick
+          ? 'You can attach your logo or photos to that email too.'
+          : 'Please attach your photos and logo to that email: the form cannot send them this way.'
       ];
       var again = button('Open the email again', 'btn--primary', mail.href);
       again.target = '_blank';
       again.rel = 'noopener noreferrer';
       actions.appendChild(again);
     }
-    var home = button('Back to the homepage', mode === 'sent' ? 'btn--primary' : 'btn--light', '../');
+    var home = button('Back to the homepage', how === 'sent' && !quick ? 'btn--primary' : 'btn--light', '../');
     home.setAttribute('data-back-home', '');
     actions.appendChild(home);
 
@@ -335,19 +601,40 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     problem.appendChild(link);
-    problem.appendChild(document.createTextNode('.'));
+    problem.appendChild(document.createTextNode(photoCount() ? '. Your photos can go in that email as attachments.' : '.'));
     problem.hidden = false;
   }
 
-  function sendByEmail(final) {
-    var actions = showDone('email', final, booking.answersByEmail(email, final));
+  function photoCount() {
+    return Object.keys(photos).reduce(function (sum, slot) { return sum + photos[slot].length; }, 0);
+  }
+
+  // The answers to send: those that passed their checks, minus the boxes of sections the visitor
+  // un-picked after filling them in, and only the five short ones from the quick form.
+  function cleaned() {
+    var shown = {};
+    Object.keys(answers).forEach(function (id) {
+      var q = byId[id] || followParent[id];
+      if (q && booking.isShown(q, answers)) shown[id] = answers[id];
+    });
+    HIDDEN_KEYS.forEach(function (id) { if (answers[id]) shown[id] = answers[id]; });
+    return shown;
+  }
+
+  function sendByEmail(final, kind) {
+    var actions = showDone('email', final, booking.answersByEmail(email, final), kind);
     actions.querySelector('a').click();
   }
 
   function send() {
-    var check = booking.validate(answers);
+    var kind = mode;
+    var check = kind === 'quick' ? booking.validateShort(cleaned(), 'short') : booking.validate(cleaned());
     if (!check.ok) {
       // Only possible if an earlier step was skipped somehow: go back to the first problem.
+      if (kind === 'quick') {
+        checkStep();
+        return;
+      }
       var firstStep = Math.min.apply(null, Object.keys(check.errors).map(function (id) {
         return (byId[id] || followParent[id]).step;
       }));
@@ -357,11 +644,11 @@
     }
     if (trap && trap.value) {
       // Only automated form fillers see the hidden field: thank them and send nothing.
-      showDone('sent', check.answers);
+      showDone('sent', check.answers, null, kind);
       return;
     }
     if (!endpoint) {
-      sendByEmail(check.answers);
+      sendByEmail(check.answers, kind);
       return;
     }
 
@@ -369,11 +656,35 @@
     next.disabled = true;
     next.textContent = 'Sending…';
     problem.hidden = true;
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: check.answers, website: '', elapsed: Date.now() - startedAt })
-    })
+
+    var wait = new Promise(function (resolve) {
+      setTimeout(resolve, Math.max(0, MIN_WAIT_MS - (Date.now() - startedAt)));
+    });
+    wait
+      .then(function () {
+        var payload = { answers: check.answers, website: '', elapsed: Date.now() - startedAt };
+        if (kind === 'quick') payload.kind = 'short';
+        var slots = Object.keys(photos);
+        var files = kind === 'quick' ? [] : slots.filter(function (slot) {
+          // Photos of a box the visitor can no longer see (the logo after choosing "Neither yet") stay home.
+          return QUESTIONS.some(function (q) { return q.slot === slot && booking.isShown(q, answers); });
+        });
+        var hasPhotos = files.some(function (slot) { return photos[slot].length; });
+        if (!hasPhotos) {
+          return fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+        // Photos travel as files beside the answers; the browser sets the multipart Content-Type itself.
+        var data = new FormData();
+        data.append('payload', JSON.stringify(payload));
+        files.forEach(function (slot) {
+          photos[slot].forEach(function (photo) { data.append(slot, photo.blob, photo.name); });
+        });
+        return fetch(endpoint, { method: 'POST', body: data });
+      })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (body) {
           if (!response.ok || !body.ok) throw new Error('Not sent: ' + response.status);
@@ -381,7 +692,7 @@
       })
       .then(function () {
         if (window.SOTERAS_ADS) window.SOTERAS_ADS.conversion();
-        showDone('sent', check.answers);
+        showDone('sent', check.answers, null, kind);
       }, function () {
         showProblem(check.answers);
       })
@@ -397,27 +708,48 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (sending || !checkStep()) return;
-    if (step < STEPS.length - 1) goToStep(step + 1);
+    if (mode === 'detailed' && step === 1) sectionsKnown = true;
+    var steps = visibleSteps();
+    var position = steps.indexOf(step);
+    if (mode === 'detailed' && position < steps.length - 1) goToStep(steps[position + 1]);
     else send();
   });
   back.addEventListener('click', function () {
-    if (step > 0 && !sending) goToStep(step - 1);
+    var steps = visibleSteps();
+    var position = steps.indexOf(step);
+    if (mode === 'detailed' && position > 0 && !sending) goToStep(steps[position - 1]);
+  });
+  switchButton.addEventListener('click', function () {
+    if (!sending) chooseMode(mode === 'quick' ? 'detailed' : 'quick');
   });
 
+  choice.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[data-form]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    chooseMode(link.getAttribute('data-form'));
+  });
+  window.addEventListener('popstate', function () { setMode(modeFromAddress(), { focus: true }); });
+
   // A card's link, /book/?ref=CODE, fills the referral question. The visitor can still edit or clear it.
-  var referral = (new URLSearchParams(window.location.search).get('ref') || '').trim().slice(0, booking.MAX_LENGTH.text);
+  var params = new URLSearchParams(window.location.search);
+  var referral = (params.get('ref') || '').trim().slice(0, booking.MAX_LENGTH.text);
   if (referral) answers.ref = referral;
 
   // An ad's campaign code and landing page arrive in the link as src and landing. They go
   // to the Worker as hidden answers and are never shown; booking.validate keeps only
   // well-formed ones.
-  var params = new URLSearchParams(window.location.search);
+  var HIDDEN_KEYS = booking.HIDDEN.map(function (field) { return field.id; });
   booking.HIDDEN.forEach(function (field) {
     var value = (params.get(field.id) || '').trim();
     if (field.pattern.test(value)) answers[field.id] = value;
   });
   if (!answers.src) delete answers.landing;
 
-  renderStep();
-  form.hidden = false;
+  // The choice links keep the visit's other tags, so an ad's code survives the pick.
+  choice.querySelectorAll('a[data-form]').forEach(function (link) {
+    link.href = formUrl(link.getAttribute('data-form'));
+  });
+
+  setMode(modeFromAddress());
 })();

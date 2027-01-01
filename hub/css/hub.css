@@ -1519,6 +1519,161 @@ svg {
   color: var(--muted);
 }
 
+/* The choice between the quick and the detailed form on /book/, and the way to switch (hub/js/book.js). */
+
+.book-page h1:focus {
+  outline: none;
+}
+
+.bk-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bk-choice[hidden] {
+  display: none;
+}
+
+.bk-choice__card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.bk-choice__card h2 {
+  margin: 0;
+  font: 800 1.3rem/1.2 var(--font-head);
+  letter-spacing: -0.01em;
+}
+
+.bk-choice__meta {
+  margin: 4px 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bk-choice__list {
+  flex: 1;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-choice__list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.9375rem;
+}
+
+.bk-choice__list li + li {
+  margin-top: 10px;
+}
+
+.bk-choice__list li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.bk-choice__list .is-pro::before {
+  content: "\2713";
+  color: var(--teal);
+}
+
+.bk-choice__list .is-con::before {
+  content: "\2013";
+  color: var(--muted);
+}
+
+.bk-choice__card .btn {
+  align-self: flex-start;
+}
+
+.bk-choice__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.bk__switch {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bk__switch[hidden] {
+  display: none;
+}
+
+.bk__switch .linkbtn {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* Photo boxes: thumbnails of what has been added, each with a Remove button. */
+.fld input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbs:empty {
+  display: none;
+}
+
+.thumbs li {
+  width: 104px;
+  font-size: 0.75rem;
+}
+
+.thumbs img {
+  display: block;
+  width: 104px;
+  height: 78px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+}
+
+.thumbs button {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fld .photo-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.78125rem;
+}
+
 /* Privacy notice */
 
 .legal__inner > * {
@@ -1816,6 +1971,14 @@ svg {
   .bk__done .actions .btn {
     flex: 1 1 100%;
   }
+
+  .bk-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bk-choice__card {
+    padding: 22px 18px 20px;
+  }
 }
 
 @media (max-width: 400px) {
@@ -2079,6 +2242,12 @@ svg {
 .quick__btn {
   width: 100%;
   margin-top: 4px;
+}
+
+.quick__more {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
 }
 
 .quick__fine {

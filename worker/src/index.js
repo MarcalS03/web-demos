@@ -9,6 +9,7 @@ export default {
   fetch(request, env) {
     return handleRequest(request, env, {
       send: (from, to, raw) => env.BRIEF_EMAIL.send(new EmailMessage(from, to, raw)),
+      sendWithPhotos: (message) => env.BRIEF_EMAIL.send(message),
       now: () => new Date(),
       messageId: () => crypto.randomUUID(),
     });

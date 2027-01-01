@@ -2,18 +2,70 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import booking from '../../hub/js/booking.js';
-import { SAMPLE } from './sample.js';
+import { SAMPLE, DETAILED } from './sample.js';
 
-test('the approved question set: 17 questions over 4 steps, 7 of them required', () => {
-  assert.equal(booking.QUESTIONS.length, 17);
-  assert.deepEqual(booking.STEPS, ['Your business', 'What the site needs', 'The look', 'Timing and contact']);
+// Source: the approved plan for the two forms: the detailed form's six steps and its 15 new optional questions.
+test('the approved question set: six steps, the same 7 required questions and 15 new optional ones', () => {
+  assert.deepEqual(booking.STEPS, ['Your business', 'What the site needs', 'About you', 'Your sections', 'The look', 'Timing and contact']);
   assert.deepEqual(
     booking.QUESTIONS.filter((q) => q.required).map((q) => q.id),
     ['biz', 'town', 'what', 'goal', 'feel', 'name', 'email'],
   );
-  assert.equal(booking.QUESTIONS.some((q) => /phone/i.test(q.label)), false, 'the phone question was removed');
+  const NEW = ['about', 'years', 'quals', 'mainphoto', 'faq', 'services', 'menu', 'gallery', 'reviews', 'booklink', 'hours', 'address', 'logo', 'phone', 'emailshow'];
+  for (const id of NEW) {
+    const q = booking.QUESTIONS.find((item) => item.id === id);
+    assert.ok(q, id);
+    assert.equal(Boolean(q.required), false, `${id} is optional`);
+  }
+  // Today's 17 questions, minus the dropped photos question, plus the 15 new ones and the menu box's photo upload.
+  assert.equal(booking.QUESTIONS.length, 17 - 1 + NEW.length + 1);
+  assert.equal(booking.QUESTIONS.some((q) => q.id === 'photos'), false, 'the photos question was dropped: uploads replace it');
+  const steps = (n) => booking.QUESTIONS.filter((q) => q.step === n).map((q) => q.id);
+  assert.deepEqual(steps(2), ['about', 'years', 'quals', 'mainphoto', 'faq']);
+  assert.deepEqual(steps(3), ['services', 'menu', 'menuphoto', 'gallery', 'reviews', 'booklink', 'hours', 'address']);
+  assert.deepEqual(steps(4), ['feel', 'likes', 'brand', 'logo']);
   // Contact details come last.
-  assert.deepEqual(booking.QUESTIONS.filter((q) => q.step === 3).map((q) => q.id), ['when', 'domain', 'ref', 'name', 'email', 'extra']);
+  assert.deepEqual(steps(5), ['when', 'domain', 'ref', 'name', 'email', 'phone', 'emailshow', 'extra']);
+});
+
+test('step 2 renames Menu to Food or drinks menu and drops Questions and answers', () => {
+  const pages = booking.QUESTIONS.find((q) => q.id === 'pages').options;
+  assert.deepEqual(pages, ['About us', 'Services and prices', 'Food or drinks menu', 'Photo gallery', 'Customer reviews', 'Online booking', 'Opening hours and map', 'Contact form']);
+});
+
+test('each step 4 box shows only for the section it belongs to, and the logo box only for a logo', () => {
+  const shown = (pages, brand) => booking.QUESTIONS.filter((item) => item.showWhen && booking.isShown(item, { pages, brand })).map((item) => item.id);
+  assert.deepEqual(shown(['Services and prices', 'Opening hours and map'], 'Neither yet'), ['services', 'hours', 'address']);
+  assert.deepEqual(shown(['Food or drinks menu', 'Photo gallery', 'Customer reviews', 'Online booking'], 'Logo only'), ['menu', 'menuphoto', 'gallery', 'reviews', 'booklink', 'logo']);
+  assert.deepEqual(shown([], undefined), []);
+  assert.equal(booking.isShown(booking.QUESTIONS.find((item) => item.id === 'about'), {}), true);
+});
+
+test('photos are not answers: validate leaves them out and checks the new boxes like the others', () => {
+  const result = booking.validate({ ...DETAILED, mainphoto: 'x.jpg', gallery: ['a.jpg'], logo: 'y.png' });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.answers, DETAILED);
+  const over = booking.validate({ ...DETAILED, services: 's'.repeat(2001), years: 'y'.repeat(121), emailshow: 'not-an-email' });
+  assert.deepEqual(over.errors, { services: 'too-long', years: 'too-long', emailshow: 'invalid' });
+  assert.equal(booking.validate({ ...SAMPLE, about: '', services: '  ' }).ok, true, 'a blank new box never fails a request');
+});
+
+test('a photo is a JPEG or PNG by its first bytes, whatever its name says', () => {
+  assert.equal(booking.photoKind(Uint8Array.from([0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10])), 'jpg');
+  assert.equal(booking.photoKind(Uint8Array.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0])), 'png');
+  assert.equal(booking.photoKind(new TextEncoder().encode('GIF89a......')), null);
+  assert.equal(booking.photoKind(new TextEncoder().encode('<svg xmlns=')), null);
+  assert.equal(booking.photoKind(Uint8Array.from([0x89, 0x50, 0x4E])), null);
+});
+
+test('attachments are named by slot and position, within the stated limits', () => {
+  assert.deepEqual(booking.PHOTO_SLOTS, { main: 1, gallery: 6, logo: 1, menu: 1 });
+  assert.equal(booking.MAX_PHOTO_BYTES, 1.5 * 1024 * 1024);
+  assert.equal(booking.MAX_PHOTOS_BYTES, 10 * 1024 * 1024);
+  assert.deepEqual(
+    [['main', 0, 'jpg'], ['gallery', 0, 'jpg'], ['gallery', 2, 'png'], ['logo', 0, 'png'], ['menu', 0, 'jpg']].map((args) => booking.photoName(...args)),
+    ['main-photo.jpg', 'gallery-1.jpg', 'gallery-3.png', 'logo.png', 'menu-photo.jpg'],
+  );
 });
 
 test('validate accepts the sample answers unchanged', () => {
@@ -77,6 +129,7 @@ test('the owner brief matches the approved example', () => {
   const expected = [
     "# Mockup brief: Murphy's Barbers, Dundalk, Co. Louth",
     'Received 2026-12-11 from the website form',
+    'Detailed request: a free mockup, sent from the detailed form',
     '',
     '## Contact',
     'Name: Sean Murphy',
@@ -91,7 +144,6 @@ test('the owner brief matches the approved example', () => {
     'Feel: Traditional and trusted, Warm and friendly',
     'Sites they like: https://example.com - I like the big photo at the top and the price list.',
     'Logo and colours: Logo only; Dark green and cream',
-    'Photos: A few phone photos',
     '',
     '## Site',
     'Wants on the site: Services and prices, Photo gallery, Customer reviews, Online booking, Opening hours and map',
@@ -102,14 +154,53 @@ test('the owner brief matches the approved example', () => {
     '## Notes',
     'Closed Mondays.',
     '',
+    '## Still missing',
+    'Services and prices: picked, no services given',
+    'Photo gallery: picked, no photos sent',
+    'Customer reviews: picked, no reviews given',
+    'Online booking: picked, no booking link given',
+    'Opening hours and map: picked, no opening hours given',
+    '',
+    '## Before the mockup',
+    "Build from their answers and photos. Look up their website, Facebook page and Google listing only for what's still missing. Ask nothing before the mockup.",
+    '',
     '## For the mockup',
     'Homepage sections: Hero with "Book an appointment" button > Services and prices > Photo gallery > Customer reviews > Contact',
-    'Build from the lookup. Leave out what you could not find. Use their own photos from their site or Facebook, and photos tagged "Sample photo" where there are none.',
+    'Use their own words and photos. Leave out what they did not give. Where a photo is missing, use one tagged "Sample photo".',
     'Keep it lean: 3 to 4 sections, plenty of white space.',
     '',
     'Privacy: sent with the notice at https://soterasdigital.com/privacy.html. Delete if no project within 12 months.',
   ].join('\n');
-  assert.equal(booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-11' }), expected);
+  assert.equal(booking.buildBrief(SAMPLE, { forOwner: true, received: '2026-12-11', photos: [] }), expected);
+});
+
+// Source: the approved plan, "How each form turns into the brief I build from".
+test('a filled-in detailed brief has About, Sections, Show on the site and Photos, and lists nothing as missing', () => {
+  const photos = [
+    { slot: 'main', name: 'main-photo.jpg' },
+    { slot: 'gallery', name: 'gallery-1.jpg' },
+    { slot: 'gallery', name: 'gallery-2.png' },
+    { slot: 'logo', name: 'logo.png' },
+  ];
+  const brief = booking.buildBrief(DETAILED, { forOwner: true, received: '2027-01-02', photos });
+  assert.match(brief, /\n## About\nA few lines: I trained in Dublin .*\nYears doing this: 12 years\nQualifications: Accredited member of the IACP\n/);
+  assert.match(brief, /\n## Sections\nServices and prices: First session, 60 minutes, €70\nFollow-up session, 50 minutes, €60\nReviews: Anne, Louth: a calm, careful listener\.\nCommon questions: Do you offer online sessions\? Yes, by video\.\nOpening hours: Mon to Thu 10am to 6pm\nAddress for the map: 4 Main Street, Carlingford, Co\. Louth\n/);
+  assert.match(brief, /\n## Show on the site\nPhone: 087 123 4567\nEmail: hello@harbourcounselling\.example\n/);
+  assert.match(brief, /\n## Photos\nMain photo: main-photo\.jpg\nGallery: gallery-1\.jpg, gallery-2\.png\nLogo: logo\.png\n/);
+  assert.match(brief, /\n## Still missing\nNothing: build from the answers\.\n/);
+  // Sections with content come first in the homepage outline, kept to three.
+  assert.match(brief, /Homepage sections: Hero with "Book an appointment" button > About us > Services and prices > Photo gallery > Contact\n/);
+});
+
+test('a picked section left blank is listed as still missing, and a section not picked never is', () => {
+  const blank = { ...DETAILED, services: '', reviews: '', hours: '', pages: ['Services and prices', 'Customer reviews', 'Food or drinks menu', 'Online booking'] };
+  const brief = booking.buildBrief(blank, { forOwner: true, photos: [] });
+  assert.match(brief, /\n## Still missing\nServices and prices: picked, no services given\nFood or drinks menu: picked, no menu given\nCustomer reviews: picked, no reviews given\nOnline booking: picked, no booking link given\n\n/);
+  assert.doesNotMatch(brief, /picked, no opening hours|Photo gallery: picked/);
+  // A menu photo counts as the menu.
+  const withPhoto = booking.buildBrief({ ...blank, menu: '' }, { forOwner: true, photos: [{ slot: 'menu', name: 'menu-photo.jpg' }] });
+  assert.doesNotMatch(withPhoto, /Food or drinks menu: picked/);
+  assert.match(withPhoto, /Menu photo: menu-photo\.jpg/);
 });
 
 test('a brief with only the required answers skips empty lines and sections', () => {
@@ -118,7 +209,7 @@ test('a brief with only the required answers skips empty lines and sections', ()
     feel: ['Calm and natural'], name: 'Aoife', email: 'aoife@example.com',
     domain: 'No, I need one', domainname: 'ignored.ie',
   }, { forOwner: true });
-  assert.match(brief, /^# Mockup brief: Bloom, Drogheda\n\n## Contact/);
+  assert.match(brief, /^# Mockup brief: Bloom, Drogheda\nDetailed request: a free mockup, sent from the detailed form\n\n## Contact/);
   assert.doesNotMatch(brief, /Online now|Sites they like|## Notes|ignored\.ie/);
   assert.match(brief, /## Site\nDomain: No, I need one\n/);
   assert.match(brief, /Hero with "Call or message me" button > \(pick up to 3 sections that suit the business\) > Contact/);
@@ -141,12 +232,16 @@ function decodeMailto(href) {
 
 test('"Book by email" is the approved numbered template, short enough for every email app', () => {
   const href = booking.bookByEmailHref('hello@soterasdigital.com');
-  assert.ok(href.length < 2000, `${href.length} characters`);
+  assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
   const mail = decodeMailto(href);
   assert.equal(mail.to, 'hello@soterasdigital.com');
   assert.equal(mail.subject, 'Free mockup request - [your business name]');
-  assert.ok(mail.body.startsWith("Hi Marcal,\n\nI'd like a free homepage mockup. My answers are below. Skip anything you're not sure about.\n\n1. Business name:\n\n2. Town or area we serve:\n\n"));
-  assert.match(mail.body, /\n13\. Our web address \(domain\), if we have one:\n\n14\. Who referred me, if anyone:\n\n15\. Anything else:\n\nMy name:\n\n\(I only use your answers/);
+  assert.ok(mail.body.startsWith("Hi Marcal,\n\nI'd like a free homepage mockup. Answers are below, and my photos and logo are attached. Skip anything you're unsure of.\n\n1. Business name:\n\n2. Town or area:\n\n"));
+  // The content boxes of the detailed form are in the email too, ahead of the closing lines.
+  for (const line of ['A few lines about you', 'Services and prices, one per line', 'Two or three reviews to show', 'Opening hours and address for the map', 'Phone to show on the site']) {
+    assert.ok(mail.body.includes(`. ${line}:\n\n`), line);
+  }
+  assert.match(mail.body, /\n19\. Phone to show on the site:\n\n20\. Anything else:\n\nMy name:\n\n\(I only use your answers/);
 });
 
 test('the filled-in form as an email carries the brief', () => {
@@ -199,7 +294,7 @@ test('apostrophes are counted as the browser sends them, so the link stays short
 
 test('the referral question is optional, sits before the name and is kept as one tidy line', () => {
   const ref = booking.QUESTIONS.find((q) => q.id === 'ref');
-  assert.equal(ref.step, 3);
+  assert.equal(ref.step, 5);
   assert.equal(ref.type, 'text');
   assert.equal(Boolean(ref.required), false);
   assert.equal(ref.label, 'Did someone refer you?');
@@ -261,8 +356,9 @@ test('the Book by email draft names the ad campaign on an ad visit, and only a w
   assert.equal(forged.body.includes('Ad campaign'), false);
 });
 
-// The longest real ad draft: ads-c landing on the longest page path. Plain drafts are held under 2,000 characters.
-test('the longest ad draft of Book by email stays under the 2,000-character link bound', () => {
+// The longest real ad draft: ads-c landing on the longest page path.
+test('the longest ad draft of Book by email stays under the 1,900-character link cap', () => {
   const href = booking.bookByEmailHref('hello@soterasdigital.com', { src: 'ads-c', landing: '/websites-for-cafes-and-restaurants/' });
-  assert.ok(href.length < 2000, `${href.length} characters`);
+  assert.ok(href.length <= 1900, `${href.length} characters`);
+  assert.equal(booking.MAILTO_LIMIT, 1900);
 });

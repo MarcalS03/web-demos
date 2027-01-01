@@ -8,14 +8,73 @@
  *            (booking.validateShort), where "check" also requires the website address
  *   website  the hidden trap field, empty for a person
  *   elapsed  milliseconds between opening the page and pressing Send
+ *
+ * A detailed request with photos is sent as multipart/form-data instead: a "payload" field holding
+ * that same JSON, and one file part per photo, named for its slot (main, gallery, logo or menu).
+ * Photos stay binary from the form to the email, so the Worker never spends processing time on
+ * base64 and the free plan's 10 ms limit holds (worker/README.md).
  */
 import booking from '../../hub/js/booking.js';
-import { buildMessage } from './message.js';
+import { buildMessage, buildStructuredMessage } from './message.js';
 
 const PATH = '/book';
 const MAX_BODY_BYTES = 32 * 1024;
+// A multipart request holds every photo, the answers and the parts' own framing.
+const MAX_MULTIPART_BYTES = booking.MAX_PHOTOS_BYTES + 256 * 1024;
 // Nobody answers four steps of questions this fast; automated form fillers do.
 const MIN_ELAPSED_MS = 5000;
+
+function parseJson(text) {
+  try {
+    const value = JSON.parse(text);
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/*
+ * Checks a detailed request's photos: no more of each slot than the form allows, each a real JPEG
+ * or PNG by its first bytes (never by its name or declared type), each within the size limit and
+ * all within the total. Returns { photos } ready to attach, or { fields } naming what is wrong.
+ */
+async function checkPhotos(files) {
+  const fields = new Set();
+  const count = {};
+  const seen = {};
+  const found = [];
+  let total = 0;
+  for (const { slot, file } of files) {
+    count[slot] = (count[slot] || 0) + 1;
+    if (typeof file === 'string') {
+      fields.add(slot);
+      continue;
+    }
+    total += file.size;
+    if (count[slot] > booking.PHOTO_SLOTS[slot] || file.size > booking.MAX_PHOTO_BYTES) {
+      fields.add(slot);
+      continue;
+    }
+    const kind = booking.photoKind(new Uint8Array(await file.slice(0, 8).arrayBuffer()));
+    if (!kind) fields.add(slot);
+    else found.push({ slot, kind, file });
+  }
+  if (total > booking.MAX_PHOTOS_BYTES) fields.add('photos');
+  if (fields.size) return { fields: [...fields] };
+
+  const photos = [];
+  for (const { slot, kind, file } of found) {
+    const index = seen[slot] || 0;
+    seen[slot] = index + 1;
+    photos.push({
+      slot,
+      name: booking.photoName(slot, index, kind),
+      type: kind === 'png' ? 'image/png' : 'image/jpeg',
+      content: await file.arrayBuffer(),
+    });
+  }
+  return { photos };
+}
 
 function reply(status, body, headers) {
   return new Response(JSON.stringify(body), {
@@ -26,8 +85,8 @@ function reply(status, body, headers) {
 
 /*
  * env:  ALLOWED_ORIGIN, FROM_ADDRESS and TO_ADDRESS (see wrangler.jsonc).
- * deps: send(from, to, rawMessage), now() and messageId(), passed in so tests
- *       can run without Cloudflare.
+ * deps: send(from, to, rawMessage), sendWithPhotos(message), now() and messageId(), passed
+ *       in so tests can run without Cloudflare.
  */
 export async function handleRequest(request, env, deps) {
   const origin = request.headers.get('Origin');
@@ -56,23 +115,39 @@ export async function handleRequest(request, env, deps) {
   }
   if (!allowed) return reply(403, { ok: false, error: 'origin' }, cors);
 
-  if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY_BYTES) {
-    return reply(413, { ok: false, error: 'too-large' }, cors);
-  }
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
-    return reply(413, { ok: false, error: 'too-large' }, cors);
-  }
-
+  const length = Number(request.headers.get('Content-Length') || 0);
+  const multipart = (request.headers.get('Content-Type') || '').toLowerCase().startsWith('multipart/form-data');
   let payload;
-  try {
-    payload = JSON.parse(text);
-  } catch {
-    return reply(400, { ok: false, error: 'json' }, cors);
+  const files = [];
+
+  if (multipart) {
+    // A length is required, so a body bigger than the photos allow is refused before it is read.
+    if (!(length > 0) || length > MAX_MULTIPART_BYTES) {
+      return reply(413, { ok: false, error: 'too-large' }, cors);
+    }
+    let form;
+    try {
+      form = await request.formData();
+    } catch {
+      return reply(400, { ok: false, error: 'json' }, cors);
+    }
+    const text = form.get('payload');
+    if (typeof text !== 'string' || new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
+      return reply(400, { ok: false, error: 'json' }, cors);
+    }
+    payload = parseJson(text);
+    for (const slot of Object.keys(booking.PHOTO_SLOTS)) {
+      for (const file of form.getAll(slot)) files.push({ slot, file });
+    }
+  } else {
+    if (length > MAX_BODY_BYTES) return reply(413, { ok: false, error: 'too-large' }, cors);
+    const text = await request.text();
+    if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
+      return reply(413, { ok: false, error: 'too-large' }, cors);
+    }
+    payload = parseJson(text);
   }
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    return reply(400, { ok: false, error: 'json' }, cors);
-  }
+  if (!payload) return reply(400, { ok: false, error: 'json' }, cors);
 
   // A filled-in trap field, or a form sent within seconds of opening the page, is a bot.
   // It gets the same answer as a person, so it learns nothing, and no email goes out.
@@ -89,16 +164,27 @@ export async function handleRequest(request, env, deps) {
     return reply(400, { ok: false, error: 'invalid', fields: Object.keys(check.errors) }, cors);
   }
 
-  const message = buildMessage({
-    answers: check.answers,
-    kind: kind === 'full' ? undefined : kind,
-    from: env.FROM_ADDRESS,
-    to: env.TO_ADDRESS,
-    date: deps.now(),
-    messageId: deps.messageId(),
-  });
+  if (files.length && kind !== 'full') {
+    return reply(400, { ok: false, error: 'invalid', fields: ['photos'] }, cors);
+  }
+  const checked = await checkPhotos(files);
+  if (checked.fields) {
+    return reply(400, { ok: false, error: 'invalid', fields: checked.fields }, cors);
+  }
+
+  const common = { answers: check.answers, from: env.FROM_ADDRESS, to: env.TO_ADDRESS, date: deps.now() };
   try {
-    await deps.send(env.FROM_ADDRESS, env.TO_ADDRESS, message);
+    if (checked.photos.length) {
+      // With photos, the structured message lets Cloudflare do the base64 work (see the top of this file).
+      await deps.sendWithPhotos(buildStructuredMessage({ ...common, photos: checked.photos }));
+    } else {
+      const message = buildMessage({
+        ...common,
+        kind: kind === 'full' ? undefined : kind,
+        messageId: deps.messageId(),
+      });
+      await deps.send(env.FROM_ADDRESS, env.TO_ADDRESS, message);
+    }
   } catch (error) {
     // Log only the failure, never the visitor's answers.
     console.error('Sending the brief failed:', error && error.message);

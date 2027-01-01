@@ -82,7 +82,7 @@
     return node;
   }
 
-  // The card becomes the thank-you, with the way on to the full questions.
+  // The card becomes the thank-you, with the way on to the detailed form.
   function showDone(final) {
     var first = (final.name || '').split(' ')[0];
     var done = el('div', 'quick__done');
@@ -92,9 +92,11 @@
     heading.tabIndex = -1;
     var what = kind === 'check' ? 'your free website check' : 'your free homepage mockup';
     var actions = el('div', 'actions');
-    var more = el('a', 'btn btn--light', 'Answer the full questions');
-    var tags = new URLSearchParams(hidden).toString();
-    more.href = '../book/' + (tags ? '?' + tags : '');
+    var more = el('a', 'btn btn--light', kind === 'check' ? 'Answer the full questions' : 'Add more detail');
+    // The website check keeps its old link to the mockup form; a short mockup request goes straight to the detailed one.
+    var tags = new URLSearchParams(hidden);
+    if (kind !== 'check') tags.set('form', 'detailed');
+    more.href = '../book/' + (tags.toString() ? '?' + tags.toString() : '');
     more.target = '_blank';
     more.rel = 'noopener noreferrer';
     actions.appendChild(more);
@@ -103,7 +105,9 @@
     done.appendChild(el('p', null, "I'll reply to " + final.email + ' within 2 working days with ' + what + '.'));
     done.appendChild(el('p', null, (kind === 'check' ? "I'll work from" : "I'll build it from") + " what's already on your website, Facebook page or Google listing, so there's usually nothing else to send."));
     done.appendChild(el('p', null, "Got a logo or photos you'd like me to use? You can reply to my email with them attached."));
-    done.appendChild(el('p', null, 'Want a more exact result? The full questions take about 5 minutes and are optional.'));
+    done.appendChild(el('p', null, kind === 'check'
+      ? 'Want a more exact result? The full questions take about 5 minutes and are optional.'
+      : 'Want a mockup closer to what you have in mind? The detailed form takes about 15 minutes and is optional.'));
     done.appendChild(actions);
     form.replaceChildren(done);
     form.removeAttribute('aria-labelledby');

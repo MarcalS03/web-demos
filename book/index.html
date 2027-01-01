@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get a free homepage mockup - Soteras Digital</title>
-  <meta name="description" content="Local business in Ireland? Answer a few quick questions and Soteras Digital will mock up your new homepage for free, so you can see it before you decide.">
+  <meta name="description" content="Local business in Ireland? Pick the quick or the detailed form and Soteras Digital will mock up your new homepage for free, so you can see it before you decide.">
   <link rel="canonical" href="https://soterasdigital.com/book/">
   <meta name="theme-color" content="#F7F9FC">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Soteras Digital">
   <meta property="og:title" content="Get a free homepage mockup - Soteras Digital">
-  <meta property="og:description" content="Answer a few quick questions and get a free mockup of your new homepage, so you can see it before you decide.">
+  <meta property="og:description" content="Pick the quick or the detailed form and get a free mockup of your new homepage, so you can see it before you decide.">
   <meta property="og:url" content="https://soterasdigital.com/book/">
   <meta property="og:image" content="https://soterasdigital.com/hub/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -48,8 +48,34 @@
         <a class="back-link" href="../" data-back-home><span aria-hidden="true">←</span> Back to the homepage</a>
 
         <div class="book-page__head">
-          <h1 id="book-title">Get a free homepage mockup</h1>
-          <p class="section__lede">Local business in Ireland? Answer a few quick questions and I'll mock up your new homepage for free, so you can see it before you decide. It takes about 5 minutes, and I reply within 2 working days.</p>
+          <h1 id="book-title" tabindex="-1">Get a free homepage mockup</h1>
+          <p class="section__lede" id="book-lede">Local business in Ireland? Tell me about it and I'll mock up your new homepage for free, so you can see it before you decide. Pick the form that suits you. I reply within 2 working days.</p>
+        </div>
+
+        <!-- The choice between the two forms, shown by hub/js/book.js until one is picked. -->
+        <div class="bk-choice" id="bk-choice" hidden>
+          <section class="bk-choice__card" aria-labelledby="choice-quick-title">
+            <h2 id="choice-quick-title">Quick form</h2>
+            <p class="bk-choice__meta">About 1 minute · 5 questions</p>
+            <ul class="bk-choice__list">
+              <li class="is-pro"><span class="sr-only">Advantage: </span>Just your business, your town and how to reach you.</li>
+              <li class="is-pro"><span class="sr-only">Advantage: </span>I find the rest on your website, Facebook page and Google listing.</li>
+              <li class="is-con"><span class="sr-only">Disadvantage: </span>After the mockup, I'll email you a few questions to fill the gaps.</li>
+              <li class="is-con"><span class="sr-only">Disadvantage: </span>Sample photos stand in where I can't find yours.</li>
+            </ul>
+            <a class="btn btn--primary" href="?form=quick" data-form="quick">Use the quick form</a>
+          </section>
+          <section class="bk-choice__card" aria-labelledby="choice-detailed-title">
+            <h2 id="choice-detailed-title">Detailed form</h2>
+            <p class="bk-choice__meta">About 15 minutes · 6 short steps</p>
+            <ul class="bk-choice__list">
+              <li class="is-pro"><span class="sr-only">Advantage: </span>Your mockup shows your own services, prices, photos and words.</li>
+              <li class="is-pro"><span class="sr-only">Advantage: </span>Usually no questions afterwards, so your site is ready sooner.</li>
+              <li class="is-con"><span class="sr-only">Disadvantage: </span>It takes longer. Have your prices, opening hours and a few photos to hand.</li>
+            </ul>
+            <a class="btn btn--primary" href="?form=detailed" data-form="detailed">Use the detailed form</a>
+          </section>
+          <p class="bk-choice__note">Either way it's free, with no obligation. You can switch from the quick form to the detailed one without losing your answers.</p>
         </div>
 
         <!-- The questions are rendered by hub/js/book.js from hub/js/booking.js. -->
@@ -57,6 +83,7 @@
           <div class="bk__progress" id="bk-progress" aria-hidden="true"></div>
           <p class="bk__step-name" id="bk-stepname" tabindex="-1"></p>
           <div id="bk-fields"></div>
+          <p class="bk__switch" id="bk-switch" hidden><span id="bk-switch-text"></span> <button type="button" class="linkbtn" id="bk-switch-button"></button></p>
           <!-- A trap for automated form fillers: hidden from people, so a filled-in value means a bot. -->
           <div class="bk__trap" aria-hidden="true">
             <label for="bk-website">Leave this empty</label>
