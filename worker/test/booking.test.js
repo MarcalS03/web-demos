@@ -61,7 +61,7 @@ test('a photo is a JPEG or PNG by its first bytes, whatever its name says', () =
 test('attachments are named by slot and position, within the stated limits', () => {
   assert.deepEqual(booking.PHOTO_SLOTS, { main: 1, gallery: 6, logo: 1, menu: 1 });
   assert.equal(booking.MAX_PHOTO_BYTES, 1.5 * 1024 * 1024);
-  assert.equal(booking.MAX_PHOTOS_BYTES, 10 * 1024 * 1024);
+  assert.equal(booking.MAX_PHOTOS_BYTES, 5 * 1024 * 1024);
   assert.deepEqual(
     [['main', 0, 'jpg'], ['gallery', 0, 'jpg'], ['gallery', 2, 'png'], ['logo', 0, 'png'], ['menu', 0, 'jpg']].map((args) => booking.photoName(...args)),
     ['main-photo.jpg', 'gallery-1.jpg', 'gallery-3.png', 'logo.png', 'menu-photo.jpg'],

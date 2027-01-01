@@ -13,7 +13,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
    The quick form on `/book/` and the short form on the service pages (`hub/js/quick.js`) send the same, plus `kind` (`short`, or `check` for the website check, which also needs the website address) and only the five short questions, plus the referral when the link carried one.
 2. The Worker accepts requests only from `https://soterasdigital.com`, and only small JSON bodies.
    The one exception is a detailed request with photos, which arrives as `multipart/form-data`: a `payload` field holding the same JSON, plus files named by slot (`main`, `gallery`, `logo`, `menu`).
-   A multipart request needs a `Content-Length` of at most 10 MB plus 256 KB, otherwise it gets a 413.
+   A multipart request needs a `Content-Length` of at most 5 MB plus 256 KB, otherwise it gets a 413.
    Files are sent as files rather than base64 inside JSON so the Worker never decodes them, which keeps its CPU time low.
 3. Spam checks: a filled-in trap field, or a form sent within 5 seconds of opening the page, gets a normal "sent" answer but no email.
    If spam still gets through, the next step is Cloudflare Turnstile.
@@ -21,7 +21,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
    A `ref` answer (the optional referral question, filled in from `/book/?ref=CODE` or typed) adds `Referred by: CODE` under the received line and ends the subject with ` (referred by CODE)`.
    Two hidden answers, `src` (an ad's campaign code) and `landing` (the page the visitor landed on), are kept only when well formed and add `Ad campaign: CODE (landed on PATH)` under the received line.
    A short request is checked against the short list (`validateShort`), is headed "Short request" with a "Before the mockup" lookup list, and has the subject `Short mockup request: ...` (`Website check request: ...` for a check).
-5. Photos are checked by content, not by name or declared type: the first bytes must be a JPEG or PNG, at most 1.5 MB each and 10 MB in all, and at most 1 main photo, 6 gallery photos, 1 logo and 1 menu photo.
+5. Photos are checked by content, not by name or declared type: the first bytes must be a JPEG or PNG, at most 1.5 MB each and 5 MB in all, and at most 1 main photo, 6 gallery photos, 1 logo and 1 menu photo.
    Only the detailed form may send them; a photo problem answers 400 with the slots at fault (`fields`).
    The attachment names come from the slot and the detected type (`main-photo.jpg`, `gallery-1.png`, `logo.png`, `menu-photo.jpg`), never from the visitor's file names.
 6. The brief goes out through Cloudflare's [send email binding](https://developers.cloudflare.com/email-routing/email-workers/send-email-workers/), with the visitor's address as Reply-To.
@@ -99,5 +99,6 @@ The free plan allows 10 ms of CPU per request.
 A request with photos has the most to do, so measure one on the deployed Worker: run `npx wrangler tail --format json` in one terminal, send a detailed request with nine photos (`node test/measure-cpu.js` shows the shape), and read `cpuTime` in the tail's output.
 Node's timings on a laptop are only a rough guide, because its form parsing and clock differ from the Workers runtime.
 The Worker reads only the first 8 bytes of each photo to check it and hands the rest to the email binding untouched.
+Measured on the deployed Worker, CPU time grows with the bytes received: 9 ms for 2.6 MB with the email sent, and 14 ms for a request refused after parsing at 10 MB. The photo total is therefore capped at 5 MB, which is why the form shrinks each photo to about a ninth of it.
 
 Deploy this Worker before the pages that send photos are published: the old Worker rejects a multipart request.

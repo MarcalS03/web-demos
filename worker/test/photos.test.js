@@ -92,11 +92,11 @@ test('a photo over 1.5 MB is refused, one at exactly 1.5 MB is kept', async () =
   assert.equal(exact.withPhotos.length, 1);
 });
 
-test('photos totalling over 10 MB are refused even when each is within its limit', async () => {
+test('photos totalling over 5 MB are refused even when each is within its limit', async () => {
   const { withPhotos, deps } = setup();
-  // Seven photos of 1.45 MB are 10.15 MB in all: over the total, but not so large the body is refused unread.
-  const big = () => photo(JPEG_HEADER, 1.45 * MB, 8);
-  const response = await handleRequest(await multipartRequest(PAYLOAD, { main: [big()], gallery: [big(), big(), big(), big(), big()], logo: [big()] }), ENV, deps);
+  // Four photos of 1.27 MB are 5.08 MB in all: over the total, but each within its limit and the body small enough to read.
+  const big = () => photo(JPEG_HEADER, 1.27 * MB, 8);
+  const response = await handleRequest(await multipartRequest(PAYLOAD, { main: [big()], gallery: [big(), big()], logo: [big()] }), ENV, deps);
   assert.equal(response.status, 400);
   assert.deepEqual((await response.json()).fields, ['photos']);
   assert.equal(withPhotos.length, 0);

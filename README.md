@@ -113,8 +113,8 @@ Both forms share one set of answers in the page, so switching between them keeps
   Step 4 shows a content box only for each section picked in step 2 (services, menu and menu photo, gallery, reviews, booking link, opening hours and map address), and is skipped when no picked section needs one.
   About you, a main photo, common questions and the phone and email to show are asked of everyone, and a logo upload appears under "Do you have a logo or brand colours?" when the answer has a logo.
   The "What photos do you have?" question is gone, because the uploads replace it; the "Menu" section is now "Food or drinks menu", and "Questions and answers" is replaced by the always-asked common questions box.
-- **Photos:** the form shrinks each one in the browser to at most 1,600 px on its long side and about a ninth of 10 MB, and sends them as files beside the answers: at most 1 main photo, 6 gallery photos, 1 logo and 1 menu photo.
-  The Worker accepts only JPEG or PNG by content, 1.5 MB each and 10 MB in all, and attaches them to the brief email as `main-photo.jpg`, `gallery-1.jpg`, `logo.png` and so on.
+- **Photos:** the form shrinks each one in the browser to at most 1,600 px on its long side and about a ninth of 5 MB, and sends them as files beside the answers: at most 1 main photo, 6 gallery photos, 1 logo and 1 menu photo.
+  The Worker accepts only JPEG or PNG by content, 1.5 MB each and 5 MB in all, and attaches them to the brief email as `main-photo.jpg`, `gallery-1.jpg`, `logo.png` and so on.
   If sending fails, the fallback opens the visitor's email app with their answers and the thank-you asks them to attach their photos (a link cannot carry files).
 - **The brief:** a detailed request arrives as a "Mockup brief" with About, Sections, Show on the site, Photos, a "Still missing" list (each picked section left blank) and "Before the mockup": build from their answers and photos, look up only what is still missing.
   "Book by email" carries the content lines and asks the visitor to attach their photos and logo; the link stays under 1,900 characters.

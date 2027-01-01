@@ -15,8 +15,8 @@ const ENV = {
 };
 const LIMIT_MS = 10;
 const RUNS = 30;
-// The form shrinks each photo to at most a ninth of the 10 MB total.
-const SIZE = Math.floor((10 * 1024 * 1024) / 9);
+// The form shrinks each photo to at most a ninth of the 5 MB total.
+const SIZE = Math.floor((5 * 1024 * 1024) / 9);
 
 const files = {
   main: [photo(JPEG_HEADER, SIZE, 1)],

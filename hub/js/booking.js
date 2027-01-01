@@ -161,7 +161,7 @@
    */
   var PHOTO_SLOTS = { main: 1, gallery: 6, logo: 1, menu: 1 };
   var MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
-  var MAX_PHOTOS_BYTES = 10 * 1024 * 1024;
+  var MAX_PHOTOS_BYTES = 5 * 1024 * 1024;
 
   // What a photo is by its first bytes, "jpg", "png" or null; never by the name or type a device gave it.
   function photoKind(bytes) {
