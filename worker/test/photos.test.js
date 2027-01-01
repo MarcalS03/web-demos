@@ -42,7 +42,7 @@ test('photos are attached to the brief by slot, named for what they are, with th
   const message = withPhotos[0];
   assert.deepEqual(message.from, { email: ENV.FROM_ADDRESS, name: 'Soteras Digital website' });
   assert.equal(message.to, ENV.TO_ADDRESS);
-  assert.equal(message.replyTo, 'carmel@example.com');
+  assert.equal(message.replyTo, 'aoife@example.com');
   assert.equal(message.subject, 'Mockup brief: Harbour Counselling, Carlingford, Co. Louth');
   assert.deepEqual(
     message.attachments.map((a) => [a.filename, a.type, a.disposition]),

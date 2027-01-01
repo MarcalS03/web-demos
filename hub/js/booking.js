@@ -456,6 +456,14 @@
   // The longest mailto link built, in encoded characters: some email apps (classic Outlook
   // on Windows among them) drop or cut links much past 2,000 characters without a word.
   var MAILTO_LIMIT = 1900;
+  // The shortest a cut answer may get before whole answers are left out instead.
+  var MIN_KEPT = 20;
+  // How the email names an answer it left out.
+  var LEFT_OUT_NAMES = {
+    about: 'about you', years: 'years', quals: 'qualifications', faq: 'common questions',
+    services: 'services', menu: 'menu', reviews: 'reviews', hours: 'hours', address: 'address',
+    phone: 'phone', likes: 'sites I like', extra: 'anything else'
+  };
   var SHORTENED = '[shortened - please add the rest here]';
 
   function shorten(text, keep) {
@@ -469,42 +477,60 @@
   /*
    * The filled-in form as an email from the visitor, for when the form cannot send it itself.
    * Returns { href, shortened }. When the whole brief would make the link longer than
-   * MAILTO_LIMIT, the longest free-text answers are cut to one shared length, the most
-   * that still fits, each ending with a marker so the visitor can add the rest.
+   * MAILTO_LIMIT, the free-text answers are cut to one shared length, the most that still
+   * fits, each ending with a marker so the visitor can add the rest; when even that is too
+   * long, the longest optional answers are left out whole and named on a line of their own.
    */
   function answersByEmail(to, answers, kind) {
     var what = kind === 'check' ? 'website check' : 'homepage mockup';
-    // Every optional free-text answer can be cut, not only the long ones: a full detailed fill
-    // has too many one-line answers for the long ones alone to bring the link under the limit.
+    // Every free-text answer can be cut, not only the long ones: a full detailed fill has too many
+    // one-line answers for the long ones alone to bring the link under the limit.
     var cuttable = fields().filter(function (f) {
       return f.type === 'long' || (!f.required && f.type === 'text' && f.id !== 'ref');
-    }).map(function (f) { return f.id; });
-    var mustStay = fields().filter(function (f) { return f.required; }).map(function (f) { return f.id; });
-    function build(keep) {
+    });
+      function build(keep, left) {
       var a = {};
       Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
-      cuttable.forEach(function (id) {
-        if (!a[id]) return;
-        // Cut to nothing means left out: a marker alone would take more room than it saves.
-        if (keep === 0 && mustStay.indexOf(id) === -1) delete a[id];
-        else a[id] = shorten(a[id], keep);
+      cuttable.forEach(function (f) {
+        if (!a[f.id]) return;
+        if (left.indexOf(f.id) !== -1) delete a[f.id];
+        else a[f.id] = shorten(a[f.id], keep);
       });
       var body = ['Hi Marcal,', '', "I'd like a free " + what + ". Here are my answers from your website form.", '',
-        buildBrief(a), '', PRIVACY_LINE];
+        buildBrief(a)];
+      if (left.length) {
+        body.push('', 'Left out to fit this email (please add them here): ' + left.map(function (id) {
+          return LEFT_OUT_NAMES[id] || id;
+        }).join(', ') + '.');
+      }
+      body.push('', PRIVACY_LINE);
       return mailto(to, (kind === 'check' ? 'Free website check - ' : 'Free mockup request - ') + a.biz, body.join('\n'));
     }
 
-    var full = build(Infinity);
+    var full = build(Infinity, []);
     if (full.length <= MAILTO_LIMIT) return { href: full, shortened: false };
 
-    var low = 0;
-    var high = Math.max.apply(null, cuttable.map(function (id) { return (answers[id] || '').length; }));
-    while (low < high) {
-      var mid = Math.ceil((low + high) / 2);
-      if (build(mid).length <= MAILTO_LIMIT) low = mid;
-      else high = mid - 1;
+    // First cut the answers to one shared length, each ending with a marker. When even a short
+    // stub of every answer does not fit, leave out the longest answers whole and name them.
+    // The most of the answers' length that fits, with the given answers left out.
+    function longestFit(from, left) {
+      var low = from;
+      var high = Math.max.apply(null, cuttable.map(function (f) { return (answers[f.id] || '').length; }));
+      while (low < high) {
+        var mid = Math.ceil((low + high) / 2);
+        if (build(mid, left).length <= MAILTO_LIMIT) low = mid;
+        else high = mid - 1;
+      }
+      return low;
     }
-    return { href: build(low), shortened: true };
+    if (build(MIN_KEPT, []).length <= MAILTO_LIMIT) return { href: build(longestFit(MIN_KEPT, []), []), shortened: true };
+
+    var byLength = cuttable.filter(function (f) { return answers[f.id] && !f.required; }).map(function (f) { return f.id; })
+      .sort(function (x, y) { return answers[y].length - answers[x].length; });
+    var left = [];
+    while (build(Infinity, left).length > MAILTO_LIMIT && left.length < byLength.length) left.push(byLength[left.length]);
+    // Only required answers are left to cut now.
+    return { href: build(longestFit(0, left), left), shortened: true };
   }
 
   return {

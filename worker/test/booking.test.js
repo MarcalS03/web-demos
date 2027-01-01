@@ -378,12 +378,22 @@ test('the email fallback for a detailed fill with every box answered stays withi
   const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', booking.validate(full).answers);
   assert.equal(shortened, true);
   assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
-  assert.ok(decodeMailto(href).body.includes('Harbour Counselling'));
+  const { body } = decodeMailto(href);
+  assert.ok(body.includes('Harbour Counselling'));
+  // Every answered free-text box is either still there (whole or marked as shortened) or named as left out.
+  const [, named = ''] = body.match(/Left out to fit this email \(please add them here\): (.*)\./) || [];
+  assert.ok(named, 'names the boxes that did not fit');
+  const boxes = ['about', 'quals', 'faq', 'services', 'menu', 'reviews', 'hours', 'address', 'phone'];
+  const labels = { about: 'about you', quals: 'qualifications', faq: 'common questions', services: 'services', menu: 'menu', reviews: 'reviews', hours: 'hours', address: 'address', phone: 'phone' };
+  for (const id of boxes) {
+    const kept = body.includes(String(full[id]).slice(0, 15));
+    assert.ok(kept || named.includes(labels[id]), `${id} is neither in the email nor named`);
+  }
 });
 
-// Source: the review: /book/?ref=CODE must survive the quick form, as it did on the service pages' form.
+// Source: the review: /book/?ref=CODE must survive the quick form, as it did on main's full form.
 test('a quick request keeps the referral, so the brief says who referred the visitor', () => {
-  const quick = { biz: 'Harbour Counselling', town: 'Carlingford', online: '', name: 'Carmel', email: 'carmel@example.com', ref: 'CARD1', about: 'dropped' };
+  const quick = { biz: 'Harbour Counselling', town: 'Carlingford', online: '', name: 'Aoife', email: 'aoife@example.com', ref: 'CARD1', about: 'dropped' };
   const { ok, answers } = booking.validateShort(quick, 'short');
   assert.equal(ok, true);
   assert.equal(answers.ref, 'CARD1');

@@ -37,8 +37,8 @@ export const DETAILED = {
   address: '4 Main Street, Carlingford, Co. Louth',
   feel: ['Calm and natural'],
   brand: 'Logo only',
-  name: 'Carmel Byrne',
-  email: 'carmel@example.com',
+  name: 'Aoife Brennan',
+  email: 'aoife@example.com',
   phone: '087 123 4567',
   emailshow: 'hello@harbourcounselling.example',
 };

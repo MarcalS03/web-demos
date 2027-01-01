@@ -587,7 +587,7 @@
     } else {
       paragraphs = [
         mail.shortened
-          ? 'Your email app should now open with your answers, but some long ones were shortened to fit. Add the rest where it says "shortened", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup.'
+          ? 'Your email app should now open with your answers, but some long answers were shortened or left out to fit. Add the rest where it says "shortened" or "left out", then press Send there, and I\'ll reply within 2 working days with your free homepage mockup.'
           : 'Your email app should now open with your answers filled in. Press Send there, and I\'ll reply within 2 working days with your free homepage mockup.',
         quick
           ? 'You can attach your logo or photos to that email too.'
@@ -746,7 +746,6 @@
     event.preventDefault();
     chooseMode(link.getAttribute('data-form'));
   });
-  window.addEventListener('popstate', function () { setMode(modeFromAddress(), { focus: true }); });
 
   // A card's link, /book/?ref=CODE, fills the referral question. The visitor can still edit or clear it.
   var params = new URLSearchParams(window.location.search);
