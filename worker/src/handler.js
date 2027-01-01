@@ -4,8 +4,9 @@
  *
  * POST /book with JSON { answers, website, elapsed, kind }:
  *   answers  the form's answers, keyed by question id
- *   kind     omitted for the full form; "short" or "check" for the service pages' short form
- *            (booking.validateShort), where "check" also requires the website address
+ *   kind     omitted for the detailed form; "short" for the quick form on /book/ and the service
+ *            pages, or "check" for the website check (booking.validateShort), where "check" also
+ *            requires the website address
  *   website  the hidden trap field, empty for a person
  *   elapsed  milliseconds between opening the page and pressing Send
  *
@@ -21,7 +22,7 @@ const PATH = '/book';
 const MAX_BODY_BYTES = 32 * 1024;
 // A multipart request holds every photo, the answers and the parts' own framing.
 const MAX_MULTIPART_BYTES = booking.MAX_PHOTOS_BYTES + 256 * 1024;
-// Nobody answers four steps of questions this fast; automated form fillers do.
+// Nobody fills in even the quick form this fast; automated form fillers do.
 const MIN_ELAPSED_MS = 5000;
 
 function parseJson(text) {

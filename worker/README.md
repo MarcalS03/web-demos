@@ -10,7 +10,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 ## How it works
 
 1. The form (`hub/js/book.js`) sends `POST /book` with the answers, an empty hidden trap field and the time since the page opened.
-   The short form on the service pages (`hub/js/quick.js`) sends the same, plus `kind` (`short`, or `check` for the website check, which also needs the website address) and only the five short questions.
+   The quick form on `/book/` and the short form on the service pages (`hub/js/quick.js`) send the same, plus `kind` (`short`, or `check` for the website check, which also needs the website address) and only the five short questions, plus the referral when the link carried one.
 2. The Worker accepts requests only from `https://soterasdigital.com`, and only small JSON bodies.
    The one exception is a detailed request with photos, which arrives as `multipart/form-data`: a `payload` field holding the same JSON, plus files named by slot (`main`, `gallery`, `logo`, `menu`).
    A multipart request needs a `Content-Length` of at most 10 MB plus 256 KB, otherwise it gets a 413.

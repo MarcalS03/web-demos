@@ -109,9 +109,15 @@
     return q.type === 'upload';
   }
 
+  var referred = false;
+
   // The questions of the screen in view: the five short ones, or the ones on the current step.
   function screenQuestions() {
-    if (mode === 'quick') return booking.SHORT_IDS.map(function (id) { return byId[id]; });
+    if (mode === 'quick') {
+      // A /book/?ref= link keeps its referral box on the quick screen, prefilled and editable.
+      var ids = referred ? booking.SHORT_IDS.concat('ref') : booking.SHORT_IDS;
+      return ids.map(function (id) { return byId[id]; });
+    }
     return QUESTIONS.filter(function (q) { return q.step === step; });
   }
 
@@ -286,7 +292,7 @@
       switchButton.textContent = 'Use the detailed form (about 15 minutes). Your answers stay.';
     } else {
       switchText.textContent = 'In a hurry?';
-      switchButton.textContent = 'Use the quick form instead. Your answers stay.';
+      switchButton.textContent = 'Use the quick form instead. It sends only the five quick answers.';
     }
   }
 
@@ -446,6 +452,8 @@
     });
   }
 
+  var pending = Promise.resolve();
+
   function addPhotos(q, input) {
     var files = Array.prototype.slice.call(input.files || []);
     input.value = '';
@@ -456,17 +464,25 @@
       setError(q, room > 0 ? 'You can add ' + room + ' more here.' : 'You can add up to ' + q.max + ' here. Remove one first.');
       files = files.slice(0, Math.max(room, 0));
     }
-    files.reduce(function (chain, file) {
-      return chain.then(function () {
+    // One chain for every pick, so shrinking never overlaps and send() can wait for it.
+    files.forEach(function (file) {
+      pending = pending.then(function () {
         return shrink(file).then(function (blob) {
           if (!blob || blob.size > booking.MAX_PHOTO_BYTES) throw new Error('too big');
+          // The room was worked out before shrinking; another pick may have filled it since.
+          if (photos[q.slot].length >= q.max) {
+            setError(q, 'You can add up to ' + q.max + ' here. Remove one first.');
+            return;
+          }
           photos[q.slot].push({ blob: blob, name: file.name, url: URL.createObjectURL(blob) });
           renderThumbs(q);
-        }, function () {
-          setError(q, "I couldn't read " + file.name + '. Please use a JPEG or PNG photo.');
+        }).catch(function (error) {
+          setError(q, error.message === 'too big'
+            ? file.name + ' is too big even after shrinking. Please try a smaller photo.'
+            : "I couldn't read " + file.name + '. Please use a JPEG or PNG photo.');
         });
       });
-    }, Promise.resolve());
+    });
   }
 
   fieldsBox.addEventListener('change', function (event) {
@@ -525,7 +541,8 @@
   }
 
   function chooseMode(name) {
-    window.history.pushState({}, '', formUrl(name === 'choice' ? '' : name));
+    // replaceState: a second history entry would stop "Back to the homepage" closing this tab.
+    window.history.replaceState({}, '', formUrl(name === 'choice' ? '' : name));
     setMode(name, { focus: true });
     window.scrollTo(0, 0);
   }
@@ -609,8 +626,8 @@
     return Object.keys(photos).reduce(function (sum, slot) { return sum + photos[slot].length; }, 0);
   }
 
-  // The answers to send: those that passed their checks, minus the boxes of sections the visitor
-  // un-picked after filling them in, and only the five short ones from the quick form.
+  // The answers to send: those typed, minus the boxes of sections the visitor un-picked after
+  // filling them in. validate() and validateShort() then keep what each form accepts.
   function cleaned() {
     var shown = {};
     Object.keys(answers).forEach(function (id) {
@@ -657,9 +674,9 @@
     next.textContent = 'Sending…';
     problem.hidden = true;
 
-    var wait = new Promise(function (resolve) {
+    var wait = Promise.all([new Promise(function (resolve) {
       setTimeout(resolve, Math.max(0, MIN_WAIT_MS - (Date.now() - startedAt)));
-    });
+    }), pending]);
     wait
       .then(function () {
         var payload = { answers: check.answers, website: '', elapsed: Date.now() - startedAt };
@@ -734,7 +751,10 @@
   // A card's link, /book/?ref=CODE, fills the referral question. The visitor can still edit or clear it.
   var params = new URLSearchParams(window.location.search);
   var referral = (params.get('ref') || '').trim().slice(0, booking.MAX_LENGTH.text);
-  if (referral) answers.ref = referral;
+  if (referral) {
+    answers.ref = referral;
+    referred = true;
+  }
 
   // An ad's campaign code and landing page arrive in the link as src and landing. They go
   // to the Worker as hidden answers and are never shown; booking.validate keeps only

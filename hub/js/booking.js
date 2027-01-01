@@ -286,10 +286,11 @@
 
   /*
    * Checks a short request with the same rules as validate(), for the SHORT_IDS questions
-   * only. kind "check" makes the website address required.
+   * and the optional referral a /book/?ref= link carries. kind "check" makes the website
+   * address required.
    */
   function validateShort(raw, kind) {
-    return validate(raw, SHORT_IDS, kind === 'check' ? ['online'] : null);
+    return validate(raw, SHORT_IDS.concat('ref'), kind === 'check' ? ['online'] : null);
   }
 
   // The sections a customer can pick that have a box in step 4, and whether each box was filled in.
@@ -455,7 +456,6 @@
   // The longest mailto link built, in encoded characters: some email apps (classic Outlook
   // on Windows among them) drop or cut links much past 2,000 characters without a word.
   var MAILTO_LIMIT = 1900;
-  var LONG_ANSWERS = ['what', 'likes', 'extra', 'about', 'services', 'menu', 'reviews', 'faq', 'hours'];
   var SHORTENED = '[shortened - please add the rest here]';
 
   function shorten(text, keep) {
@@ -474,10 +474,21 @@
    */
   function answersByEmail(to, answers, kind) {
     var what = kind === 'check' ? 'website check' : 'homepage mockup';
+    // Every optional free-text answer can be cut, not only the long ones: a full detailed fill
+    // has too many one-line answers for the long ones alone to bring the link under the limit.
+    var cuttable = fields().filter(function (f) {
+      return f.type === 'long' || (!f.required && f.type === 'text' && f.id !== 'ref');
+    }).map(function (f) { return f.id; });
+    var mustStay = fields().filter(function (f) { return f.required; }).map(function (f) { return f.id; });
     function build(keep) {
       var a = {};
       Object.keys(answers).forEach(function (id) { a[id] = answers[id]; });
-      LONG_ANSWERS.forEach(function (id) { if (a[id]) a[id] = shorten(a[id], keep); });
+      cuttable.forEach(function (id) {
+        if (!a[id]) return;
+        // Cut to nothing means left out: a marker alone would take more room than it saves.
+        if (keep === 0 && mustStay.indexOf(id) === -1) delete a[id];
+        else a[id] = shorten(a[id], keep);
+      });
       var body = ['Hi Marcal,', '', "I'd like a free " + what + ". Here are my answers from your website form.", '',
         buildBrief(a), '', PRIVACY_LINE];
       return mailto(to, (kind === 'check' ? 'Free website check - ' : 'Free mockup request - ') + a.biz, body.join('\n'));
@@ -487,7 +498,7 @@
     if (full.length <= MAILTO_LIMIT) return { href: full, shortened: false };
 
     var low = 0;
-    var high = Math.max.apply(null, LONG_ANSWERS.map(function (id) { return (answers[id] || '').length; }));
+    var high = Math.max.apply(null, cuttable.map(function (id) { return (answers[id] || '').length; }));
     while (low < high) {
       var mid = Math.ceil((low + high) / 2);
       if (build(mid).length <= MAILTO_LIMIT) low = mid;

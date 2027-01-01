@@ -362,3 +362,30 @@ test('the longest ad draft of Book by email stays under the 1,900-character link
   assert.ok(href.length <= 1900, `${href.length} characters`);
   assert.equal(booking.MAILTO_LIMIT, 1900);
 });
+
+// Source: the review of the two forms: a full detailed fill must still fit the fallback link's limit.
+test('the email fallback for a detailed fill with every box answered stays within the link limit', () => {
+  const full = { ...DETAILED };
+  for (const q of booking.QUESTIONS) {
+    if (q.type === 'upload' || full[q.id]) continue;
+    if (q.type === 'many') full[q.id] = q.options.slice(0, q.max || 2);
+    else if (q.type === 'one') full[q.id] = q.options[0];
+    else if (q.type === 'url') full[q.id] = 'https://example.com/page';
+    else if (q.type === 'email') full[q.id] = 'someone@example.com';
+    else full[q.id] = 'Peluquería ¡clásica! '.repeat(q.type === 'long' ? 14 : 3);
+  }
+  full.services = 'Primera sesión, 60 minutos, €70\n'.repeat(12);
+  const { href, shortened } = booking.answersByEmail('hello@soterasdigital.com', booking.validate(full).answers);
+  assert.equal(shortened, true);
+  assert.ok(href.length <= booking.MAILTO_LIMIT, `${href.length} characters`);
+  assert.ok(decodeMailto(href).body.includes('Harbour Counselling'));
+});
+
+// Source: the review: /book/?ref=CODE must survive the quick form, as it did on the service pages' form.
+test('a quick request keeps the referral, so the brief says who referred the visitor', () => {
+  const quick = { biz: 'Harbour Counselling', town: 'Carlingford', online: '', name: 'Carmel', email: 'carmel@example.com', ref: 'CARD1', about: 'dropped' };
+  const { ok, answers } = booking.validateShort(quick, 'short');
+  assert.equal(ok, true);
+  assert.equal(answers.ref, 'CARD1');
+  assert.equal(answers.about, undefined);
+});
