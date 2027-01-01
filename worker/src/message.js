@@ -48,7 +48,8 @@ function subjectFor(answers, kind) {
 }
 
 // A detailed request with photos, as the structured message Cloudflare's email binding builds the MIME from.
-// The photos stay binary; Cloudflare encodes them, so none of that work counts against the Worker.
+// The photos stay binary and the binding builds the MIME, but reading and handing over the bytes still
+// counts against the Worker's CPU time: 19 ms for 4.95 MB of photos on the deployed Worker.
 export function buildStructuredMessage({ answers, photos, from, to, date }) {
   const brief = booking.buildBrief(answers, { forOwner: true, received: irishDate(date), photos });
   return {

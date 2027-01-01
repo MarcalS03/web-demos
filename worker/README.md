@@ -14,7 +14,7 @@ If `booking.endpoint` is ever left empty, the form falls back to opening the vis
 2. The Worker accepts requests only from `https://soterasdigital.com`, and only small JSON bodies.
    The one exception is a detailed request with photos, which arrives as `multipart/form-data`: a `payload` field holding the same JSON, plus files named by slot (`main`, `gallery`, `logo`, `menu`).
    A multipart request needs a `Content-Length` of at most 5 MB plus 256 KB, otherwise it gets a 413.
-   Files are sent as files rather than base64 inside JSON so the Worker never decodes them, which keeps its CPU time low.
+   Files are sent as files rather than base64 inside JSON so the Worker never decodes them. Its CPU time still grows with the photo bytes, as the measurements below show.
 3. Spam checks: a filled-in trap field, or a form sent within 5 seconds of opening the page, gets a normal "sent" answer but no email.
    If spam still gets through, the next step is Cloudflare Turnstile.
 4. The answers are checked with the same rules as the form, from the shared question list in `hub/js/booking.js`.
@@ -99,6 +99,6 @@ The free plan allows 10 ms of CPU per request.
 A request with photos has the most to do, so measure one on the deployed Worker: run `npx wrangler tail --format json` in one terminal, send a detailed request with nine photos (`node test/measure-cpu.js` shows the shape), and read `cpuTime` in the tail's output.
 Node's timings on a laptop are only a rough guide, because its form parsing and clock differ from the Workers runtime.
 The Worker reads only the first 8 bytes of each photo to check it and hands the rest to the email binding untouched.
-Measured on the deployed Worker, CPU time grows with the bytes received: 9 ms for 2.6 MB with the email sent, and 14 ms for a request refused after parsing at 10 MB. The photo total is therefore capped at 5 MB, which is why the form shrinks each photo to about a ninth of it.
+Measured on the deployed Worker, CPU time grows with the bytes received, at roughly 3.7 ms per MB once the email is sent: 9 ms for 2.6 MB, and 19 ms for 4.95 MB of photos (5.19 MB body). A request of 10 MB refused after parsing, with no email, took 14 ms; the send is most of the cost. The quick form took 2 to 3 ms.
 
 Deploy this Worker before the pages that send photos are published: the old Worker rejects a multipart request.

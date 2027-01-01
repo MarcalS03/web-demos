@@ -12,8 +12,9 @@
  *
  * A detailed request with photos is sent as multipart/form-data instead: a "payload" field holding
  * that same JSON, and one file part per photo, named for its slot (main, gallery, logo or menu).
- * Photos stay binary from the form to the email, so the Worker never spends processing time on
- * base64 and the free plan's 10 ms limit holds (worker/README.md).
+ * Photos stay binary from the form to the email, so the Worker never decodes base64 itself. Its
+ * processing time still grows with the photo bytes: 19 ms for 4.95 MB on the deployed Worker, with
+ * the email sent (worker/README.md).
  */
 import booking from '../../hub/js/booking.js';
 import { buildMessage, buildStructuredMessage } from './message.js';
@@ -176,7 +177,7 @@ export async function handleRequest(request, env, deps) {
   const common = { answers: check.answers, from: env.FROM_ADDRESS, to: env.TO_ADDRESS, date: deps.now() };
   try {
     if (checked.photos.length) {
-      // With photos, the structured message lets Cloudflare do the base64 work (see the top of this file).
+      // With photos, the structured message hands the bytes to Cloudflare's email binding; that send still counts toward the Worker's CPU time (see the top of this file).
       await deps.sendWithPhotos(buildStructuredMessage({ ...common, photos: checked.photos }));
     } else {
       const message = buildMessage({
