@@ -462,7 +462,8 @@
   var LEFT_OUT_NAMES = {
     about: 'about you', years: 'years', quals: 'qualifications', faq: 'common questions',
     services: 'services', menu: 'menu', reviews: 'reviews', hours: 'hours', address: 'address',
-    phone: 'phone', likes: 'sites I like', extra: 'anything else'
+    phone: 'phone', likes: 'sites I like', extra: 'anything else',
+    colours: 'colours', domainname: 'web address'
   };
   var SHORTENED = '[shortened - please add the rest here]';
 
@@ -483,8 +484,9 @@
    */
   function answersByEmail(to, answers, kind) {
     var what = kind === 'check' ? 'website check' : 'homepage mockup';
-    // Every free-text answer can be cut, not only the long ones: a full detailed fill has too many
-    // one-line answers for the long ones alone to bring the link under the limit.
+    // The long answers and the optional one-line ones can be cut (never the business, town, name,
+    // email or referral): a full detailed fill has too many one-line answers for the long ones alone
+    // to bring the link under the limit.
     var cuttable = fields().filter(function (f) {
       return f.type === 'long' || (!f.required && f.type === 'text' && f.id !== 'ref');
     });

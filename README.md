@@ -79,7 +79,7 @@ Open `hub/js/content.js` and edit the data there:
   Every one of those links also carries a static copy of its address in the HTML (`index.html`, `book/index.html`, `privacy.html` and the four service pages' no-JavaScript notes), shown without JavaScript and kept if a value here is empty; keep them in sync when an address changes.
 - `booking.endpoint` is where the free-mockup form sends its answers.
   It points at the booking Worker ([`worker/README.md`](worker/README.md)); left empty, the form instead opens the visitor's email app with their answers filled in.
-  Email links are capped at about 1,900 characters, so very long free-text answers are shortened in that email, each marked for the visitor to add the rest.
+  Email links are capped at about 1,900 characters, so when answers are too long the free-text ones are shortened in that email, each marked for the visitor to add the rest; if that is still not enough, the longest optional ones are left out whole and named on one line. The business name, town, name, email and referral are never cut.
 - `ads` holds the Google Ads tag `id`, the `conversion` and `emailConversion` labels and the `value` (euro) recorded per mockup request, which overrides the value in Google Ads. Leave `id` empty and the site has no cookie bar, no Google tag and no "Cookie settings" link (see the Google Ads paragraph above).
 - `websites` holds the Websites carousel, one entry per project in display order: category, name, tagline, link and thumbnail.
   `kind` is `'client'` for a client's live site (its link reads "Visit the site") or `'demo'` for a demo site (labelled "Demo site").
